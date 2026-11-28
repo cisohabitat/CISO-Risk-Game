@@ -6,6 +6,8 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+## 0.1.0-rc.8 — 28 November 2026 — eighth release candidate
+
 The fifteenth round of AI playtests.
 
 - A programme finished by working round its last stage reads 90%, last
