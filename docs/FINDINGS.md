@@ -5061,6 +5061,16 @@ Also fixed:
 
 The ladder's figures are unchanged from rc.5.
 
+## 28 November 2026 — 15-run matrix on ff524f9 (pass 15)
+
+Recorded in `docs/playtests/2026-11-28-owner-supplied-ff524f9-matrix.md`.
+
+The replay divergence (MJ-44) is the real-time interface, not the engine:
+the same actions on the same days give the same year, and a replay through
+1x and 4x cannot land them on the same days. The seed's promise was
+reworded. The shared harness had filed only required papers, and leaving
+failed assumptions off is now scored, so it files up to two of them.
+
 ## 28 November 2026 — 15-run matrix on 57c9605 (pass 14)
 
 Recorded in `docs/playtests/2026-11-28-owner-supplied-57c9605-matrix.md`.

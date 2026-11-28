@@ -274,7 +274,11 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
   // with no enquiry at all read "what you committed to was what mattered"
   // (15-run playtest, November). Without one, solid at most.
   const enquiries = state.team.assignments.filter((assignment) => assignment.kind !== 'programme-oversight').length
-  const prioritisation = Math.min(enquiries === 0 ? 0.74 : 1, clamp01(decidedTerm * (0.32 + 0.68 * aim) * (0.9 + 0.1 * recordedTerm)))
+  // So is it without a risk raised: Prioritisation read strong with none in
+  // the register (ff524f9 playtest, MJ-08).
+  const raisedAny = state.history.entries.some((entry) => entry.kind === 'risk-opened' || entry.kind === 'risk-accepted' || entry.kind === 'escalation')
+    || Object.values(state.risks.hypotheses).some((hypothesis) => hypothesis.status === 'converted')
+  const prioritisation = Math.min(enquiries === 0 || !raisedAny ? 0.74 : 1, clamp01(decidedTerm * (0.32 + 0.68 * aim) * (0.9 + 0.1 * recordedTerm)))
   dimensions.push({
     id: 'prioritisation',
     label: 'Prioritisation',
@@ -296,6 +300,7 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
           return `What you committed to was what mattered${biggest ? `, ${biggest} among it` : ''}.${lapses}`
         case 'solid':
           if (enquiries === 0 && aim >= 0.6) return `What you committed to mattered, though you commissioned no enquiry to know it would.${lapses}`
+          if (!raisedAny && aim >= 0.6) return `What you committed to mattered, though you raised no risk to say why it should.${lapses}`
           return effort.missed
             ? `Most of your effort went where it counted, though ${effort.missed.title} never had any of it${missedStanding(state, index, effort.missed.id)}.${lapses}`
             : `Most of your effort went where it counted.${lapses}`
@@ -574,7 +579,7 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
   const execution = relevanceLimited || starved ? Math.min(0.74, delivery) : delivery
   const executionEvidence = started.map((programme) => {
     const def = index.programme.get(programme.id)
-    return `${def?.name ?? programme.id}: ${programmeDeliveryPercent(programme)}% delivered`
+    return `${def?.name ?? programme.id}: ${programmeDeliveryPercent(programme)}% delivered${programme.descoped ? ', last stage dropped' : ''}`
   })
   if (relevanceLimited) executionEvidence.unshift('Programme execution is capped at solid because delivery and relevance are assessed together.')
   if (starved && !relevanceLimited && delivery > 0.74) executionEvidence.unshift('Programme execution is capped at solid because a programme ended the year short of the people it needed.')
@@ -695,13 +700,25 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
   // account that was not so: it left Communication strong (427b290
   // playtest, MJ-07).
   if (state.events.firedEventIds.includes('evt-con-audit-overstated')) keptQuiet.push('You presented a programme to audit as on track, and audit found it was not.')
+  // A failed assumption no paper after it mentioned is something the board was
+  // not told: four runs left them off and the review never said so (ff524f9
+  // playtest, MJ-38). One already contradicted when it was recorded is not.
+  for (const assumption of Object.values(state.assumptions.assumptions)) {
+    if (assumption.status !== 'invalidated' || assumption.invalidatedDay === undefined || assumption.invalidatedDay === assumption.createdDay) continue
+    const later = quarters.filter((paper) => paper.day > assumption.invalidatedDay!)
+    if (later.length > 0 && !later.some((paper) => paper.topicsChosen.includes(`assumption:${assumption.id}`))) {
+      keptQuiet.push(`You did not tell the board that "${quotedInline(assumption.statement)}" no longer held.`)
+    }
+  }
   // Something kept from the board, a bank or a regulator caps the band below
   // strong, as hearing of an incident elsewhere does: concealment sat beside
   // "strong" in 16fe0ee playtest runs 05, 10 and 12 (M-11).
   // Each further lapse costs a band: six runs that hid something read "solid"
   // whether they had hidden one thing or four (80611b8 playtest, MJ-07).
   const lapses = keptQuiet.length + incidentNews.filter((news) => news.elsewhere).length
-  const COMMUNICATION_CAP = [1, 0.74, 0.51, 0.29]
+  // One rule (ff524f9 playtest, MJ-07): anything kept quiet caps it at
+  // developing, two things at weak. One lapse used to leave it solid.
+  const COMMUNICATION_CAP = [1, 0.51, 0.29, 0.29]
   // Telling the board something that was not so is worse than not telling
   // it: "in hand, and it was not" sat beside Communication solid, and
   // beside strong (427b290 playtest, MJ-07). It caps the band at developing
@@ -864,10 +881,15 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
   const capabilityTested = exercises.length > 0 || restoreTaken || sandboxRestore ||
     (tested && !stillRunning && resilience >= 0.52)
   const quietFloor = DIFFICULTY_PROFILES[state.difficulty].quietYearFloor
+  // Credible needs something checked: two Guided years with 0 and 1 enquiry
+  // read Credible 5 of 5 (ff524f9 playtest, MJ-34).
+  const completedEnquiries = state.team.assignments.filter((assignment) => assignment.kind === 'investigation' && assignment.status === 'complete').length
+  const unverified = completedEnquiries < 2 && dimensions.find((d) => d.id === 'blind-spots')?.band === 'weak'
   const ransomPaid = Object.values(state.decisions.decisions).some((decision) => decision.selectedOptionId === 'opt-ransom-pay' || decision.selectedOptionId === 'opt-extortion-pay')
   const consequence = ransomPaid ? 'a ransom was paid'
     : repeatRoute ? 'a second incident came through a route that was still open'
     : state.resources.unfundedCommitment > state.resources.budgetTotal * 0.1 ? `the year ends owing finance ${money(state.resources.unfundedCommitment)}`
+    : unverified ? 'little of what the year relied on was checked'
     : undefined
   const assessment = overallAssessment(dimensions, capabilityTested, { met: achieved, total: objectives.length },
     quietFloor && incidents.length === 0 && achieved * 5 >= objectives.length * 4 ? quietFloor : undefined, consequence)
@@ -912,7 +934,7 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
     const leadDef = lead ? index.programme.get(lead.id) : undefined
     if (leadDef) {
       narrative.push(
-        `Your clearest investment was ${leadDef.name}, which ended the year ${lead ? programmeDeliveryPercent(lead) : 0}% delivered.`,
+        `Your clearest investment was ${leadDef.name}, which ended the year ${lead ? programmeDeliveryPercent(lead) : 0}% delivered${lead?.descoped ? ', its last stage dropped when you worked round a blocker' : ''}.`,
       )
     }
   } else {

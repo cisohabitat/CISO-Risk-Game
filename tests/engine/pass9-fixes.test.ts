@@ -71,10 +71,12 @@ describe('80611b8 playtest fixes', () => {
     const quiet = (id: string, defId: string, optionId: string) => {
       state.decisions.decisions[id] = { id, defId, createdDay: 100, selectedOptionId: optionId, resolvedDay: 101, resolvedByDefault: false, rationaleTagIds: [], assumptionIds: [] }
     }
+    // One thing kept quiet caps it at developing, two at weak, since
+    // 28 November (ff524f9 playtest, MJ-07).
     quiet('q1', 'dec-cardholder-scope', 'opt-card-fix')
-    expect(band()).toBe('solid')
-    quiet('q2', 'dec-sit-tidy-numbers', 'opt-tidy-quiet')
     expect(band()).toBe('developing')
+    quiet('q2', 'dec-sit-tidy-numbers', 'opt-tidy-quiet')
+    expect(band()).toBe('weak')
     quiet('q3', 'dec-inc-recall', 'opt-recall-absorb')
     expect(band()).toBe('weak')
   })

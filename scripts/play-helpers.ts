@@ -42,9 +42,14 @@ export function completeQuarterIfDue(state: GameState, index: ContentIndex): boo
   briefBoardOnIncidents(state, index)
   const quarter = state.reviews.pendingQuarter
   if (quarter === undefined) return false
-  const topics = materialTopics(state, index)
-    .filter((topic) => topic.material)
-    .map((topic) => topic.id)
+  // Failed assumptions too: they are offered rather than required since
+  // 28 November, and leaving them off is now scored as keeping them quiet.
+  const all = materialTopics(state, index)
+  const topics = [
+    ...all.filter((topic) => topic.material).map((topic) => topic.id),
+    // Two at most: a third optional item reads as a long list.
+    ...all.filter((topic) => !topic.material && topic.id.startsWith('assumption:')).slice(0, 2).map((topic) => topic.id),
+  ]
   return applyAction(state, index, {
     type: 'completeQuarterReview',
     quarter,

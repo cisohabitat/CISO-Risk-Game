@@ -352,6 +352,9 @@ describe('reviews', () => {
         }
         // Aiming means having looked: a strong year needs an enquiry.
         if (style === 'aims' && day === 6) {
+          // And raised what it found: strong needs a risk raised (ff524f9 playtest, MJ-08).
+          const emerging = Object.values(state.risks.scenarios).find((scenario) => scenario.status === 'emerging')
+          if (emerging) applyAction(state, index, { type: 'openRisk', scenarioId: emerging.id })
           for (const investigation of index.content.investigations) {
             if (applyAction(state, index, { type: 'startInvestigation', investigationId: investigation.id, leaderId: index.content.leaders[0]!.id }).ok) break
           }

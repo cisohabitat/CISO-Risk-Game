@@ -39,6 +39,8 @@ export type RevealCondition =
   | { kind: 'control-assessed'; controlId: string }
   | { kind: 'edge-discovered'; edgeId: string }
   | { kind: 'node-discovered'; nodeId: string }
+  /** The route found, or the evidence that proves it held. */
+  | { kind: 'edge-or-evidence'; edgeId: string; evidenceId: string }
   /** Nothing to discover: the passage of time is what surfaces it. */
   | { kind: 'time'; days: number }
 
@@ -80,11 +82,14 @@ export const VALIDATION_RULES: Record<string, ValidationRule> = {
     evaluate: (state) => {
       const edge = state.organisation.edges['edge-legacy-to-core']
       if (!edge || !edge.exists) return { holds: true }
-      return edge.discovered
+      // The firewall evidence proves it as well as the route does: the
+      // Briefing said "legacy estate not isolated" all autumn while the
+      // assumption still held (ff524f9 playtest, MJ-40).
+      return edge.discovered || state.evidence.items['ev-legacy-routable'] !== undefined
         ? { holds: false, reason: 'The legacy estate is routable into the core platform after all.' }
         : { holds: true }
     },
-    revealedBy: { kind: 'edge-discovered', edgeId: 'edge-legacy-to-core' },
+    revealedBy: { kind: 'edge-or-evidence', edgeId: 'edge-legacy-to-core', evidenceId: 'ev-legacy-routable' },
   },
 
   'backups-recover-within-tolerance': {
@@ -214,6 +219,10 @@ export function hasBeenRevealed(
     case 'edge-discovered': {
       const edge = state.organisation.edges[reveal.edgeId]
       return Boolean(edge?.exists && edge.discovered)
+    }
+    case 'edge-or-evidence': {
+      const edge = state.organisation.edges[reveal.edgeId]
+      return Boolean(edge?.exists && edge.discovered) || state.evidence.items[reveal.evidenceId] !== undefined
     }
     case 'node-discovered': {
       const node = state.organisation.nodes[reveal.nodeId]

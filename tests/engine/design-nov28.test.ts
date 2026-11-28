@@ -62,14 +62,14 @@ describe('design list of 28 November', () => {
     expect(['developing', 'weak']).toContain(review.dimensions.find((d) => d.id === 'resilience')!.band)
   })
 
-  it('MJ-07: telling the board an incident was in hand when it was not caps communication at developing', () => {
+  it('MJ-07: telling the board an incident was in hand when it was not caps communication at weak (one lapse and the misstatement)', () => {
     const state = quiet('in-hand', 363)
     state.stakeholders.boardConfidence = 0.95
     for (const quarter of [1, 2, 3]) state.reviews.quarters.push({ quarter, day: quarter * 91, topicsChosen: ['risk:fixture'], recommendationIds: [], uncertaintyCommunicated: true, boardReaction: '', completed: true })
     expect(dimension(state, 'communication').band).toBe('strong')
     const incident = createIncident(state, index, { familyId: 'fam-data-breach' })!
     incident.phase = 'closed'; incident.consequence = 0.5; incident.boardInformedDay = incident.startedDay + 1; incident.boardBriefingTone = 'reassuring'
-    expect(dimension(state, 'communication').band).toBe('developing')
+    expect(dimension(state, 'communication').band).toBe('weak')
   })
 
   it('MJ-08: two empty papers cap communication at developing', () => {

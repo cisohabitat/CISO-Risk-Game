@@ -6,6 +6,20 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+The fifteenth round of AI playtests.
+
+- A programme finished by working round its last stage reads 90%, last
+  stage dropped, not 100%.
+- Anything kept from the board caps Communication at developing, and two
+  things at weak. A failed assumption no later paper mentioned is named.
+- The isolation assumption fails on the firewall evidence as well as the
+  route itself.
+- Credible needs something checked: a year with fewer than two finished
+  enquiries and weak blind spots is Mixed at best. Prioritisation needs a
+  risk raised to be strong.
+- The start screen says the same seed starts the same Nexora; what happens
+  after depends on what you do, and when.
+
 ## 0.1.0-rc.7 — 28 November 2026 — seventh release candidate
 
 The fourteenth round of AI playtests.

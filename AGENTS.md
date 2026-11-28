@@ -556,6 +556,17 @@ changes.
     between half and seven-tenths.
   - `canBriefBoard` includes the response phase.
   - The Release workflow waits for the deployment to serve the version.
+- 28 November (ff524f9 playtest):
+  - `programmeDeliveryPercent` reads 90 for a descoped complete programme.
+  - `COMMUNICATION_CAP` is [1, 0.51, 0.29, 0.29]; a failed assumption no
+    later paper mentioned counts as kept quiet.
+  - The isolation rule fails on `ev-legacy-routable` too
+    (`edge-or-evidence` reveal).
+  - `overallAssessment` gets "little of what the year relied on was checked"
+    under two finished enquiries with weak blind spots; Prioritisation is
+    solid at most with no risk raised.
+  - `completeQuarterIfDue` (scripts/play-helpers.ts) files up to two failed
+    assumptions.
 - `DIVERSION_DAYS` is 40 since 27 November (was 60), to bring competent CISO
   play back to about three objectives.
 - A security check on an objective is a stop (`objective-check`), named by
