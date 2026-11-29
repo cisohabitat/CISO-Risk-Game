@@ -69,6 +69,7 @@ export function StartScreen() {
   // ticking anything (15-run playtest, November). A facilitator's link still
   // turns it on.
   const [recordThis, setRecordThis] = useState(playtestRequested)
+  const [showAllSaves, setShowAllSaves] = useState(false)
   const [situation, setSituation] = useState<string>(link.situation ?? situations[0]?.id ?? 'surprise')
   // What the player has asked to delete: one campaign, or everything.
   const [pendingDelete, setPendingDelete] = useState<SaveSummary | 'all' | undefined>()
@@ -157,7 +158,9 @@ export function StartScreen() {
             <CardBody>
               <h2 className="font-medium">Continue</h2>
               <ul className="mt-3 space-y-2">
-                {saves.slice(0, 4).map((save) => (
+                {/* All of them, four at first: a fifth looked evicted when it
+                    was only hidden (46d1019 playtest, MN-81). */}
+                {(showAllSaves ? saves : saves.slice(0, 4)).map((save) => (
                   <li key={save.key} className="flex items-stretch gap-2">
                     <button
                       type="button"
@@ -192,6 +195,11 @@ export function StartScreen() {
                   </li>
                 ))}
               </ul>
+              {saves.length > 4 && !showAllSaves && (
+                <Button variant="quiet" size="sm" className="mt-3" onClick={() => setShowAllSaves(true)}>
+                  Show {saves.length - 4} older {saves.length - 4 === 1 ? 'campaign' : 'campaigns'}
+                </Button>
+              )}
               {saves.length > 1 && (
                 <Button variant="quiet" size="sm" className="mt-3" onClick={() => setPendingDelete('all')}>
                   Delete all saved campaigns

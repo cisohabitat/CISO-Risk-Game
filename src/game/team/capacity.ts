@@ -104,6 +104,25 @@ export function availableCapacity(state: GameState, fn: CyberFunction): number {
   return Math.max(0, runtime.capacity - runtime.committed)
 }
 
+/**
+ * The team always makes room for one enquiry: with programmes holding a
+ * function, an expert could commission nothing for months and the recovery
+ * test waited for the recovery programme to finish (46d1019 playtest,
+ * MN-88). When no enquiry is running, one verification enquiry may start
+ * over capacity; its load still counts.
+ */
+/** The enquiries that check what the year relies on: room is made for these. */
+export const VERIFICATION_ENQUIRIES = ['inv-recovery-test', 'inv-ir-readiness', 'inv-threat-hunt']
+
+export function roomForOneEnquiry(state: GameState, demand?: Partial<Record<CyberFunction, number>>, investigationId?: string): boolean {
+  // Verification only: room for any enquiry let a busy year's enquiries starve
+  // its programmes (CISO ladder, programmes finished 1.4 to 1.2 over 30 seeds).
+  if (investigationId !== undefined && !VERIFICATION_ENQUIRIES.includes(investigationId)) return false
+  if (state.team.assignments.some((assignment) => assignment.kind === 'investigation' && assignment.status === 'running')) return false
+  // A function with nobody in it cannot make room.
+  return !demand || Object.entries(demand).every(([fn, amount]) => !amount || (state.team.functions[fn as CyberFunction]?.capacity ?? 0) > 0)
+}
+
 export function canAfford(state: GameState, demand: Partial<Record<CyberFunction, number>>): boolean {
   for (const [fn, amount] of Object.entries(demand)) {
     if (!amount) continue

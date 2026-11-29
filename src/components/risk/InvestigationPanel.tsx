@@ -12,7 +12,7 @@ import { enquirySpeaksTo, topConcerns } from '@/store/selectors'
 import { DIFFICULTY_PROFILES } from '@/game/engine/setup'
 import { ENQUIRY_THEMES } from '@/game/types'
 import { evaluateCondition } from '@/game/events/conditions'
-import { availableCapacity, functionName, delegationOutlook, delegationQuality, leaderAsAssigned, teamStrain, type DelegationOutlook, outlookBecause } from '@/game/team/capacity'
+import { availableCapacity, functionName, roomForOneEnquiry, delegationOutlook, delegationQuality, leaderAsAssigned, teamStrain, type DelegationOutlook, outlookBecause } from '@/game/team/capacity'
 import { money } from '@/lib/formatting/labels'
 import { cn } from '@/lib/utils/cn'
 import type { InvestigationDef } from '@/game/types'
@@ -57,7 +57,8 @@ export function InvestigationPanel() {
     return true
   })
 
-  const capacityShort = (investigation: InvestigationDef) =>
+  // One enquiry always fits: the team makes room for it (46d1019 playtest, MN-88).
+  const capacityShort = (investigation: InvestigationDef) => !roomForOneEnquiry(state, investigation.capacityPerDay, investigation.id) &&
     Object.entries(investigation.capacityPerDay).some(
       ([fn, demand]) => (demand ?? 0) > availableCapacity(state, fn as never),
     )

@@ -49,6 +49,8 @@ export function currentQuarter(day: number): number {
 export interface VisibleRisk {
   id: string
   title: string
+  /** The hypothesis title it was raised under, when that differs (46d1019 playtest, MN-09). */
+  raisedAs?: string
   statement: string
   status: string
   band: RiskBand
@@ -95,9 +97,11 @@ export function visibleRisks(state: GameState, index: ContentIndex): VisibleRisk
     const hasInvalidatedAssumption = runtime.assumptionIds.some(
       (id) => state.assumptions.assumptions[id]?.status === 'invalidated',
     )
+    const raisedAs = Object.values(state.risks.hypotheses).find((hypothesis) => hypothesis.status === 'converted' && hypothesis.linkedScenarioId === runtime.id && hypothesis.title !== def.title)?.title
     out.push({
       id: runtime.id,
       title: def.title,
+      raisedAs,
       statement: def.statement,
       status: runtime.status,
       band: residualBand(assessed?.residual ?? 0),
@@ -666,8 +670,13 @@ export function teamHealthClause(state: GameState): string | undefined {
 
 /** Compact summaries name every struggling function, not just the worst one. */
 export function teamWellbeingNotes(state: GameState): string[] {
-  return CYBER_FUNCTIONS.filter((fn) => (state.team.functions[fn]?.morale ?? 1) < 0.45)
+  const notes = CYBER_FUNCTIONS.filter((fn) => (state.team.functions[fn]?.morale ?? 1) < 0.45)
     .map((fn) => { const runtime = state.team.functions[fn]!; const next = nextFunctionMorale(state, fn); return `${functionTitle(fn)} ${moraleLabel(runtime.morale).toLowerCase()} · ${next > runtime.morale ? 'recovering' : next < runtime.morale ? 'declining' : 'holding'} · ${runtime.committed}/${runtime.capacity} days committed · ${runtime.vacancies} ${runtime.vacancies === 1 ? 'vacancy' : 'vacancies'}` })
+  // The whole team's empty posts, as the review counts them: the sidebar said
+  // "2 vacancies" beside a review's "5 posts empty" (46d1019 playtest, MN-89).
+  const empty = CYBER_FUNCTIONS.reduce((sum, fn) => sum + (state.team.functions[fn]?.vacancies ?? 0), 0)
+  if (notes.length > 0 && empty > 0) notes.push(`${empty} ${empty === 1 ? 'post' : 'posts'} empty across the team`)
+  return notes
 }
 
 /**

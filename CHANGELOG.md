@@ -18,6 +18,14 @@ The sixteenth round of AI playtests.
 - Candour about the unknown is no longer ticked for you on board papers.
 - "Take it to the board" says when there is no attention left, and starting
   a programme warns when it will overload a team.
+- The team always makes room for one recovery test, readiness review or
+  threat hunt, even while programmes hold its people.
+- Taking the restore window clears the programme's matching blocker.
+- The start screen shows every saved campaign, not only four.
+- A risk raised from a hypothesis keeps the name you gave it beside the
+  scenario's own.
+- The review says an attack that gave up was a different one from the
+  year's incidents, and a few lines that contradicted each other are gone.
 
 ## 0.1.0-rc.8 — 28 November 2026 — eighth release candidate
 

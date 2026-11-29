@@ -25,6 +25,8 @@ describe('player actions', () => {
   it('refuses work the team has no capacity for', () => {
     const { state, index } = gameOn('act-2')
     for (const fn of Object.values(state.team.functions)) fn.committed = fn.capacity
+    // One enquiry always fits since 29 November; a second does not (46d1019 playtest, MN-88).
+    state.team.assignments.push({ id: 'running', kind: 'investigation', refId: 'inv-recovery-test', title: 'Running', leaderId: 'lead-ir', startedDay: 0, dueDay: 30, progress: 0, capacityPerDay: {}, status: 'running', quality: 0, delivered: false, producedEvidenceIds: [] } as never)
     const result = applyAction(state, index, {
       type: 'startInvestigation',
       investigationId: 'inv-access-review',

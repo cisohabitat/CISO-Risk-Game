@@ -56,7 +56,7 @@ export function CampaignFeedbackView({ kind }: { kind: 'decision' | 'quarter' })
         {messages.length > 0 && <div className="mt-3"><Disclosure summary={plural(messages.length, 'new message')}>
           <ul className="space-y-2">{messages.map((message) => <li key={message.id}><button type="button" className="text-left underline decoration-line-strong underline-offset-4 hover:text-accent-ink" onClick={() => { setUi({ selectedMessageId: message.id }); setScreen('inbox') }}>{message.subject}</button></li>)}</ul>
         </Disclosure></div>}
-        <p className="mt-3 text-xs leading-relaxed text-ink-faint">This is what changed straight away. Later effects will appear as the organisation responds.</p>
+        <p className="mt-3 text-xs leading-relaxed text-ink-faint">This is what changed straight away. Later effects will appear as the organisation responds.{state.paused ? ' The clock is paused; choose a speed to go on.' : ''}</p>
       </div>
     </section>
   }

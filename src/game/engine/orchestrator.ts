@@ -23,7 +23,7 @@ import { applyEffects, recordAssumption, scheduledEffectDay } from './effects'
 import { closePlayedYear, tickDay, type TickResult } from './tick'
 export type { TickResult }
 import { createInitialState, type NewGameOptions } from './setup'
-import { canAfford, functionName, mostPressedFunction, refreshCommittedCapacity } from '../team/capacity'
+import { canAfford, functionName, mostPressedFunction, refreshCommittedCapacity, roomForOneEnquiry } from '../team/capacity'
 import { startInvestigation } from '../team/assignments'
 import { remember } from '../stakeholders/relationships'
 import { meetingAccount } from '../stakeholders/meeting'
@@ -446,7 +446,7 @@ export function applyAction(state: GameState, index: ContentIndex, action: Playe
       }
       const leader = state.team.leaders[action.leaderId]
       if (!leader) return fail('That leader is not available.')
-      if (!canAfford(state, def.capacityPerDay)) {
+      if (!canAfford(state, def.capacityPerDay) && !roomForOneEnquiry(state, def.capacityPerDay, def.id)) {
         return fail('That team does not have the capacity. Something else has to give.')
       }
       if (state.resources.focusRemaining < def.focusCost) {

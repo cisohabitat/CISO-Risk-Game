@@ -50,3 +50,22 @@ describe('46d1019 playtest fixes', () => {
     expect(def.milestones.find((m) => m.name === 'Standing access removed')!.supersedes).toEqual({ decisionId: 'dec-msp-access', optionIds: ['opt-msp-monitor', 'opt-msp-nothing'] })
   })
 })
+
+// "Fix all" on the 46d1019 report (owner, 29 November).
+describe('46d1019 fix all', () => {
+  it('lets one enquiry start when the team is held by programmes (MN-88)', async () => {
+    const { roomForOneEnquiry } = await import('@/game/team/capacity')
+    const state = newGame(index, { seed: 'room-for-one' })
+    for (const fn of Object.values(state.team.functions)) fn.committed = fn.capacity
+    expect(roomForOneEnquiry(state)).toBe(true)
+    state.resources.focusRemaining = 5
+    const result = applyAction(state, index, { type: 'startInvestigation', investigationId: 'inv-recovery-test', leaderId: index.content.leaders[0]!.id })
+    expect(result.ok, result.message).toBe(true)
+    expect(roomForOneEnquiry(state)).toBe(false)
+  })
+
+  it('does not raise the window blocker after the window was taken (MN-107)', () => {
+    const blocker = index.programme.get('prog-ransomware')!.blockers.find((b) => b.id === 'blk-ransom-window')!
+    expect(blocker.unlessCondition).toEqual({ kind: 'decision.optionTaken', decisionId: 'dec-q4-recovery-window', optionId: 'opt-q4-recovery-now' })
+  })
+})

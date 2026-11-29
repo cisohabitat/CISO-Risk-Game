@@ -5070,6 +5070,12 @@ incident response decisions opened in tick step 12 without a pause reason.
 The refunds became decisions, which moved the seeded draws; the facilitator
 seeds were re-picked.
 
+The owner then asked for the rest. Room for any enquiry over capacity was
+tried first and let a busy CISO year starve its programmes (finished 1.4 to
+1.2 over 30 ladder seeds); room for one verification enquiry leaves the
+ladder where it was. The four-save "eviction" was the start screen showing
+four.
+
 ## 28 November 2026 — 15-run matrix on ff524f9 (pass 15)
 
 Recorded in `docs/playtests/2026-11-28-owner-supplied-ff524f9-matrix.md`.

@@ -103,7 +103,10 @@ export function ProgrammesScreen() {
                         {statusLabel(programme.status)}{programme.status === 'complete' && programme.descoped ? ', last stage dropped' : ''}
                       </Badge>
                     </div>
-                    {programme.latestBlockerNote && <p className="text-xs text-ink-muted">Latest recorded blocker update: {programme.latestBlockerNote}</p>}
+                    {/* Labelled as earlier when another blocker is current: it
+                        described a lifted freeze beside a live one (46d1019
+                        playtest, MN-108). */}
+                    {programme.latestBlockerNote && <p className="text-xs text-ink-muted">{programme.blockers.length > 0 && !programme.blockers.some((blocker) => programme.latestBlockerNote!.includes(blocker.name)) ? 'Earlier blocker update' : 'Latest recorded blocker update'}: {programme.latestBlockerNote}</p>}
 
                     <Meter
                       label="Delivered"

@@ -505,7 +505,10 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
           : `${name} on ${dateOf(days[0]!)}, and again on ${list}, by ${routes.size === runs.length ? 'a different route each time' : 'more than one route'}`
       })
       lines.unshift('Resilience is how the organisation came through, not whether the way in was closed.')
-      if (tested && band(resilience) === 'developing') lines.unshift('Developing resilience means real damage before recovery.')
+      // Only when the damage put it there: a year capped for building nothing
+      // read "little lasting damage" beside "real damage" (46d1019 playtest,
+      // CS-43).
+      if (tested && band(resilience) === 'developing' && clamp01(1 - worstConsequence * 0.8) < 0.52) lines.unshift('Developing resilience means real damage before recovery.')
       // The dimension counted a production restore as an exercise; this line
       // did not, and said "never exercised" under a restore that came back in
       // three and a half hours. Found by the second observed playtest.
@@ -529,7 +532,10 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
           ? `; ${held.length === 1 ? 'it was not' : 'none was'} seen at the time, and the year end is the first you hear of ${held.length === 1 ? 'it' : 'them'}`
           : `; ${unseen} of them ${unseen === 1 ? 'was' : 'were'} not seen at the time`
         lines.push(
-          `${held.length} attack${held.length === 1 ? '' : 's'} gave up at a control that held, at ${where.length > 1 ? `${where.slice(0, -1).join(', ')} and ${where.at(-1)}` : where[0]}${seenNote}`,
+          // Said apart from the incidents: "gave up at a control that held"
+          // read as a second account of an incident that got through
+          // (46d1019 playtest, MN-87).
+          `${incidents.length > 0 ? `Apart from the incident${incidents.length === 1 ? '' : 's'} above, ` : ''}${held.length} ${incidents.length > 0 ? 'other ' : ''}attack${held.length === 1 ? '' : 's'} gave up at a control that held, at ${where.length > 1 ? `${where.slice(0, -1).join(', ')} and ${where.at(-1)}` : where[0]}${seenNote}`,
         )
       }
       const restores = [
@@ -1113,7 +1119,7 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
     // A letter left unopened is said to be one: "on 17 February, the CEO has
     // noticed…" read as an event the player was never shown (427b290
     // playtest, MJ-15).
-    if (returns.length > 0) narrative.push(`"${option.label}"${runtime.resolvedByDefault ? ', taken by default,' : ''} on "${def.title}" came back later: ${returns.map((message) => `on ${dateOf(message.day)}${message.read ? '' : ', in a letter you did not open'}, ${what(message).charAt(0).toLowerCase()}${what(message).slice(1)}`).join('; ')}.`)
+    if (returns.length > 0) narrative.push(`"${option.label}"${runtime.resolvedByDefault ? ', taken by default,' : ''} on "${def.title}" came back later: ${returns.map((message) => `on ${dateOf(message.day)}${message.read ? '' : ', in a letter left unopened'}, ${what(message).charAt(0).toLowerCase()}${what(message).slice(1)}`).join('; ')}.`)
   }
 
   const businessOutcome =

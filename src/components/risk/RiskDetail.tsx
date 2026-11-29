@@ -83,6 +83,7 @@ export function RiskDetail({ risk }: { risk: VisibleRisk }) {
         {risk.status === 'accepted' && <><RiskAcceptanceAppetite scenarioId={risk.id} /><p className="text-sm text-ink-muted">Acceptance ends {state.risks.scenarios[risk.id]?.acceptedUntilDay !== undefined ? shortDate(state.risks.scenarios[risk.id]!.acceptedUntilDay!) : 'on an unrecorded date'}. An assessment review can be due earlier without ending the acceptance.</p></>}
         <div>
           <h2 className="text-lg font-semibold text-balance">{risk.title}</h2>
+          {risk.raisedAs && <p className="text-sm text-ink-muted">You raised this as "{risk.raisedAs}".</p>}
           <p className="reading-copy mt-2 text-sm text-ink-muted text-pretty">{risk.statement}</p>
           <Terms text={`${risk.title} ${risk.statement}`} className="mt-2" />
           {risk.trend && (

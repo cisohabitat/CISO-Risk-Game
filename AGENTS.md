@@ -575,6 +575,10 @@ changes.
   - A milestone may carry `supersedes: { decisionId, optionIds }`; its
     letter names the choice it replaces.
   - The board paper's uncertainty box starts unticked.
+  - `roomForOneEnquiry` (`src/game/team/capacity.ts`): with no enquiry
+    running, a `VERIFICATION_ENQUIRIES` enquiry may start over capacity.
+  - `blk-ransom-window` has an `unlessCondition` on the window decision.
+  - `VisibleRisk.raisedAs` carries a converted hypothesis's title.
 - `DIVERSION_DAYS` is 40 since 27 November (was 60), to bring competent CISO
   play back to about three objectives.
 - A security check on an objective is a stop (`objective-check`), named by

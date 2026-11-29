@@ -66,3 +66,35 @@ Checked, not defects, or owner calls:
   destructive attack).
 
 Tests: `tests/engine/pass16-fixes.test.ts`.
+
+## Fix all (29 November)
+
+The owner then asked for the rest to be fixed.
+
+| Issue | Change |
+|---|---|
+| MN-88 | When no enquiry is running, one verification enquiry (the recovery test, the IR readiness review or a threat hunt) may start over capacity; its load still counts. Allowing any enquiry let a busy CISO year starve its programmes (finished 1.4 to 1.2 over 30 seeds), so it is verification only. |
+| MN-107 | "Take the window now" clears the restore-window blocker, and the blocker does not arise after it. |
+| MN-108, CS-41 | A blocker update about an earlier blocker is labelled "Earlier blocker update". |
+| CS-43 | "Developing resilience means real damage before recovery" only when damage put it there. |
+| MN-87 | An attack that gave up at a control is said apart from the year's incidents ("Apart from the incident above, 1 other attack gave up…"). |
+| MN-94 | The acceptance renewal offers "Resource constraints require deferral". |
+| MN-81 | No save was evicted: the start screen showed four. It now offers the older ones. |
+| MN-09 | A risk raised from a hypothesis says what the player raised it as, in the register and on the risk. |
+| MN-105 | The decision receipt says when the clock is paused. |
+| CS-32 | "in a letter left unopened", not "you did not open". |
+| MN-89 | The sidebar adds the team's empty posts, as the review counts them. |
+
+Not changed:
+- **MN-98, MN-102:** the Q1 paper stop is in the engine and held in eight of
+  nine runs; the one-day hops in an incident are SOC warnings, each a stop.
+- **CS-42:** the review and the Programmes screen use the same figure; the
+  two readings were three weeks apart.
+- **MN-92:** the 17 December letter is a notice, and its narration is keyed
+  to its words.
+- **MJ-19 / MN-86 (what "Stop something" stops), MJ-06, MJ-40:** design.
+
+Measured: `pnpm ladder sweep 30` reads incidents 0.50 / 1.50 / 1.83 and
+programmes finished 1.7 / 1.5 / 1.0, against 0.53 / 1.47 / 1.83 and
+1.7 / 1.4 / 1.0 before. Soak clean over 300 years and 60 two-year
+campaigns; coverage 94% of events, 54 of 54 decisions.

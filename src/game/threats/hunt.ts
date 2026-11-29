@@ -7,7 +7,7 @@
  */
 import type { ContentIndex, CyberFunction, GameState } from '../types'
 import { money } from '../types'
-import { availableCapacity, functionName } from '../team/capacity'
+import { availableCapacity, functionName, roomForOneEnquiry } from '../team/capacity'
 import { dateOf, YEAR_LAST_DAY } from '../time'
 
 export const HUNT_ID = 'inv-threat-hunt'
@@ -23,7 +23,7 @@ export function huntBlockedReason(state: GameState, index: ContentIndex): string
     return `A hunt costs ${money(def.budgetCost)}, more than the ${money(Math.max(0, state.resources.budgetRemaining))} left this year.`
   }
   const short = Object.entries(def.capacityPerDay).find(([fn, demand]) => (demand ?? 0) > availableCapacity(state, fn as CyberFunction))?.[0]
-  if (short) return `The ${functionName(short)} team has no spare capacity for a hunt.`
+  if (short && !roomForOneEnquiry(state, def.capacityPerDay, HUNT_ID)) return `The ${functionName(short)} team has no spare capacity for a hunt.`
   return undefined
 }
 
