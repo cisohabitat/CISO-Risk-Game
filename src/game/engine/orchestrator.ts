@@ -441,7 +441,9 @@ export function applyAction(state: GameState, index: ContentIndex, action: Playe
       const def = index.investigation.get(action.investigationId)
       if (!def) return fail('That line of enquiry is not available.')
       if (!def.repeatable) {
-        const already = state.team.assignments.some((a) => a.refId === def.id)
+        // A stopped enquiry can be commissioned again: "Stop something"
+        // left one unrecoverable (46d1019 playtest, MN-83).
+        const already = state.team.assignments.some((a) => a.refId === def.id && a.status !== 'abandoned')
         if (already) return fail('That work has already been commissioned.')
       }
       const leader = state.team.leaders[action.leaderId]

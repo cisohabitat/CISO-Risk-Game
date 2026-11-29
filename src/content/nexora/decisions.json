@@ -332,6 +332,14 @@
             { "type": "stakeholder.trust", "stakeholderId": "stk-cfo", "delta": -0.03, "reason": "You added cost and time to the integration." },
             { "type": "control.coverage", "controlId": "ctl-segmentation", "delta": 0.06 }
           ] },
+        { "id": "opt-acq-own-rules", "label": "Connect behind boundary rules your own team writes", "description": "No quarantine zone to buy: your engineers write and police the rules between the estates themselves.", "visibleKnownEffects": ["Costs no money", "An engineer's time for two months", "Thinner than a quarantine zone"],
+          "requirements": { "focus": 2 },
+          "immediateEffects": [
+            { "type": "objective.delay", "objectiveId": "obj-acquisition", "days": 20 },
+            { "type": "capacity.change", "fn": "engineering", "delta": -1 },
+            { "type": "control.coverage", "controlId": "ctl-segmentation", "delta": 0.03 }
+          ],
+          "delayedEffects": [ { "dayOffset": 60, "effects": [ { "type": "capacity.change", "fn": "engineering", "delta": 1 } ], "note": "The boundary rules between Nexora and Kestrel are written and handed to operations." } ] },
         { "id": "opt-acq-delay", "label": "Refuse connection until due diligence is done", "description": "No network join until someone has actually looked.", "visibleKnownEffects": ["Deal value realisation slips", "The CFO will escalate"],
           "immediateEffects": [
             { "type": "stakeholder.trust", "stakeholderId": "stk-cfo", "delta": -0.14, "reason": "You blocked the integration." },

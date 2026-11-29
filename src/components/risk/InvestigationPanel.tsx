@@ -13,7 +13,7 @@ import { DIFFICULTY_PROFILES } from '@/game/engine/setup'
 import { ENQUIRY_THEMES } from '@/game/types'
 import { evaluateCondition } from '@/game/events/conditions'
 import { availableCapacity, functionName, roomForOneEnquiry, delegationOutlook, delegationQuality, leaderAsAssigned, teamStrain, type DelegationOutlook, outlookBecause } from '@/game/team/capacity'
-import { money } from '@/lib/formatting/labels'
+import { money, shortDate } from '@/lib/formatting/labels'
 import { cn } from '@/lib/utils/cn'
 import type { InvestigationDef } from '@/game/types'
 
@@ -53,7 +53,7 @@ export function InvestigationPanel() {
   const topConcern = topConcerns(state, index, 1)[0]?.id
   const available = index.content.investigations.filter((investigation) => {
     if (investigation.requiresCondition && !evaluateCondition(state, index, investigation.requiresCondition)) return false
-    if (!investigation.repeatable && state.team.assignments.some((a) => a.refId === investigation.id)) return false
+    if (!investigation.repeatable && state.team.assignments.some((a) => a.refId === investigation.id && a.status !== 'abandoned')) return false
     return true
   })
 
@@ -167,6 +167,13 @@ export function InvestigationPanel() {
                         {onTopConcern && <Badge tone="accent" glyph={false}>Speaks to your top concern</Badge>}
                       </div>
                       <p className="mt-1 flex-1 text-sm text-ink-muted text-pretty">{investigation.description}</p>
+                      {/* Said when it has been done: a finished hunt was offered
+                          again at full price with no word of it (46d1019
+                          playtest, MN-58). */}
+                      {(() => {
+                        const last = state.team.assignments.filter((a) => a.refId === investigation.id && a.status === 'complete').at(-1)
+                        return last ? <p className="mt-1 text-xs text-ink-muted">Last completed {shortDate(last.dueDay)}; commissioning it again pays for it again.</p> : null
+                      })()}
                       <Terms text={`${investigation.name} ${investigation.description}`} className="mt-2" />
                       {/* One risk to a line, as the programme cards list what
                           they treat: run together with semicolons in the

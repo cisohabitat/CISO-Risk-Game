@@ -210,7 +210,7 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
         // playtest, MJ-05).
         const examinedSystems = Object.values(state.organisation.nodes).filter((node) => node.exists && node.discovered && node.verified).length
         const named = discovery.systems.discovered - examinedSystems
-        return `${examinedSystems === 0 ? 'None' : examinedSystems} of ${discovery.systems.total} systems examined by your own enquiries; ${named} more named in correspondence or inherited and taken on trust; ${discovery.systems.remaining} never came to light`
+        return `${examinedSystems === 0 ? 'None' : examinedSystems} of ${discovery.systems.total} systems examined by your own work (enquiries, and decisions that had something checked); ${named} more named in correspondence or inherited and taken on trust; ${discovery.systems.remaining} never came to light`
       })(),
       `${discovery.dependencies.discovered} of ${discovery.dependencies.total} dependencies known by the year end; ${discovery.dependencies.remaining} never came to light`,
       `${examined.examined} of ${examined.reachable} things you could have examined yourself, you did`,

@@ -6,6 +6,21 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+## 0.1.0-rc.10 — 29 November 2026 — tenth release candidate
+
+The last of the sixteenth round's list.
+
+- The Nordic acquiring bank's check needs the card data question answered
+  openly, or egress control in place; a quiet fix no longer clears it.
+- Kestrel has a free way through: boundary rules your own team writes, paid
+  for in attention, an engineer's time and twenty days.
+- "Stop something" stops settled work before anything you started this
+  fortnight.
+- A stopped enquiry can be commissioned again, and a finished one says when
+  it last ran.
+- The review says when the game was updated mid-year and a reload is needed.
+- The player guide's pictures are current.
+
 ## 0.1.0-rc.9 — 29 November 2026 — ninth release candidate
 
 The sixteenth round of AI playtests.

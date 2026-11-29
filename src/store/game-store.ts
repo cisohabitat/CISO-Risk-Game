@@ -537,8 +537,13 @@ export const useGameStore = create<GameStore>((set, get) => ({
       const holdsReview = handover?.gameId === next.gameId && handover.year === (next.year ?? 1)
       set({ state: next, ui: { ...get().ui, boardDraft: undefined, riskTab: undefined, selectedProgrammeId: undefined, openDecisionId: undefined, glossaryOpen: false, glossaryTerm: undefined, screen: holdsReview ? 'inbox' : 'debrief' } })
       void saveSafely(next, index, {}, (message) => get().pushToast(message, 'warning'))
-    } catch {
-      if (get().state === source) get().pushToast('The annual review could not be prepared. Your campaign is kept. Export it before reloading to try again.', 'warning')
+    } catch (error) {
+      // A new version deployed while the tab was open: the review's file has
+      // a new name, and the old one is gone (46d1019 playtest, MN-57).
+      const updated = error instanceof Error && /dynamically imported module|Failed to fetch|Importing a module script failed|Loading chunk/i.test(error.message)
+      if (get().state === source) get().pushToast(updated
+        ? 'The game was updated while you played. Your campaign is saved: reload the page and Continue to write the review.'
+        : 'The annual review could not be prepared. Your campaign is kept. Export it before reloading to try again.', 'warning')
     }
   },
 

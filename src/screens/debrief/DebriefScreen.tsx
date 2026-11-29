@@ -135,7 +135,7 @@ export function DebriefScreen() {
           }
         >
           {writingReview && <p role="status">Preparing the annual review. Time is held while it loads.</p>}
-          {reviewError && <p role="alert">The review could not be prepared. Your campaign is kept. Choose Keep playing to export it, then reload and Continue to try again.</p>}
+          {reviewError && <p role="alert">The review could not be prepared. Your campaign is kept. If the game was updated while you played, reload the page and Continue. Otherwise choose Keep playing to export it, then reload and Continue to try again.</p>}
         </Dialog>
       </div>
     )

@@ -98,3 +98,22 @@ Measured: `pnpm ladder sweep 30` reads incidents 0.50 / 1.50 / 1.83 and
 programmes finished 1.7 / 1.5 / 1.0, against 0.53 / 1.47 / 1.83 and
 1.7 / 1.4 / 1.0 before. Soak clean over 300 years and 60 two-year
 campaigns; coverage 94% of events, 54 of 54 decisions.
+
+## The last of the list (29 November)
+
+After rc.9 the owner asked for what remained, including the design calls.
+
+| Issue | Change |
+|---|---|
+| MN-34 | The Nordic bank's check clears on telling the acquiring bank, or on egress control covering card data; a quiet fix no longer clears it. |
+| MN-57 | A review that cannot load after a deploy says the game was updated and to reload. |
+| MN-83, MN-58 | A stopped enquiry can be commissioned again; a finished repeatable one says when it last completed. |
+| MN-69 | The systems line says "examined by your own work (enquiries, and decisions that had something checked)": decisions verify systems too. |
+| MJ-19, MN-86 | "Stop something" stops the latest work running at least a fortnight, enquiries before programmes, before anything newer. |
+| MJ-23 (Kestrel) | A free option, "Connect behind boundary rules your own team writes": 2 attention, an engineer for two months, 20 days of delay, and it satisfies the integration auditors. |
+| Guide | `pnpm guide:shots` re-run; eleven pictures changed. |
+| `CLAUDE.md` | Figures dated and re-measured: critical path 219.5 / 221 kB, campaign 92.4 / 94 kB. |
+
+Not changed: MN-76 (the review dates when an assumption was relied on, the
+card when it failed); a guaranteed Guided incident (the facilitator's quiet
+year); the 17 December notice's title (its narration).

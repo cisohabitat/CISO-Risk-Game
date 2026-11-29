@@ -5061,6 +5061,13 @@ Also fixed:
 
 The ladder's figures are unchanged from rc.5.
 
+## 29 November 2026 — the last of the pass 16 list
+
+The Nordic check had passed on any answer to the card-data question, quiet
+fix included. "Stop something" took the newest work. Both are changed, a
+free Kestrel option added, and the guide re-photographed. The facilitator
+seeds hold.
+
 ## 29 November 2026 — 15-run matrix on 46d1019 (pass 16)
 
 Recorded in `docs/playtests/2026-11-29-owner-supplied-46d1019-matrix.md`.

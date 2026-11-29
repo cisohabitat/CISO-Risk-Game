@@ -96,41 +96,47 @@ export type StoppedWork =
  * option can name it before it is chosen: it paused a programme started the
  * day before without saying which (baf4cf9 playtest, MJ-19).
  */
-export function stopCandidate(state: GameState, index: ContentIndex, fn: CyberFunction): StoppedWork | undefined {
-  const running = state.team.assignments.filter(
+/**
+ * What "Stop something" stops on a function: the latest work that has been
+ * running at least a fortnight, enquiries before programmes, and only then
+ * something newer. It stopped an enquiry commissioned the day before, whose
+ * money was already spent (46d1019 playtest, MN-86, MJ-19; owner,
+ * 29 November).
+ */
+const SETTLED_DAYS = 14
+
+function pickStop(state: GameState, index: ContentIndex, fn: CyberFunction): { enquiry?: AssignmentState; programme?: GameState['programmes']['programmes'][string] } {
+  const enquiries = state.team.assignments.filter(
     (assignment) => assignment.status === 'running' && assignment.kind === 'investigation' && (assignment.capacityPerDay[fn] ?? 0) > 0,
   )
-  const enquiry = running.reduce<AssignmentState | undefined>((latest, a) => (!latest || a.startedDay > latest.startedDay ? a : latest), undefined)
-  if (enquiry) return { kind: 'investigation', id: enquiry.id, title: enquiry.title }
-  const live = Object.values(state.programmes.programmes).filter(
+  const programmes = Object.values(state.programmes.programmes).filter(
     (programme) => (programme.status === 'active' || programme.status === 'at-risk') && (index.programme.get(programme.id)?.capacityDemand[fn] ?? 0) > 0,
   )
-  const programme = live.reduce<(typeof live)[number] | undefined>((latest, c) => (!latest || (c.startedDay ?? 0) > (latest.startedDay ?? 0) ? c : latest), undefined)
+  const settled = (day: number | undefined) => state.currentDay - (day ?? 0) >= SETTLED_DAYS
+  const latestEnquiry = (list: AssignmentState[]) => list.reduce<AssignmentState | undefined>((latest, a) => (!latest || a.startedDay > latest.startedDay ? a : latest), undefined)
+  const latestProgramme = (list: typeof programmes) => list.reduce<(typeof programmes)[number] | undefined>((latest, c) => (!latest || (c.startedDay ?? 0) > (latest.startedDay ?? 0) ? c : latest), undefined)
+  const enquiry = latestEnquiry(enquiries.filter((a) => settled(a.startedDay)))
+  if (enquiry) return { enquiry }
+  const programme = latestProgramme(programmes.filter((p) => settled(p.startedDay)))
+  if (programme) return { programme }
+  const fresh = latestEnquiry(enquiries)
+  if (fresh) return { enquiry: fresh }
+  const freshProgramme = latestProgramme(programmes)
+  return freshProgramme ? { programme: freshProgramme } : {}
+}
+
+export function stopCandidate(state: GameState, index: ContentIndex, fn: CyberFunction): StoppedWork | undefined {
+  const { enquiry, programme } = pickStop(state, index, fn)
+  if (enquiry) return { kind: 'investigation', id: enquiry.id, title: enquiry.title }
   return programme ? { kind: 'programme', id: programme.id, title: index.programme.get(programme.id)?.name ?? programme.id } : undefined
 }
 
 export function stopWork(state: GameState, index: ContentIndex, fn: CyberFunction): StoppedWork | undefined {
-  const running = state.team.assignments.filter(
-    (assignment) => assignment.status === 'running' && assignment.kind === 'investigation',
-  )
-  const onFunction = running.filter((assignment) => (assignment.capacityPerDay[fn] ?? 0) > 0)
-  const enquiry = onFunction.reduce<AssignmentState | undefined>(
-    (latest, assignment) => (!latest || assignment.startedDay > latest.startedDay ? assignment : latest),
-    undefined,
-  )
+  const { enquiry, programme } = pickStop(state, index, fn)
   if (enquiry) {
     enquiry.status = 'abandoned'
     return { kind: 'investigation', id: enquiry.id, title: enquiry.title }
   }
-
-  const live = Object.values(state.programmes.programmes).filter(
-    (programme) => (programme.status === 'active' || programme.status === 'at-risk')
-      && (index.programme.get(programme.id)?.capacityDemand[fn] ?? 0) > 0,
-  )
-  const programme = live.reduce<(typeof live)[number] | undefined>(
-    (latest, candidate) => (!latest || (candidate.startedDay ?? 0) > (latest.startedDay ?? 0) ? candidate : latest),
-    undefined,
-  )
   if (!programme) return undefined
   programme.status = 'paused'
   return { kind: 'programme', id: programme.id, title: index.programme.get(programme.id)?.name ?? programme.id }

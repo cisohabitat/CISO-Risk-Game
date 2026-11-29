@@ -69,3 +69,35 @@ describe('46d1019 fix all', () => {
     expect(blocker.unlessCondition).toEqual({ kind: 'decision.optionTaken', decisionId: 'dec-q4-recovery-window', optionId: 'opt-q4-recovery-now' })
   })
 })
+
+// The last of the list (owner, 29 November).
+describe('46d1019, the last of the list', () => {
+  it('does not clear the Nordic check on a quiet card fix (MN-34)', () => {
+    const gate = index.content.objectives.find((o) => o.id === 'obj-new-market')!.gate!
+    expect(JSON.stringify(gate.condition)).toContain('opt-card-disclose')
+    expect(JSON.stringify(gate.condition)).not.toContain('decision.resolved')
+  })
+
+  it('lets a free Kestrel option satisfy the auditors (MJ-23)', () => {
+    const gate = index.content.objectives.find((o) => o.id === 'obj-acquisition')!.gate!
+    expect(JSON.stringify(gate.condition)).toContain('opt-acq-own-rules')
+    const option = index.decision.get('dec-acquisition-integration')!.options.find((o) => o.id === 'opt-acq-own-rules')!
+    expect(option.immediateEffects.some((e) => e.type === 'budget.change')).toBe(false)
+  })
+
+  it('stops settled work before something started this fortnight (MJ-19)', async () => {
+    const { stopCandidate } = await import('@/game/team/assignments')
+    const state = newGame(index, { seed: 'stop-settled' })
+    state.currentDay = 100
+    const base = { kind: 'investigation', leaderId: 'lead-soc', dueDay: 140, progress: 0, capacityPerDay: { soc: 1 }, status: 'running', quality: 0, delivered: false, producedEvidenceIds: [] }
+    state.team.assignments.push({ ...base, id: 'old', refId: 'inv-threat-hunt', title: 'Old', startedDay: 70 } as never, { ...base, id: 'new', refId: 'inv-recovery-test', title: 'New', startedDay: 99 } as never)
+    expect(stopCandidate(state, index, 'soc')?.id).toBe('old')
+  })
+
+  it('commissions a stopped enquiry again (MN-83)', () => {
+    const state = newGame(index, { seed: 'recommission' })
+    state.resources.focusRemaining = 5
+    state.team.assignments.push({ id: 'gone', kind: 'investigation', refId: 'inv-access-review', title: 'Access review', leaderId: 'lead-grc', startedDay: 0, dueDay: 20, progress: 0.2, capacityPerDay: {}, status: 'abandoned', quality: 0, delivered: false, producedEvidenceIds: [] } as never)
+    expect(applyAction(state, index, { type: 'startInvestigation', investigationId: 'inv-access-review', leaderId: 'lead-grc' }).ok).toBe(true)
+  })
+})

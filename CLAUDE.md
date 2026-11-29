@@ -187,10 +187,14 @@ cutting a release follows `docs/release/RELEASING.md`.
 
 Measured, not yet fixed. Ranked. Everything that used to sit here about the
 risk bands, executive patience, the noise dial and the board's standing has
-been fixed and moved to `docs/FINDINGS.md`.
+been fixed and moved to `docs/FINDINGS.md`. Figures below carry the date they
+were measured; the design changes of 25–29 November moved several of them,
+and each playtest matrix in `docs/playtests/` records the measurements after
+its round.
 
-- **Almost nobody has played this.** Fourteen playtest reports in
-  `docs/playtests/` are an AI driving a browser; the four of the 9 October
+- **Almost nobody has played this.** The 46 records in `docs/playtests/`
+  (27 of them owner-supplied 15-run matrices, to 29 November) are an AI
+  driving a browser; the four of the 9 October
   panel and their synthesis list what was fixed from them and what needs
   people or authored content. The owner has played one year
   and it felt right, but a designer cannot say whether the game teaches itself.
@@ -331,14 +335,14 @@ been fixed and moved to `docs/FINDINGS.md`.
   year now feels heard is a playtest question.
 
 - **The campaign content now loads on demand, not with the first screen.**
-  The code/CSS/font critical path is 209.7 kB against a 221 kB limit (`pnpm size`, 14 November; it was 192.7 kB on 25 October, and the Briefing panels added since are most of the rise) including
+  The code/CSS/font critical path is 219.5 kB against a 221 kB limit (`pnpm size`, 29 November; 209.7 kB on 14 November and 192.7 kB on 25 October, and the Briefing panels added since are most of the rise) including
   the self-hosted display font (the first portrait pass was 184.1 kB against
   185 for JS/CSS; the annual review loads with the review screen), and
   content no longer adds to it. The approved title screen additionally fetches
   one decorative scene: 119.2 KiB desktop or 75.7 KiB phone, with complete
   rendering budgets of 350/320 KiB enforced by `pnpm size`. Including the
   background campaign prefetch, visit budgets are 450/410 KiB.
-  The campaign chunk has its own budget, 94 kB (92 until 29 November, when it reached 92.2 kB). It reached 91.2 kB; on
+  The campaign chunk has its own budget, 94 kB (92 until 29 November, when it reached 92.2 kB; 92.4 kB with the Kestrel option the same day). It reached 91.2 kB; on
   28 October Year Two's events and decisions became a download of their own
   (8.3 kB, fetched when a second year begins), and the campaign was 84.6 kB; on
   14 November it is 86.9 kB.
