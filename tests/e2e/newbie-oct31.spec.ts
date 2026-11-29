@@ -40,6 +40,8 @@ test('the Right Arrow shortcut cannot skip from Week 48 past the year close', as
   save.state.resources.weekIndex = 47
   save.state.decisions.openIds = []
   save.state.threats.actors = {}; save.state.threats.campaigns = []
+  // Guided has a late incident floor since 29 November; this test is about the year close.
+  save.state.flags['incident.floor'] = true
   for (const objective of Object.values(save.state.business.objectives)) objective.status = 'achieved'
   save.state.events.suppressedEventIds = readdirSync('src/content/nexora/events').filter((file) => file.endsWith('.json')).flatMap((file) => (JSON.parse(readFileSync(`src/content/nexora/events/${file}`, 'utf8')) as { events: { id: string }[] }).events.map((event) => event.id))
   await openPreparedCampaign(page, save)
