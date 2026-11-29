@@ -134,7 +134,11 @@ export function RiskDetail({ risk }: { risk: VisibleRisk }) {
                     <Badge tone={assumption.status === 'invalidated' ? 'high' : assumption.status === 'uncertain' ? 'elevated' : 'low'} glyph={false}>
                       {statusLabel(assumption.status)}
                     </Badge>
-                    <span className="text-pretty">{assumption.statement}</span>
+                    <span className="text-pretty">{assumption.statement}
+                      {/* Both dates, so the review and the card agree on which
+                          is which (46d1019 playtest, MN-76). */}
+                      <span className="block text-xs text-ink-muted">Recorded {shortDate(assumption.createdDay)}{assumption.invalidatedDay !== undefined ? `; stopped holding ${shortDate(assumption.invalidatedDay)}` : ''}</span>
+                    </span>
                   </li>
                 )
               })}

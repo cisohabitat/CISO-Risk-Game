@@ -92,7 +92,7 @@ export interface DifficultyProfile {
    * drawn. Its consequence still reads the controls and recovery in place.
    * CISO years with no incident at all and High years whose first came in
    * November did not test the player (owner, 25 November: design issue F).
-   * Absent on Guided.
+   * Guided has a late one (330) since 29 November.
    */
   incidentFloorDay?: number
   /**
@@ -124,6 +124,11 @@ export const DIFFICULTY_PROFILES: Record<Difficulty, DifficultyProfile> = {
     showsDecisionCoaching: true,
     gatePreview: 'full',
     quietYearFloor: 'Mixed',
+    // Late, so a Guided year can still be quiet for most of it: one with no
+    // incident at all tested nothing (owner, 29 November). Spread over the
+    // two months before by the seed, so between late September and late
+    // November.
+    incidentFloorDay: 330,
   },
   ciso: {
     budgetMultiplier: 1,

@@ -182,7 +182,7 @@
   },
   {
     "eventId": "evt-year-end-notice",
-    "subject": "Your first year review",
+    "subject": "Your year-end review is coming",
     "body": "Your first year is nearly up. I will want to talk about what changed, what you chose not to do, and whether we are in better shape than we were.\n\nBring the honest version.",
     "file": "evt-year-end-notice.mp3",
     "voice": "bf_isabella",

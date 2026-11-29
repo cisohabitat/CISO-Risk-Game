@@ -5061,6 +5061,13 @@ Also fixed:
 
 The ladder's figures are unchanged from rc.5.
 
+## 29 November 2026 — a Guided incident floor
+
+The owner asked for Guided years to be tested too. A floor at day 330 keeps
+most of a quiet year quiet: Guided incidents 0.50 to 1.03 a year, worst
+consequence 0.16 to 0.36 (30 ladder seeds). The facilitator's quiet year is
+now quiet until November.
+
 ## 29 November 2026 — the last of the pass 16 list
 
 The Nordic check had passed on any answer to the card-data question, quiet

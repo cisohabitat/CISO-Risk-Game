@@ -71,9 +71,10 @@ describe('design issues, 25 November', () => {
     expect(option.immediateEffects.find((e) => e.type === 'board.confidence')).toMatchObject({ delta: -0.03 })
   })
 
-  it('F: CISO and High pressure years have an incident by mid-year; Guided does not promise one', () => {
-    expect(DIFFICULTY_PROFILES.guided.incidentFloorDay).toBeUndefined()
-    for (const difficulty of ['ciso', 'high-pressure'] as const) {
+  // Guided has a late floor since 29 November (owner): by late November.
+  it('F: CISO and High pressure years have an incident by mid-year; Guided by late November', () => {
+    expect(DIFFICULTY_PROFILES.guided.incidentFloorDay).toBe(330)
+    for (const difficulty of ['guided', 'ciso', 'high-pressure'] as const) {
       const floor = DIFFICULTY_PROFILES[difficulty].incidentFloorDay!
       for (let i = 0; i < 8; i += 1) {
         const state = newGame(index, { seed: `floor-${difficulty}-${i}`, difficulty })

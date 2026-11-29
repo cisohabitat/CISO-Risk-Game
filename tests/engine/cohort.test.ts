@@ -21,8 +21,11 @@ function idleYear(seed: string, difficulty: 'guided' | 'ciso' = 'ciso'): { famil
 
 describe('the facilitator pack names seeds that still give the years it says', () => {
   // Guided: since 25 November CISO years always have an incident by mid-year.
-  it('class-12 and class-4 are quiet Guided years for a player who does nothing', () => {
-    for (const seed of ['class-12', 'class-4']) expect(idleYear(seed, 'guided'), seed).toEqual([])
+  // Guided has a late incident floor since 29 November, so no year is wholly
+  // quiet; class-12 is quiet until November, and class-8 until October.
+  it('class-12 and class-8 are quiet Guided years until the autumn', () => {
+    expect(idleYear('class-12', 'guided')).toEqual([{ family: 'Ransomware and service encryption', month: 11 }])
+    expect(idleYear('class-8', 'guided')[0]!.month).toBeGreaterThanOrEqual(10)
   })
 
   it('class-5 opens with a ransomware in May', () => {

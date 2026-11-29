@@ -21,6 +21,7 @@ function quiet(day: number) {
   state.events.suppressedEventIds = store.index!.content.events.map((event) => event.id)
   state.pendingEffects = []
   state.threats.actors = {}; state.threats.campaigns = []
+  state.flags['incident.floor'] = true
   for (const objective of Object.values(state.business.objectives)) objective.status = 'achieved'
   useGameStore.setState({ state })
   return state

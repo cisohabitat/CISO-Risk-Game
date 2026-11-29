@@ -153,7 +153,9 @@ had morale recover faster (0.002 / 0.0006 a day below half and
 seven-tenths load) and the competent CISO player is Credible in 10 of 25.
 After the ff524f9 playtest a year needs two finished enquiries to be
 Credible when its blind spots are weak, so that one-enquiry player is Mixed;
-an expert-like player is Credible in 10 of 25.
+an expert-like player is Credible in 10 of 25. On 29 November the owner
+asked for a Guided year to have an incident too: a late floor (day 330), so
+Guided incidents rise from 0.50 to 1.03 a year over 30 ladder seeds.
 On 22 November 2026 the owner chose that a blocker with a price holds its
 programme at 90%, short of its last milestone, until it is paid for
 (`PAID_BLOCKER_HOLD` in `src/game/programmes/progression.ts`). Blockers

@@ -54,6 +54,8 @@ describe('resilience is not awarded for a quiet year', () => {
       // Guided: since 25 November CISO and High years always have an incident
       // by mid-year (design F), so a quiet year is found on Guided.
       const state = newGame(index, { seed: `res-${seed}`, difficulty: 'guided' })
+      // Guided has a late incident floor since 29 November; held off here.
+      state.flags['incident.floor'] = true
       runDays(state, index, 364)
       if (Object.keys(state.incidents.incidents).length > 0) continue
       quiet += 1

@@ -583,6 +583,7 @@ changes.
   - `pickStop` (`src/game/team/assignments.ts`) prefers work settled for
     14 days.
   - `opt-acq-own-rules` satisfies the Kestrel gate.
+  - Guided's profile has `incidentFloorDay: 330`.
 - `DIVERSION_DAYS` is 40 since 27 November (was 60), to bring competent CISO
   play back to about three objectives.
 - A security check on an objective is a stop (`objective-check`), named by

@@ -117,3 +117,12 @@ After rc.9 the owner asked for what remained, including the design calls.
 Not changed: MN-76 (the review dates when an assumption was relied on, the
 card when it failed); a guaranteed Guided incident (the facilitator's quiet
 year); the 17 December notice's title (its narration).
+
+## And the three left (29 November)
+
+| Issue | Change |
+|---|---|
+| Guided incident | Guided has a late incident floor (day 330, spread by the seed between late September and late November). Over 30 ladder seeds Guided incidents rise from 0.50 to 1.03 a year and worst consequence from 0.16 to 0.36; CISO and High pressure are unchanged. No soak year is now without one (was 17%). |
+| Facilitator | `class-12` is the quiet year until 22 November; `class-8` (two different autumns) replaces `class-4`. |
+| MN-76 | The risk's assumption list and the Briefing card show both dates: when it was recorded and when it stopped holding. |
+| 17 December | The chief executive's notice is titled "Your year-end review is coming". Its narration reads only the body, so the recording stands. |

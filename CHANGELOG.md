@@ -6,6 +6,11 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+- A Guided year now has an incident by late November, so no year goes
+  untested; most of it can still be quiet.
+- An assumption shows when it was recorded and when it stopped holding.
+- The chief executive's December letter is titled as the notice it is.
+
 ## 0.1.0-rc.10 — 29 November 2026 — tenth release candidate
 
 The last of the sixteenth round's list.

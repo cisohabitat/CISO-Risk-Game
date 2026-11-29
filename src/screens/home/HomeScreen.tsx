@@ -137,7 +137,7 @@ export function HomeScreen() {
               <CardBody className="flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="font-medium text-balance">An assumption no longer holds: {assumption.statement}</p>
-                  <p className="mt-0.5 text-sm text-ink-muted text-pretty">{assumption.invalidationReason}</p>
+                  <p className="mt-0.5 text-sm text-ink-muted text-pretty">{assumption.invalidationReason} Relied on since {shortDate(assumption.createdDay)}; found not to hold {shortDate(assumption.invalidatedDay!)}.</p>
                 </div>
                 <Button variant="secondary" size="sm" onClick={() => { useGameStore.getState().setUi({ riskTab: 'risks', selectedScenarioId: assumption.linkedScenarioIds[0] }); setScreen('risk') }}>
                   Review the risk
