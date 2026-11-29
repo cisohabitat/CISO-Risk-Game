@@ -6,6 +6,8 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+## 0.1.0-rc.9 — 29 November 2026 — ninth release candidate
+
 The sixteenth round of AI playtests.
 
 - An incident's response decisions stop the clock when they open, so none
