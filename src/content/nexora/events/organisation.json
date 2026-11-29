@@ -943,20 +943,15 @@
       "type": "programme",
       "title": "Two tools doing the same job",
       "from": "Nadia Farrell, Director of Procurement and Supplier Management",
-      "body": "We were paying for two products that do broadly the same thing, bought by different teams eighteen months apart. I have cancelled the one fewer people use, and the £90k comes back to the cyber budget this year.{{refundUse}}",
+      "body": "We were paying for two products that do broadly the same thing, bought by different teams eighteen months apart. I have cancelled the one fewer people use, and the £90k is free again this year. Tell me where you want it.",
       "priority": "notable",
       "availableFromDay": 135,
       "conditions": [],
       "weight": 7,
       "pinned": false,
       "oncePerCampaign": true,
-      "effectsOnReveal": [
-        {
-          "type": "budget.change",
-          "amount": 90,
-          "note": "A duplicate tool has been cancelled."
-        }
-      ],
+      "effectsOnReveal": [],
+      "decisionId": "dec-refund-tooling",
       "relatedNodeIds": [],
       "tags": [
         "budget"

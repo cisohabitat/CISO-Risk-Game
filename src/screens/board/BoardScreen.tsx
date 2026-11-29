@@ -38,7 +38,7 @@ export function BoardScreen() {
   const [emptyAcknowledged, setEmptyAcknowledged] = useState(false)
   const [meetingReceipt, setMeetingReceipt] = useState<{ personId: string; gameId: string; text: string }>()
   const omissionHeading = useRef<HTMLHeadingElement>(null)
-  const [uncertainty, setUncertainty] = useState(draft?.quarter === state?.reviews.pendingQuarter ? draft?.uncertainty ?? true : true)
+  const [uncertainty, setUncertainty] = useState(draft?.quarter === state?.reviews.pendingQuarter ? draft?.uncertainty ?? false : false)
 
   const people = useMemo(() => (state ? stakeholderViews(state, index) : []), [state, index])
   const availableTopics = useMemo(() => (state ? materialTopics(state, index) : []), [state, index])
@@ -265,7 +265,10 @@ export function BoardScreen() {
                 (4653160 playtest, run 13). */}
             {reviewOmissions && omitted.length > 0 && omissionsAcknowledged !== omissionKey && <span role="status" className="mr-auto w-full text-sm text-band-high sm:w-auto">{plural(omitted.length, 'material item')} not on the agenda. Include {omitted.length === 1 ? 'it' : 'them'}, or tick to omit, in the warning above.</span>}
             <Button variant="quiet" onClick={closePaper}>Cancel</Button>
-            <Button variant="primary" disabled={emptyPaper && !emptyAcknowledged} aria-describedby={emptyPaper ? 'empty-paper-notice' : undefined} onClick={submit}>Take it to the board</Button>
+            {/* Disabled with a reason at no attention: it did nothing and
+                said nothing (46d1019 playtest, MN-100). */}
+            {(state?.resources.focusRemaining ?? 0) < FOCUS_COSTS.boardPreparation && <span id="paper-attention-notice" className="self-center text-sm text-band-elevated">Taking a paper to the board needs {FOCUS_COSTS.boardPreparation} attention, and none is left this week.</span>}
+            <Button variant="primary" disabled={(emptyPaper && !emptyAcknowledged) || (state?.resources.focusRemaining ?? 0) < FOCUS_COSTS.boardPreparation} aria-describedby={emptyPaper ? 'empty-paper-notice' : (state?.resources.focusRemaining ?? 0) < FOCUS_COSTS.boardPreparation ? 'paper-attention-notice' : undefined} onClick={submit}>Take it to the board</Button>
           </>
         }
       >

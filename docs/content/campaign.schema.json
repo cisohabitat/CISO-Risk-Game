@@ -2138,6 +2138,27 @@
                       }
                     ]
                   }
+                },
+                "supersedes": {
+                  "type": "object",
+                  "properties": {
+                    "decisionId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "optionIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "decisionId",
+                    "optionIds"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "required": [

@@ -5061,6 +5061,15 @@ Also fixed:
 
 The ladder's figures are unchanged from rc.5.
 
+## 29 November 2026 — 15-run matrix on 46d1019 (pass 16)
+
+Recorded in `docs/playtests/2026-11-29-owner-supplied-46d1019-matrix.md`.
+
+The unseen lapse was the one decision path that did not stop the clock:
+incident response decisions opened in tick step 12 without a pause reason.
+The refunds became decisions, which moved the seeded draws; the facilitator
+seeds were re-picked.
+
 ## 28 November 2026 — 15-run matrix on ff524f9 (pass 15)
 
 Recorded in `docs/playtests/2026-11-28-owner-supplied-ff524f9-matrix.md`.

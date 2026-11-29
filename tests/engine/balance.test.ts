@@ -60,9 +60,13 @@ describe('programme funding and delivery balance', () => {
     const assess = () => buildAnnualReview(state, index).dimensions.find((d) => d.id === 'programme-execution')!
     programme.progress = 0
     expect(assess().band).toBe('weak')
+    // Unfinished work is credited, but nothing finished is developing at best
+    // since 29 November (46d1019 playtest, CS-39).
     programme.progress = 0.65
-    expect(assess().band).toBe('solid')
+    expect(assess().band).toBe('developing')
     expect(assess().narrative).toContain('delivered progress')
+    programme.status = 'complete'; programme.progress = 1
+    expect(assess().band).toBe('strong')
   })
 })
 

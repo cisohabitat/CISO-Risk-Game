@@ -15,6 +15,12 @@ The owner-approved AI-accelerated checkout content adds about 1.5 KiB of campaig
 transfer (89.3 to 90.8 KiB). Its on-demand chunk allowance is now 92 KiB instead
 of 90. The 221 KiB critical path and all title/complete-visit budgets stay fixed.
 
+On 29 November the November playtest rounds filled that allowance: the
+campaign reached 92.2 kB with the two refund decisions, and its allowance is
+now 94 kB. The complete-visit budgets, which include its background prefetch
+(431.0 / 450 KiB desktop, 387.5 / 410 KiB phone when measured), are
+unchanged.
+
 The October security pass raises the code/CSS/font critical-path allowance from
 220 to 221 KiB for import validation and its deferred module boundary (about
 0.3 KiB measured increase). Title rendering and complete-visit limits remain

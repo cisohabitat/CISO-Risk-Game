@@ -208,7 +208,7 @@ export function tickDay(state: GameState, index: ContentIndex, holdYearEnd = fal
       from: programme?.name ?? 'Programme office',
       subject: `Milestone: ${milestone.name}`,
       returnGroup: `programme:${milestone.programmeId}`,
-      body: `${programme?.name ?? 'The programme'} reached ${milestone.name}. Review the delivery path in Programmes; further milestones may still be outstanding.`,
+      body: `${programme?.name ?? 'The programme'} reached ${milestone.name}.${supersededNote(state, index, milestone.programmeId, milestone.name)} Review the delivery path in Programmes; further milestones may still be outstanding.`,
       type: 'programme', priority: 'notable',
     })
   }
@@ -460,6 +460,10 @@ export function tickDay(state: GameState, index: ContentIndex, holdYearEnd = fal
   for (const { decisionId, incidentId } of incidentResult.openDecisionIds) {
     const decision = openDecision(state, index, decisionId, { deadlineDays: 2, incidentId })
     if (decision) {
+      // Stops the clock as every other decision does: an incident command
+      // decision opened inside a 4x run and lapsed unseen two days later
+      // (46d1019 playtest, MJ-45).
+      pauseReasons.add('decision-deadline')
       const def = index.decision.get(decisionId)
       pushMessage(state, {
         from: 'Incident response',
@@ -776,4 +780,16 @@ function seedHash(text: string): number {
     hash = Math.imul(hash, 16777619)
   }
   return hash >>> 0
+}
+
+/** "This replaces your decision to leave it in place": a milestone that undoes an earlier choice says so. */
+function supersededNote(state: GameState, index: ContentIndex, programmeId: string, milestoneName: string): string {
+  const def = index.programme.get(programmeId)?.milestones.find((milestone) => milestone.name === milestoneName)
+  const rule = def?.supersedes
+  if (!rule) return ''
+  const taken = Object.values(state.decisions.decisions).find((decision) => decision.defId === rule.decisionId && decision.selectedOptionId && rule.optionIds.includes(decision.selectedOptionId))
+  if (!taken) return ''
+  const decisionDef = index.decision.get(rule.decisionId)
+  const option = decisionDef?.options.find((item) => item.id === taken.selectedOptionId)
+  return ` It replaces what you chose in "${decisionDef?.title ?? rule.decisionId}" ("${option?.label ?? ''}"): the programme has done what that choice left undone.`
 }

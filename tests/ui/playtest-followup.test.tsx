@@ -70,8 +70,10 @@ describe('the October playtest follow-up', () => {
     const recommendations = within(dialog).getByRole('group', { name: 'Recommendations' })
     fireEvent.click(within(recommendations).getAllByRole('button')[0]!)
     expect(within(submission).getByText('1 selected')).toBeVisible()
-    fireEvent.click(within(dialog).getByRole('checkbox', { name: /Be explicit about what you do not yet know/ }))
+    // Unticked by default since 29 November (46d1019 playtest, MN-90).
     expect(within(submission).getByText('Not acknowledged')).toBeVisible()
+    fireEvent.click(within(dialog).getByRole('checkbox', { name: /Be explicit about what you do not yet know/ }))
+    expect(within(submission).getByText('Explicitly acknowledged')).toBeVisible()
     fireEvent.click(within(dialog).getByRole('button', { name: 'Review risks for the paper' }))
     expect(useGameStore.getState().ui.screen).toBe('risk')
     expect(screen.queryByRole('dialog')).toBeNull()

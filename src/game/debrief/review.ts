@@ -576,7 +576,11 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
   // Delivery still earns credit. The top band additionally requires choosing
   // work in the upper half of this campaign's programme materiality range.
   const relevanceLimited = relevance !== undefined && relevance < 0.5 && delivery >= 0.75
-  const execution = relevanceLimited || starved ? Math.min(0.74, delivery) : delivery
+  // Nothing finished is developing at best: one unfinished programme at its
+  // minimum read strong, and headed cost-cutting years "You built the
+  // capability" (46d1019 playtest, CS-39, MJ-10).
+  const noneFinished = started.length > 0 && completed.length === 0
+  const execution = Math.min(noneFinished ? 0.51 : 1, relevanceLimited || starved ? Math.min(0.74, delivery) : delivery)
   const executionEvidence = started.map((programme) => {
     const def = index.programme.get(programme.id)
     return `${def?.name ?? programme.id}: ${programmeDeliveryPercent(programme)}% delivered${programme.descoped ? ', last stage dropped' : ''}`
@@ -626,6 +630,10 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
       }
       const missed = failed === 1 ? 'One business objective was missed.' : `${failed} business objectives were missed.`
       const built = programmesThisYear(state).length > 0
+      // Held at checks rather than dragged by programmes: one minimum-funded
+      // programme was blamed for misses the go-live check caused (46d1019
+      // playtest, MN-103).
+      if (built && held.length >= failed) return `${missed} The delay came from security checks the work had not been done for, not from the programme you ran.${heldLine}`
       return built
         ? `${missed} Security programmes you chose to run were part of the pressure on ${failed === 1 ? 'it' : 'them'}.${heldLine}`
         // "None of it was friction you imposed" sat beside 45 to 100 days

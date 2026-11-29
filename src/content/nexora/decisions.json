@@ -919,6 +919,18 @@
           ] }
       ]
     },
+    {"id": "dec-refund-tooling", "title": "Money back from a duplicate tool", "description": "Procurement has cancelled the less-used of two products that did the same job. The £90k it would have cost this year is free again, and finance has asked where it should go.", "context": "Money nobody asked for is still a choice. Keeping it is useful; handing it back is remembered when the next budget is set.", "deadlineDays": 10, "defaultOptionId": "opt-refund-tooling-keep", "requiresRationale": false, "relatedNodeIds": [], "options": [
+        { "id": "opt-refund-tooling-keep", "label": "Keep it in the cyber budget", "description": "Put the £90k back into this year's allocation.", "visibleKnownEffects": ["£90k for this year", "Goes first against any unbudgeted spend"],
+          "immediateEffects": [ { "type": "budget.change", "amount": 90, "note": "A duplicate tool has been cancelled." } ] },
+        { "id": "opt-refund-tooling-return", "label": "Hand it back to finance", "description": "Return the saving to the CFO for the wider budget.", "visibleKnownEffects": ["Nothing for this year", "The CFO remembers who gave money back"],
+          "immediateEffects": [ { "type": "stakeholder.trust", "stakeholderId": "stk-cfo", "delta": 0.05, "reason": "You handed back a saving you could have kept." } ] }
+      ] },
+    {"id": "dec-refund-licence", "title": "Money back from an unused licence", "description": "Procurement has cancelled a data classification tool deployed to a fraction of the estate. The £60k comes back this year, and finance has asked where it should go.", "context": "Money nobody asked for is still a choice. Keeping it is useful; handing it back is remembered when the next budget is set.", "deadlineDays": 10, "defaultOptionId": "opt-refund-licence-keep", "requiresRationale": false, "relatedNodeIds": [], "options": [
+        { "id": "opt-refund-licence-keep", "label": "Keep it in the cyber budget", "description": "Put the £60k back into this year's allocation.", "visibleKnownEffects": ["£60k for this year", "Goes first against any unbudgeted spend"],
+          "immediateEffects": [ { "type": "budget.change", "amount": 60, "note": "An unused licence has been cancelled." } ] },
+        { "id": "opt-refund-licence-return", "label": "Hand it back to finance", "description": "Return the saving to the CFO for the wider budget.", "visibleKnownEffects": ["Nothing for this year", "The CFO remembers who gave money back"],
+          "immediateEffects": [ { "type": "stakeholder.trust", "stakeholderId": "stk-cfo", "delta": 0.05, "reason": "You handed back a saving you could have kept." } ] }
+      ] },
     {
       "id": "dec-pentest-scope",
       "title": "Penetration test scope",

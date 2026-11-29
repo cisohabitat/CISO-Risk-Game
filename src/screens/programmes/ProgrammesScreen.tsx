@@ -392,6 +392,21 @@ export function ProgrammesScreen() {
               </span>
             </label>
 
+            {/* Said before the money is committed: the overload decision
+                followed a start the next day in seven runs (46d1019
+                playtest, MN-95). */}
+            {(() => {
+              const over = starting.capacityDemand.filter(({ fn, days }) => {
+                const team = state.team.functions[fn as keyof typeof state.team.functions]
+                return team && team.capacity > 0 && (team.committed + days) / team.capacity > 0.97
+              })
+              return over.length > 0 ? (
+                <p className="text-sm text-band-elevated text-pretty">
+                  This would put {over.map(({ fn }) => functionLabel(fn as never).toLowerCase()).join(' and ')} past sustainable load ({over.map(({ fn, days }) => { const team = state.team.functions[fn as keyof typeof state.team.functions]!; return `${team.committed + days} of ${team.capacity} days a week` }).join('; ')}). Expect your leads to say so.
+                </p>
+              ) : null
+            })()}
+
             <p className="text-sm text-ink-muted">
               Funding is committed now. Pausing later frees people, but does not return
               this allocation. Keep room for later decisions and incident response.

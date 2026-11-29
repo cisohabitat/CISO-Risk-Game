@@ -338,7 +338,7 @@ been fixed and moved to `docs/FINDINGS.md`.
   one decorative scene: 119.2 KiB desktop or 75.7 KiB phone, with complete
   rendering budgets of 350/320 KiB enforced by `pnpm size`. Including the
   background campaign prefetch, visit budgets are 450/410 KiB.
-  The campaign chunk has its own budget, 92 kB. It reached 91.2 kB; on
+  The campaign chunk has its own budget, 94 kB (92 until 29 November, when it reached 92.2 kB). It reached 91.2 kB; on
   28 October Year Two's events and decisions became a download of their own
   (8.3 kB, fetched when a second year begins), and the campaign was 84.6 kB; on
   14 November it is 86.9 kB.

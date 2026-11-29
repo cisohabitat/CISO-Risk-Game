@@ -139,7 +139,8 @@ export function YearTimeline({ lanes }: { lanes: TimelineLane[] }) {
 
       <ul aria-label="Timeline marker key" className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-3 text-xs text-ink-muted">
         <li className="flex items-center gap-2"><span aria-hidden="true" className="h-4 w-[3px] bg-ink" />Recorded event</li>
-        <li className="flex items-center gap-2"><span aria-hidden="true" className="h-4 w-[3px] border border-dashed border-ink-faint" />Lapsed decision</li>
+        {/* Only markers the year has (46d1019 playtest, MN-106). */}
+        {lanes.some((lane) => lane.marks.some((mark) => !mark.present)) && <li className="flex items-center gap-2"><span aria-hidden="true" className="h-4 w-[3px] border border-dashed border-ink-faint" />Lapsed decision</li>}
         <li className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-6 rounded-full bg-chart-programme/30" />Completed programme</li>
         <li className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-6 rounded-full border border-dashed border-chart-programme" />Unfinished programme</li>
       </ul>

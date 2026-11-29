@@ -134,7 +134,7 @@
         { "id": "ms-3p-1", "name": "Supplier access inventory", "atProgress": 0.3, "description": "For the first time there is a list of who can reach what.",
           "controlEffects": [{ "controlId": "ctl-3p-access", "monitoringQuality": 0.2, "coverage": 0.12 }],
           "effects": [{ "type": "edge.reveal", "edgeId": "edge-msp-admins-identity" }, { "type": "node.reveal", "nodeId": "node-app-portal", "confidence": 0.8 }] },
-        { "id": "ms-3p-2", "name": "Standing access removed", "atProgress": 0.6, "description": "Supplier access is now requested, time-bound and recorded.",
+        { "id": "ms-3p-2", "name": "Standing access removed", "atProgress": 0.6, "supersedes": { "decisionId": "dec-msp-access", "optionIds": ["opt-msp-monitor", "opt-msp-nothing"] }, "description": "Supplier access is now requested, time-bound and recorded.",
           "controlEffects": [{ "controlId": "ctl-3p-access", "coverage": 0.25, "operationalEffectiveness": 0.2, "exceptionRate": -0.2 }],
           "effects": [{ "type": "node.weakness", "nodeId": "node-sup-msp", "delta": -0.25 }, { "type": "node.weakness", "nodeId": "node-sup-logistics", "delta": -0.25 }, { "type": "node.exposure", "nodeId": "node-sup-msp", "delta": -0.25 }, { "type": "node.exposure", "nodeId": "node-sup-logistics", "delta": -0.25 }, { "type": "node.exposure", "nodeId": "node-net-remote", "delta": -0.15 }] },
         { "id": "ms-3p-3", "name": "Assurance rebuilt around access", "atProgress": 0.85, "description": "Supplier assurance now tests the access path rather than the questionnaire.",

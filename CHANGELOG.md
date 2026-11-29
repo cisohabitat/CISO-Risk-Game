@@ -6,6 +6,19 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+The sixteenth round of AI playtests.
+
+- An incident's response decisions stop the clock when they open, so none
+  can lapse unseen.
+- Money back from a cancelled tool or licence is a choice: keep it, or hand
+  it back to finance.
+- A year that finished no programme reads Execution developing at best, and
+  misses caused by security checks are put down to the checks.
+- A programme milestone that undoes an earlier choice says so.
+- Candour about the unknown is no longer ticked for you on board papers.
+- "Take it to the board" says when there is no attention left, and starting
+  a programme warns when it will overload a team.
+
 ## 0.1.0-rc.8 — 28 November 2026 — eighth release candidate
 
 The fifteenth round of AI playtests.

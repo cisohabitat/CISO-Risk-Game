@@ -567,6 +567,14 @@ changes.
     solid at most with no risk raised.
   - `completeQuarterIfDue` (scripts/play-helpers.ts) files up to two failed
     assumptions.
+- 29 November (46d1019 playtest):
+  - Incident response decisions add `decision-deadline` when they open.
+  - The cancelled-tool and licence refunds are `dec-refund-tooling` and
+    `dec-refund-licence`.
+  - Execution is developing at best with no programme finished.
+  - A milestone may carry `supersedes: { decisionId, optionIds }`; its
+    letter names the choice it replaces.
+  - The board paper's uncertainty box starts unticked.
 - `DIVERSION_DAYS` is 40 since 27 November (was 60), to bring competent CISO
   play back to about three objectives.
 - A security check on an objective is a stop (`objective-check`), named by

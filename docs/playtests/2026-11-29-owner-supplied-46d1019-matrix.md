@@ -1,0 +1,68 @@
+# Owner-supplied 15-run matrix on 46d1019 (pass 16) — 29 November 2026
+
+Fifteen fresh-seed campaigns on `46d1019` (0.1.0-rc.8): 3 difficulties × 4
+situations, Surprise me on CISO and High pressure, and a replay of run 07.
+Who played is not supplied. Notes and screenshots are on the owner's computer
+and were not available to this session.
+
+Confirmed by the report:
+- the verdict follows the play: every cost-cutter Difficult, every newbie
+  Mixed, four of five experts Credible;
+- concealment drew Communication weak in 4 of 4 concealing runs, each named;
+- the seed replay matched run 07 exactly, and the seed's promise is worded
+  honestly;
+- worked-around programmes read 90%, last stage dropped;
+- difficulty orders incidents (4 / 9 / 11).
+
+## What was checked and done
+
+Fixed:
+- **MJ-45: an incident command decision lapsed without being shown.**
+  Incident response decisions were the one kind that opened without
+  stopping the clock, so a two-day deadline could pass inside a 4x run.
+  They now stop it on the day they open.
+- **MN-01 / MN-85: the £90k and £60k credits arrived by themselves in every
+  run.** Each is now a decision from procurement: keep the money in the
+  cyber budget, or hand it back to finance for the CFO's trust. The letter
+  asks where it should go, and the decision stops the clock.
+- **CS-39 and MJ-10: one unfinished, minimum-funded programme read
+  Execution strong, and headed cost-cutting years "You built the
+  capability".** With nothing finished, Execution is developing at best.
+- **MN-103: business misses blamed on "security programmes you chose to
+  run" when the checks held them.** When the misses are covered by checks
+  the work had not been done for, the review says so.
+- **MN-93: "Standing access removed" completed after the player chose to
+  leave access in place.** The milestone's letter now says it replaces that
+  choice (`supersedes` on a milestone).
+- **MN-90:** "Be explicit about what you do not yet know" is unticked by
+  default.
+- **MN-100:** "Take it to the board" is disabled, with the reason, when no
+  attention is left.
+- **MN-95:** the programme start dialog warns when the start will put a
+  team past sustainable load, before the money is committed.
+- **MN-106:** the timeline key shows "Lapsed decision" only when one lapsed.
+
+Checked, not defects, or owner calls:
+- **MN-92 / CS-12:** the 17 December letter is the chief executive's notice
+  that the review is coming, not the review.
+- **MJ-40 ("Monitoring coverage is sufficient"):** it fails in the review
+  only because nothing in the year showed the player it was false; the
+  review is where hidden truth is revealed.
+- **MN-88 (expert capacity), MN-98, MN-102, MN-105 (clock behaviour),
+  MN-81 (save cap), MN-94, MJ-06, MN-87 and the cosmetic items:** not
+  changed this round.
+
+## Measured
+
+- A competent player (one enquiry) reads Mixed 21 / Difficult 4 of 25 CISO
+  years; an expert-like one Credible 10 / Mixed 13 / Difficult 2.
+- Ladder: incidents 0.67 / 1.33 / 1.80, objectives missed 0.53 / 1.60 /
+  1.20. The refunds are now decisions the ladder answers, which moves the
+  seeded draws.
+- Soak clean over 300 years and 60 two-year campaigns; coverage 94% of
+  events and 54 of 54 decisions.
+- The facilitator table was re-picked: `class-4` (Guided, quiet when idle),
+  `class-43` (ransomware twice) and `class-75` (a data exposure, then a
+  destructive attack).
+
+Tests: `tests/engine/pass16-fixes.test.ts`.

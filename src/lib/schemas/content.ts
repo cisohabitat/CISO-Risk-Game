@@ -286,6 +286,7 @@ export const programmeSchema = z.object({
       description: z.string(),
       controlEffects: z.array(controlEffectSchema),
       effects: z.array(effectSchema).optional(),
+      supersedes: z.object({ decisionId: id, optionIds: z.array(id) }).optional(),
     }),
   ).min(1),
   blockers: z.array(

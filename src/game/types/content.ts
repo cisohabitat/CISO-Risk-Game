@@ -181,6 +181,8 @@ export interface ProgrammeMilestoneDef {
   description: string
   controlEffects: ControlEffectDef[]
   effects?: GameEffect[]
+  /** A decision this milestone overrides when one of these options was taken; its letter says so (46d1019 playtest, MN-93). */
+  supersedes?: { decisionId: string; optionIds: string[] }
 }
 
 export interface ProgrammeBlockerDef {
