@@ -6,6 +6,8 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+## 0.1.0-rc.11 — 29 November 2026 — eleventh release candidate
+
 - A Guided year now has an incident by late November, so no year goes
   untested; most of it can still be quiet.
 - An assumption shows when it was recorded and when it stopped holding.
