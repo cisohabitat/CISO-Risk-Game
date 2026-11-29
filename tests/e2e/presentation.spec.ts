@@ -56,7 +56,10 @@ test('the annual cover and choice highlights reflect the recorded year', async (
   await expect(page.locator('#dimensions')).toBeInViewport()
   await sections.getByRole('link', { name: 'Year timeline', exact: true }).click()
   await expect(page.locator('#the-year')).toBeInViewport()
-  await expect(page.getByRole('list', { name: 'Timeline marker key' })).toContainText('Lapsed decision')
+  // The key lists only markers the year has: this year lapsed nothing
+  // (46d1019 playtest, MN-106).
+  await expect(page.getByRole('list', { name: 'Timeline marker key' })).toContainText('Recorded event')
+  await expect(page.getByRole('list', { name: 'Timeline marker key' })).not.toContainText('Lapsed decision')
   await expectNoHorizontalScroll(page)
   const moments = page.getByRole('region', { name: 'Choices from your year', exact: true })
   await expect(moments.locator('ol > li')).toHaveCount(3)
