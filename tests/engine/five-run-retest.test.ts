@@ -71,7 +71,7 @@ it('fills the promised single identity vacancy after sixty days, not all five, a
   expect(fn.vacancies).toBe(before)
   runDays(state, index, 1)
   expect(fn.vacancies).toBe(before - 1)
-  expect(state.inbox.messages.some((message) => message.body.includes('A new identity engineer has joined.'))).toBe(true)
+  expect(state.inbox.messages.some((message) => message.body.includes('A new identity engineer has joined'))).toBe(true)
   expect(applyAction(state, index, { type: 'hire', fn: 'iam' }).ok).toBe(true)
   const budget = state.resources.budgetRemaining
   expect(applyAction(state, index, { type: 'hire', fn: 'iam' }).ok).toBe(false)

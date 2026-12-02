@@ -66,7 +66,7 @@ describe('fresh campaign follow-through', () => {
     programme.blockers.push({ id: index.programme.get(programme.id)!.blockers[0]!.id, startedDay: 10, resolved: false })
     expect(materialTopics(state, index).find((topic) => topic.id === id)?.material).toBe(true)
     const topics = materialTopics(state, index).filter((topic) => topic.material).map((topic) => topic.id)
-    expect(buildQuarterReview(state, index, { quarter: 1, topics, recommendations: [], communicateUncertainty: true }).boardReaction).toContain('supports the direction')
+    expect(buildQuarterReview(state, index, { quarter: 1, topics, recommendations: [], communicateUncertainty: true }).boardReaction).toContain('material items')
     programme.blockers[0]!.resolved = true
     expect(materialTopics(state, index).find((topic) => topic.id === id)?.material).toBe(false)
   })

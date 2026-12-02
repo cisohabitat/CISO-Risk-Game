@@ -215,6 +215,13 @@ export function unexaminedMaterial(
   const incidentPath = new Set(
     Object.values(state.incidents.incidents).flatMap((i) => i.reconstruction?.pathSummary.map((step) => step.nodeName) ?? []),
   )
+  // Systems a decision the player took was about were dealt with, if not
+  // examined: the legacy data centre was "taken on trust" after the player
+  // chose to isolate it and swapped it into the penetration test (576dc10
+  // playtest, MN-147). They still do not count as examined.
+  const actedOn = new Set(Object.values(state.decisions.decisions)
+    .filter((decision) => decision.resolvedDay !== undefined && !decision.resolvedByDefault)
+    .flatMap((decision) => index.decision.get(decision.defId)?.relatedNodeIds ?? []))
 
   for (const def of index.content.nodes) {
     if (!reachableNodes.has(def.id)) continue
@@ -227,7 +234,7 @@ export function unexaminedMaterial(
     // Something never discovered is named by blindSpots as never seen, and the
     // review listed both, so one system appeared twice in the same list under
     // two descriptions that contradict each other.
-    else if (node.discovered) {
+    else if (node.discovered && !actedOn.has(def.id)) {
       // A system an incident ran through was examined, in the worst way, and
       // "taken on trust" beside a reconstruction naming it read as a review
       // that had not noticed its own incident. Both halves are true; say both.

@@ -45,7 +45,10 @@ export function pushMessage(state: GameState, draft: MessageDraft): InboxMessage
   if (state.inbox.messages.length > 220) {
     const keep: InboxMessage[] = []
     for (const item of state.inbox.messages) {
-      if (keep.length < 180 || item.pinned || (item.decisionId && !item.read)) keep.push(item)
+      // SOC warnings stay: an incident's reconstruction lists them, and the
+      // February ones had aged out of a year that cited them (576dc10
+      // playtest, MN-126).
+      if (keep.length < 180 || item.pinned || item.signalCampaignId || (item.decisionId && !item.read)) keep.push(item)
     }
     state.inbox.messages = keep
   }

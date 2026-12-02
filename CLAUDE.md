@@ -156,6 +156,10 @@ Credible when its blind spots are weak, so that one-enquiry player is Mixed;
 an expert-like player is Credible in 10 of 25. On 29 November the owner
 asked for a Guided year to have an incident too: a late floor (day 330), so
 Guided incidents rise from 0.50 to 1.03 a year over 30 ladder seeds.
+On 3 December, after the 576dc10 playtest, three things became stops: an
+incident's board briefing on its last day, and any urgent or board letter.
+The cloud migration's slip became a decision. A Skip-only player stops
+68.5 times a year (was 52.1), and the ladder is unchanged.
 On 22 November 2026 the owner chose that a blocker with a price holds its
 programme at 90%, short of its last milestone, until it is paid for
 (`PAID_BLOCKER_HOLD` in `src/game/programmes/progression.ts`). Blockers
@@ -194,8 +198,8 @@ were measured; the design changes of 25–29 November moved several of them,
 and each playtest matrix in `docs/playtests/` records the measurements after
 its round.
 
-- **Almost nobody has played this.** The 46 records in `docs/playtests/`
-  (27 of them owner-supplied 15-run matrices, to 29 November) are an AI
+- **Almost nobody has played this.** The 47 records in `docs/playtests/`
+  (28 of them owner-supplied 15-run matrices, to 3 December) are an AI
   driving a browser; the four of the 9 October
   panel and their synthesis list what was fixed from them and what needs
   people or authored content. The owner has played one year
@@ -337,14 +341,14 @@ its round.
   year now feels heard is a playtest question.
 
 - **The campaign content now loads on demand, not with the first screen.**
-  The code/CSS/font critical path is 219.5 kB against a 221 kB limit (`pnpm size`, 29 November; 209.7 kB on 14 November and 192.7 kB on 25 October, and the Briefing panels added since are most of the rise) including
+  The code/CSS/font critical path is 221.0 kB against a 223 kB limit (`pnpm size`, 3 December; 219.5 kB against 221 on 29 November; 209.7 kB on 14 November and 192.7 kB on 25 October, and the Briefing panels added since are most of the rise) including
   the self-hosted display font (the first portrait pass was 184.1 kB against
   185 for JS/CSS; the annual review loads with the review screen), and
   content no longer adds to it. The approved title screen additionally fetches
   one decorative scene: 119.2 KiB desktop or 75.7 KiB phone, with complete
   rendering budgets of 350/320 KiB enforced by `pnpm size`. Including the
   background campaign prefetch, visit budgets are 450/410 KiB.
-  The campaign chunk has its own budget, 94 kB (92 until 29 November, when it reached 92.2 kB; 92.4 kB with the Kestrel option the same day). It reached 91.2 kB; on
+  The campaign chunk has its own budget, 94 kB (92 until 29 November, when it reached 92.2 kB; 92.4 kB with the Kestrel option the same day; 93.1 kB with the migration slip decision on 3 December). It reached 91.2 kB; on
   28 October Year Two's events and decisions became a download of their own
   (8.3 kB, fetched when a second year begins), and the campaign was 84.6 kB; on
   14 November it is 86.9 kB.

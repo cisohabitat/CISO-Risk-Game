@@ -157,7 +157,9 @@ sentence, not the colour.
 
 **The clock** (top). `1× 2× 4×` run time forward. **Skip ahead** runs to the next
 thing that needs you (a decision, a board paper, an incident starting or
-closing, a SOC warning, a blocked programme or a business security check)
+closing, a SOC warning, an urgent letter or one from the board, an
+incident briefing falling due, a blocked programme or a business security
+check)
 and says what it stopped for. Letters and results that need no
 answer wait in the Inbox, and the Briefing lists what arrived while you
 skipped. Your attention renews each week whether or not you
@@ -441,7 +443,9 @@ what it does not: the attack path. You only ever see what your own people have
 actually told you.
 
 The bar also tells you when the board expects to hear from you: within three
-days of the response starting. Briefing costs one attention, and you choose
+days of the response starting. While that briefing is owed, the bar says
+*The board briefing waits on you*, and the clock stops on its last day.
+Briefing costs one attention, and you choose
 how to put it: what we know and do not, or that it is in hand. The committee
 remembers which when the incident closes. If
 you don't, it hears from the Chief Executive's office first, and remembers.

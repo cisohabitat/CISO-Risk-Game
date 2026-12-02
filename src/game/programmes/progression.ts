@@ -4,7 +4,7 @@
  * blockers appear that need executive help rather than more money.
  */
 import type { ContentIndex, GameEffect, GameState, ProgrammeRuntime } from '../types'
-import { DAYS_PER_QUARTER, clamp01 } from '../types'
+import { CAMPAIGN_DAYS, DAYS_PER_QUARTER, clamp01 } from '../types'
 import type { Rng } from '../engine/rng'
 import { computeCommitted } from '../team/capacity'
 import { evaluateCondition } from '../events/conditions'
@@ -71,7 +71,10 @@ export function tickProgrammes(state: GameState, index: ContentIndex, rng: Rng):
       // weeks: drawn on any day, it held identity work for eight weeks
       // (4653160 playtest, run 9). The draw is still made either way.
       const closing = !blocker.liftsAtQuarterEnd || state.currentDay % DAYS_PER_QUARTER >= DAYS_PER_QUARTER - QUARTER_CLOSE_DAYS
-      if (drawn && closing && !(blocker.unlessCondition && evaluateCondition(state, index, blocker.unlessCondition))) {
+      // Not in the year's last fortnight, when nothing can be done about it:
+      // a programme was blocked on 27 December (576dc10 playtest, MN-116).
+      const lateInYear = state.currentDay > CAMPAIGN_DAYS - 14
+      if (drawn && closing && !lateInYear && !(blocker.unlessCondition && evaluateCondition(state, index, blocker.unlessCondition))) {
         programme.blockers.push({ id: blocker.id, startedDay: state.currentDay, resolved: false })
         programme.status = 'at-risk'
         result.newBlockers.push({

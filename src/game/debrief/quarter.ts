@@ -152,11 +152,19 @@ export function buildQuarterReview(
     const previous = state.reviews.quarters.filter((paper) => paper.completed).at(-1)
     const opening = previous && previous.topicsChosen.length === 0 && covered.length > 0
       ? `The board notes that this paper, unlike the last, gives it something to weigh.`
-      : covered.length >= 3 && coverage >= 1
+      // Praise follows what the paper did: "thanks you for a complete paper"
+      // came back to one with the required items and nothing else, and
+      // "supports the direction" to papers that proposed none (576dc10
+      // playtest, MJ-09 / MN-122).
+      : covered.length >= 3 && coverage >= 1 && (input.recommendations.length > 0 || optional.length > 0)
         ? `The board thanks you for a complete Q${input.quarter} paper.`
-        : covered.length === 0 && optional.length > 0
-          ? `The board reads your Q${input.quarter} paper as a progress note rather than a risk report.`
-          : `The board supports the direction in your Q${input.quarter} paper.`
+        : covered.length >= 1 && coverage >= 1 && input.recommendations.length === 0 && optional.length === 0
+          ? `The board has the material items in your Q${input.quarter} paper, and nothing beyond them.`
+          : covered.length === 0 && optional.length > 0
+            ? `The board reads your Q${input.quarter} paper as a progress note rather than a risk report.`
+            : input.recommendations.length > 0
+              ? `The board supports the direction in your Q${input.quarter} paper.`
+              : `The board notes your Q${input.quarter} paper.`
     reaction = `${opening} ${focus}${covered.length > 0 ? ` The material agenda covered: ${covered.map((id) => listed(topics.find((topic) => topic.id === id)!.label)).join('; ')}.` : optional.length > 0 ? '' : ' The selected updates are noted; no current item was classified as material.'}${alsoNoted}`
   }
 

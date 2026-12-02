@@ -114,7 +114,19 @@ export function IncidentCommand() {
         {/* On the day an incident escalates, and after its decisions are
             answered, the panel was an alarm with nothing to act on, and a
             first-time player could not tell whether they had missed something. */}
-        {incident.awaiting.length === 0 && (
+        {/* A briefing the board is owed is something waiting on the player:
+            "Nothing waits on you yet" sat above it while its deadline lapsed
+            (576dc10 playtest, MJ-45 / CS-26). */}
+        {incident.awaiting.length === 0 && incident.board.owed && (
+          <p className="incident-actions rounded-lg border border-band-severe/50 bg-surface p-3 text-sm text-pretty">
+            <span className="font-medium">The board briefing waits on you</span>
+            {incident.board.expectedBy !== undefined && incident.board.expectedBy >= incident.board.today
+              ? `, ${incident.board.expectedBy === incident.board.today ? 'today' : `by ${shortDate(incident.board.expectedBy)}`}.`
+              : '.'}{' '}
+            The clock stops on its last day.
+          </p>
+        )}
+        {incident.awaiting.length === 0 && !incident.board.owed && (
           <p className="incident-actions rounded-lg border border-line bg-surface p-3 text-sm text-pretty">
             <span className="font-medium">Nothing waits on you yet.</span>{' '}
             {idleLine(incident.phase, incident.taken.length > 0)}
@@ -149,8 +161,8 @@ export function IncidentCommand() {
                 : incident.board.expectedBy !== undefined
                   ? incident.board.expectedBy < incident.board.today
                     ? `The board expected to hear from you by ${shortDate(incident.board.expectedBy)}. A briefing now is late, and the committee will say so.`
-                    : `The board expects to hear from you ${incident.board.expectedBy >= CAMPAIGN_DAYS ? 'before the year closes' : `by ${shortDate(incident.board.expectedBy)}`}, before it hears elsewhere. How you put it is remembered when the incident closes.`
-                  : 'The board will expect to hear from you once this is confirmed.'}
+                    : `The board expects to hear from you ${incident.board.expectedBy >= CAMPAIGN_DAYS ? 'before the year closes' : incident.board.expectedBy === incident.board.today ? 'today' : `by ${shortDate(incident.board.expectedBy)}`}, before it hears elsewhere. How you put it is remembered when the incident closes.`
+                  : 'Once the response starts, the board expects to hear from you within three days, before it hears elsewhere.'}
           </p>
           {incident.board.canBrief && (
             <div className="flex w-full flex-wrap gap-2 sm:w-auto">

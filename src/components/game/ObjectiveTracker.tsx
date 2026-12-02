@@ -4,6 +4,7 @@ import { Badge, Card, CardBody } from '@/components/ui/primitives'
 import { useCampaignIndex, useGameStore } from '@/store/game-store'
 import { GATE_HOLD, objectiveStatusLabel } from '@/game/business/objectives'
 import { shortDate } from '@/lib/formatting/labels'
+import { gateClearsWith } from '@/store/selectors'
 
 /** Public business commitments, not a running annual grade or hidden prognosis. */
 export function ObjectiveTracker() {
@@ -27,7 +28,7 @@ export function ObjectiveTracker() {
         {/* Where the delay came from (owner, 25 November: design issue I).
             Older saves recorded only the total. */}
         {runtime.delayDays > 0 && (runtime.delayLog?.length ?? 0) > 0 && <ul className="mt-1 space-y-0.5 text-xs text-ink-muted" aria-label="Where the delay came from">
-          {runtime.delayLog!.map((entry) => <li key={entry.cause}>{entry.days} {entry.days === 1 ? 'day' : 'days'}: {entry.cause}, from {shortDate(entry.day)}</li>)}
+          {runtime.delayLog!.filter((entry) => entry.days > 0).map((entry) => <li key={entry.cause}>{entry.days} {entry.days === 1 ? 'day' : 'days'}: {entry.cause}, from {shortDate(entry.day)}</li>)}
         </ul>}
         {pace?.atRisk && <p className="mt-1 text-sm text-band-elevated">The date looks at risk at the average pace observed so far. Review competing work and the delay already recorded; the pace can improve.</p>}
         {runtime.status === 'failed' && <p className="mt-1 text-sm">Delivery was incomplete when the original commitment passed. Recorded delay, concurrent security work and service disruption can all consume the margin.</p>}
@@ -36,10 +37,16 @@ export function ObjectiveTracker() {
         {def.gate && (runtime.gate !== undefined
           ? <p className="mt-1 text-sm">Security check, {shortDate(def.gate.checkDay)}: {runtime.gate === 'met' ? 'cleared.' : `not cleared, because the work it asked about had not been done; delivery paused ${def.gate.delayDays} days.`}</p>
           : runtime.status !== 'achieved' && runtime.status !== 'failed' && <p className="mt-1 text-sm">Security check on {shortDate(def.gate.checkDay)}: {DIFFICULTY_PROFILES[state.difficulty].gatePreview === 'full' ? def.gate.preview : `by ${def.gate.by}.`}{runtime.progress >= GATE_HOLD ? ' Delivery is ready and waits for it.' : ''}</p>)}
+        {/* What clears the check, so "on time" options are not a surprise
+            45 days later (576dc10 playtest, MN-118). */}
+        {def.gate && runtime.gate === undefined && runtime.status !== 'achieved' && runtime.status !== 'failed' && (() => {
+          const clears = gateClearsWith(state, index, def.id)
+          return clears && <p className="mt-1 text-xs text-ink-muted">Clears if {clears.options.join(', or ')}. {clears.holdsNow ? 'On what is in place today, it would clear.' : `On what is in place today, it would not, and delivery would pause ${def.gate.delayDays} days.`}</p>
+        })()}
         {/* Set by any decision that moved delivery on, including connecting
             Kestrel on schedule: "security support" sat beside a held check
             on a year with no security work (baf4cf9 playtest, MN-27). */}
-        {(runtime.supportedBy?.length ?? 0) > 0 && <p className="mt-1 text-xs text-ink-muted">Moved on by your decision on {runtime.supportedBy!.map((title) => `"${title}"`).join(' and ')}.</p>}
+        {(runtime.supportedBy?.length ?? 0) > 0 && <p className="mt-1 text-xs text-ink-muted">Moved on by your decision on {runtime.supportedBy!.map((title) => `"${title}"`).join(' and ')}{def.gate && runtime.gate === 'unmet' ? `, then held by ${def.gate.by}, which that answer did not satisfy` : ''}.</p>}
       </CardBody></Card></li>
     })}</ul>
   </section>

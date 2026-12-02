@@ -79,7 +79,10 @@ const MUST_STAY_LAZY = ['migrations-', 'save-safety-', 'InboxScreen-', 'OrgGraph
 // The editorial pass adds a 23.2 KiB self-hosted display face. Fonts are now
 // counted below as well as JS/CSS; the old 185 KiB gate did not count them.
 // Security import validation and its module boundary add roughly 0.3 KiB.
-const CRITICAL_LIMIT_KB = 221
+// The 576dc10 playtest round (3 December) took it to 221.0 kB: the incident
+// briefing, the close-year list and the check's clearing line are on the
+// Briefing. The limit rises to 223 (docs/HOSTING.md).
+const CRITICAL_LIMIT_KB = 223
 
 // The approved illustrated start screen adds one responsive decorative image.
 // Account for it explicitly; neither variant may silently grow, and phones

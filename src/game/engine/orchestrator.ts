@@ -6,6 +6,7 @@
  * Everything here is pure: same state + same action = same result.
  */
 import { BOARD_CHAIR, briefedInTime, canBriefBoard } from '../incidents/board'
+import { BOARD_MATERIAL } from '../incidents/thresholds'
 import { minimumProgrammeFunding, programmeAccelerationCost } from '../programmes/funding'
 import type {
   ContentIndex,
@@ -160,7 +161,7 @@ export function describeStop(state: GameState, index: ContentIndex, reasons: Pau
         break
       }
       case 'quarter-end':
-        if (pending !== undefined) return `Stopped on ${date}: the Q${pending} board paper is ready, due by the end of Q${pending + 1}.`
+        if (pending !== undefined) return `Stopped on ${date}: the Q${pending} board paper is ready, due by ${dateOf((pending + 1) * DAYS_PER_QUARTER - 1)}.`
         break
       case 'board-decision':
         if (pending !== undefined) return `Stopped on ${date}: the Q${pending} board paper is due in 2 days.`
@@ -206,6 +207,15 @@ export function describeStop(state: GameState, index: ContentIndex, reasons: Pau
       case 'programme-complete': {
         const done = Object.values(state.programmes.programmes).find((programme) => programme.status === 'complete' && programme.completedDay === state.currentDay)
         return `Stopped on ${date}: ${done ? index.programme.get(done.id)?.name ?? 'a programme' : 'a programme'} is complete.`
+      }
+      case 'urgent-mail': {
+        const latest = state.inbox.messages.findLast((message) => message.day === state.currentDay && message.type !== 'incident' && (message.type === 'board' || message.priority === 'urgent' || message.priority === 'critical'))
+        return `Stopped on ${date}: ${latest ? `${latest.from.split(',')[0]} wrote: ${latest.subject}` : 'an urgent letter arrived'}.`
+      }
+      case 'board-briefing': {
+        const due = Object.values(state.incidents.incidents).find((incident) => incident.phase !== 'closed' && incident.boardInformedDay === undefined && incident.responseStartedDay !== undefined)
+        const name = due ? index.incidentFamily.get(due.familyId)?.name.toLowerCase() : undefined
+        return `Stopped on ${date}: the board expects your briefing on the ${name ?? 'incident'} by tomorrow, before it hears elsewhere.`
       }
       case 'skip-limit':
         return `Stopped on ${date}: three weeks have passed with nothing that needed you.`
@@ -662,15 +672,28 @@ export function applyAction(state: GameState, index: ContentIndex, action: Playe
       const reassuring = incident.boardBriefingTone === 'reassuring'
       const name = index.incidentFamily.get(incident.familyId)?.name.toLowerCase() ?? 'incident'
       const late = !briefedInTime(incident)
+      // The reply remembers earlier briefings: three "in hand" briefings in
+      // one year drew the same letter three times (576dc10 playtest, MJ-09).
+      const earlier = Object.values(state.incidents.incidents).filter((other) => other.id !== incident.id && other.boardInformedDay !== undefined && other.boardInformedDay < state.currentDay)
+      const reassuranceFailed = earlier.some((other) => other.boardBriefingTone === 'reassuring' && other.phase === 'closed' && other.consequence >= BOARD_MATERIAL)
+      const again = earlier.length > 0
       pushMessage(state, {
         from: BOARD_CHAIR,
         incidentId: incident.id,
         subject: `Briefing received: the ${name}`,
         body: late
-          ? 'The committee has your account now. It would have preferred to hear it from you first. Keep it informed as the response moves.'
+          ? again
+            ? 'Again the committee heard this from someone else before it heard from you. It has your account now, and asks why the first word keeps coming from elsewhere.'
+            : 'The committee has your account now. It would have preferred to hear it from you first. Keep it informed as the response moves.'
           : reassuring
-            ? 'Thank you for coming to the committee early. It is glad to hear the incident is in hand, and will hold you to that when the response is over.'
-            : 'Thank you for coming to the committee early, before the facts are settled. It will hold its questions while the response needs you, and expects to hear when anything material changes.',
+            ? reassuranceFailed
+              ? 'The committee has your briefing. The last time it was told an incident was in hand, it was not, so it will ask for the facts behind the reassurance at its next meeting.'
+              : again
+                ? 'Thank you for coming early again. The committee notes that this is not the first incident this year it has been told is in hand, and will look at them together when the responses are over.'
+                : 'Thank you for coming to the committee early. It is glad to hear the incident is in hand, and will hold you to that when the response is over.'
+            : again
+              ? 'Thank you for coming early again, with what is known and what is not. The committee will hold its questions, and will ask afterwards whether this incident and the last had anything in common.'
+              : 'Thank you for coming to the committee early, before the facts are settled. It will hold its questions while the response needs you, and expects to hear when anything material changes.',
         type: 'board',
         priority: 'notable',
         relatedNodeIds: [],

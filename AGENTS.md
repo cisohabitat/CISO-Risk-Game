@@ -567,6 +567,23 @@ changes.
     solid at most with no risk raised.
   - `completeQuarterIfDue` (scripts/play-helpers.ts) files up to two failed
     assumptions.
+- 3 December (576dc10 playtest):
+  - `board-briefing` and `urgent-mail` pause reasons (tick step 16).
+    - `lastBriefingDay` / `briefingOwed` are in
+      `src/game/incidents/board.ts`.
+    - An urgent or board letter that is not an incident letter stops the
+      clock when nothing else did.
+  - `gateClearsWith` (selectors) describes what clears an objective's check.
+  - `evt-biz-migration-slip` opens `dec-migration-slip`.
+  - `overallAssessment` returns `averaged: true` with a reason when no cap
+    applied and the year met at least three objectives below Credible.
+  - Execution is solid at most when fewer than half the started programmes
+    finished in full.
+  - SOC warnings (`signalCampaignId`) never age out of the Inbox, and the
+    reconstruction counts warnings from them.
+  - No programme blocker arises in the last 14 days of the year.
+  - The facilitator seeds are `class-89` and `class-386` (were `class-43`
+    and `class-75`).
 - 29 November (46d1019 playtest):
   - Incident response decisions add `decision-deadline` when they open.
   - The cancelled-tool and licence refunds are `dec-refund-tooling` and

@@ -35,6 +35,8 @@ const PAUSE_REASON_TONE: Record<PauseReason, string> = {
   'incident-closed': 'border-accent/40 bg-accent-soft text-accent-ink',
   'objective-outcome': 'border-accent/40 bg-accent-soft text-accent-ink',
   'programme-complete': 'border-accent/40 bg-accent-soft text-accent-ink',
+  'urgent-mail': 'border-band-elevated/50 bg-band-elevated-soft text-band-elevated',
+  'board-briefing': 'border-band-severe/50 bg-band-severe-soft text-band-severe',
   'skip-limit': 'border-line bg-surface-2 text-ink-muted',
   'quarter-end': 'border-accent/40 bg-accent-soft text-accent-ink',
   'year-end': 'border-accent/40 bg-accent-soft text-accent-ink',
@@ -53,6 +55,8 @@ const PAUSE_REASON_TEXT: Record<PauseReason, string> = {
   'incident-closed': 'An incident closed',
   'objective-outcome': 'An objective was met or missed',
   'programme-complete': 'A programme finished',
+  'urgent-mail': 'An urgent letter arrived',
+  'board-briefing': 'The board expects a briefing',
   'skip-limit': 'Three weeks passed',
   'quarter-end': 'Quarter end',
   'year-end': 'The year is over',
@@ -81,11 +85,20 @@ export function TimeControls({ compact = false }: { compact?: boolean }) {
 
   if (state.currentDay >= CAMPAIGN_DAYS) {
     const waiting = state.decisions.openIds.map((id) => state.decisions.decisions[id]!).filter(Boolean)
+    // Urgent and board letters still unread are named before the year closes:
+    // the review cites letters "left unopened", and six December Skips ran
+    // past them to the last day (576dc10 playtest, MN-127 / MN-139).
+    const unread = state.inbox.messages.filter((message) => !message.read && (message.type === 'board' || message.priority === 'urgent' || message.priority === 'critical'))
     return <><Button size="sm" variant="primary" onClick={() => waiting.length ? setClosing(true) : dispatch({ type: 'closeYear' })}>Close year</Button>
       <span className="text-xs text-ink-muted">Final day held for reading and decisions.</span>
+      {unread.length > 0 && <span className="w-full text-xs text-band-elevated" data-testid="unread-before-close">
+        Still unread: {unread.slice(0, 3).map((message) => message.subject).join('; ')}{unread.length > 3 ? ` and ${unread.length - 3} more urgent or board letters` : ''}.{' '}
+        <button type="button" className="underline" onClick={() => useGameStore.getState().setScreen('inbox')}>Read them in the Inbox</button>
+      </span>}
       <Dialog open={closing} onClose={() => setClosing(false)} title="Close with unanswered decisions?" footer={<><Button variant="secondary" onClick={() => setClosing(false)}>Keep playing the final day</Button><Button variant="primary" onClick={() => { dispatch({ type: 'closeYear', allowUnanswered: true }); setClosing(false) }}>Close with these unanswered</Button></>}>
         <p>These choices will take their authored defaults. No extra day will pass.</p>
         <ul className="list-disc pl-5">{waiting.map((decision) => <li key={decision.id}>{index.decision.get(decision.defId)?.title}</li>)}</ul>
+        {unread.length > 0 && <p>Urgent or board letters still unread: {unread.length}.</p>}
       </Dialog></>
   }
 
@@ -144,7 +157,7 @@ export function TimeControls({ compact = false }: { compact?: boolean }) {
         variant="secondary"
         className="compact min-h-9"
         disabled={state.finished}
-        title="Runs to the next thing that needs you: a decision, a board paper, an incident starting or closing, a SOC warning, a blocked programme or a business security check, and says which. Choose a speed to watch time pass."
+        title="Runs to the next thing that needs you: a decision, a board paper, an incident starting or closing, a SOC warning, an urgent or board letter, an incident briefing falling due, a blocked programme or a business security check, and says which. Choose a speed to watch time pass."
         onClick={() => { dispatch({ type: 'setSpeed', speed: 'paused' }); advanceDays(UI_SKIP_DAYS, true) }}
       >
         {compact ? 'Skip ahead' : 'Advance to next event'}

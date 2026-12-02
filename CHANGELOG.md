@@ -6,6 +6,31 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+The seventeenth round (576dc10).
+
+- An incident's board briefing stops the clock on its last day, and the
+  incident card says it is waiting rather than "Nothing waits on you yet".
+- Skip ahead stops for any urgent letter and any letter from the board, in
+  December as in the rest of the year. Close year lists unread urgent and
+  board letters.
+- "Support the launch as planned" and "Connect on schedule" say which check
+  can hold them for 45 days, and every objective with a check says what
+  clears it and whether it would clear today.
+- The cloud migration's slip is a decision: accept it, lend two engineers,
+  or pay for contractors.
+- The review always says why a year that met most objectives is not
+  Credible. Execution is strong only when most programmes finished in full.
+  Communication lists every quiet choice and an audit account that held.
+- SOC warnings stay in the Inbox, and the review counts the ones it lists.
+- Board replies no longer praise thin papers, and briefing replies remember
+  the year's earlier briefings.
+- Smaller fixes:
+  - paper deadlines are given as dates;
+  - the debrief card clears after four weeks;
+  - the team note no longer contradicts itself;
+  - no blocker arrives in the last fortnight;
+  - Surprise me shows its budget range.
+
 ## 0.1.0-rc.11 — 29 November 2026 — eleventh release candidate
 
 - A Guided year now has an incident by late November, so no year goes

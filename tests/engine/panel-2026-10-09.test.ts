@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { applyAction, newGame, runDays } from '@/game/engine/orchestrator'
 import { buildReconstruction } from '@/game/incidents/engine'
+import { pushMessage } from '@/game/inbox/messages'
 import { delegationOutlook, leaderAsAssigned, teamStrain } from '@/game/team/capacity'
 import type { IncidentRuntime } from '@/game/types'
 import { testIndex } from './helpers'
@@ -52,6 +53,13 @@ describe('the reconstruction', () => {
     } as never)
     state.flags['signal.c-long.foothold'] = true
     state.flags['signal.c-long.lateral-movement'] = true
+    // Warnings are counted from the Inbox, as the reconstruction lists them
+    // (576dc10 playtest, MN-126).
+    for (const day of [20, 40]) {
+      state.currentDay = day
+      pushMessage(state, { from: 'Sentinel SOC', subject: 'Low-confidence anomaly', body: '', type: 'threat', signalCampaignId: 'c-long' })
+    }
+    state.currentDay = 70
     const incident = {
       id: 'i-1', familyId: index.content.incidentFamilies[0]!.id, campaignId: 'c-long', pathId: path.id, startedDay: 60,
       phase: 'closed', phaseEnteredDay: 70, containment: 1, recovery: 1, consequence: 0.3, dataImpact: 0, affectedServiceIds: [],

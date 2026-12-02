@@ -41,7 +41,7 @@ sit-after-breach`) before relying on the table.
 `pnpm cohort 30 ciso class` played thirty seeds in *The inherited mess* as a
 light, engaged year (answer what is asked, file each board paper, run the
 identity programme, commission two enquiries), and the same seeds again with
-a player who does nothing. Recalibrated on 25 November 2026, when CISO and
+a player who does nothing. Two rows were re-picked on 3 December 2026, when the cloud migration's slip became a decision (`class-43` and `class-75` no longer gave those years). Recalibrated on 25 November 2026, when CISO and
 High pressure years gained an incident by mid-year and delays began to pause
 delivery rather than take it back: a change to the year's
 events changes later seeded incident draws. The two quiet rows are Guided
@@ -53,8 +53,8 @@ promise about a student's choices or an independently observed classroom.
 | `class-12`, Guided | Ransomware 22 November (severe) | Ransomware 22 November | **The quiet year, until November.** Eleven months with nothing going wrong, then ransomware either way. What had been checked in the meantime, and what had only been assumed? Send it with `&mode=guided`: since 29 November a Guided year has an incident by late November, and CISO and High pressure years by mid-year. |
 | `class-8`, Guided | A data theft, 18 October | Supplier disruption, 5 November | **The same company, two different autumns.** Both years were quiet until October; what the engaged player had built changed what got through. Also Guided. |
 | `class-5` | Ransomware 29 June (severe) | Ransomware 16 May, then a data theft 14 July | **The crisis year.** Ransomware either way; the difference is what was ready for it. |
-| `class-43` | A data theft, 6 May | Ransomware 6 May and 26 October | **The recovery conversation.** The idle year meets ransomware twice; the engaged year meets something else on the same day. What could recovery do each time, and what was tested between the first and the second? |
-| `class-75` | A payment diversion, 24 May | Data exposure 5 May, then a destructive attack 2 October | **Two routes, and the comparison year.** The idle year's data exposure is followed by a different weakness; the engaged year meets a different one again. Does treating the first establish that the rest of the estate is covered? Put two students' reviews side by side. |
+| `class-89` | Ransomware 24 May (severe), then customer platform tampering 9 October | Ransomware 24 May and 28 October | **The recovery conversation.** The idle year meets ransomware twice; the engaged year meets it once, and something else in the autumn. What could recovery do each time, and what was tested between the first and the second? |
+| `class-386` | Data exposure 4 May, then a payment diversion 16 October | Data exposure 4 May, then a destructive attack 10 September | **Two routes, and the comparison year.** Both years open on the same data exposure; what follows is a different weakness in each. Does treating the first establish that the rest of the estate is covered? Put two students' reviews side by side. |
 
 Treat the dates as typical rather than promised: a student who plays
 differently meets a different year, which is the point. Re-run

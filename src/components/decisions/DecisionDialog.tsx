@@ -224,7 +224,7 @@ export function DecisionDialog({ decisionId, onClose }: { decisionId: string; on
                 )}
                 {option.assumesContradicted.length > 0 && (
                   <span className="mt-1 block text-sm text-band-elevated text-pretty">
-                    What you have already found contradicts this: {option.assumesContradicted.join(' ')}
+                    Already on file, and it contradicts this, whether or not you went looking: {option.assumesContradicted.join(' ')}
                   </span>
                 )}
                 {option.exceedsBudget && (

@@ -30,6 +30,7 @@ import { recomputeUnderstanding } from '../knowledge/discovery'
 import { refreshHypothesisConfidence, refreshScenarioAssessments } from '../risk/review'
 import { activeIncidents, createIncident } from '../incidents/create'
 import { huntBlockedReason } from '../threats/hunt'
+import { briefingOwed, lastBriefingDay } from '../incidents/board'
 
 export interface TickResult {
   day: number
@@ -600,6 +601,18 @@ export function tickDay(state: GameState, index: ContentIndex, holdYearEnd = fal
     resolveByDefault(state, index, decisionId, rng)
     highlights.push('A decision was taken out of your hands by the deadline passing.')
   }
+
+  // An incident briefing falling due stops the clock on its last day, as a
+  // decision's deadline does. It was an inline line on the incident card and
+  // lapsed inside a 1x run (576dc10 playtest, MJ-45).
+  for (const incident of activeIncidents(state)) {
+    const family = index.incidentFamily.get(incident.familyId)
+    if (family && briefingOwed(incident, family) && lastBriefingDay(incident) === day) pauseReasons.add('board-briefing')
+  }
+  // Urgent letters and board letters stop the clock as urgent threat mail
+  // does. December Skips ran to 31 December past both (576dc10, MN-127).
+  if (pauseReasons.size === 0 && state.inbox.messages.some((message) => message.day === day
+    && message.type !== 'incident' && (message.type === 'board' || message.priority === 'urgent' || message.priority === 'critical'))) pauseReasons.add('urgent-mail')
 
   // 16. Auto-pause and bookkeeping.
   if (day % DAYS_PER_WEEK === 0) {

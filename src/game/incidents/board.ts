@@ -35,6 +35,21 @@ export function canBriefBoard(incident: IncidentRuntime): boolean {
   return incident.boardInformedDay === undefined && ['escalation', 'response', 'containment', 'consequence', 'recovery'].includes(incident.phase)
 }
 
+/**
+ * The last day a briefing reaches the board first: it hears elsewhere on the
+ * next day's tick. The card used to name that next day, by which time the
+ * letter had already gone (576dc10 playtest, MJ-45).
+ */
+export function lastBriefingDay(incident: IncidentRuntime): number | undefined {
+  return incident.responseStartedDay === undefined ? undefined : incident.responseStartedDay + BOARD_BRIEFING_DAYS - 1
+}
+
+/** A briefing the board is owed and has not had, before it hears elsewhere. */
+export function briefingOwed(incident: IncidentRuntime, family: IncidentFamilyDef): boolean {
+  return incident.responseStartedDay !== undefined && incident.boardHeardElsewhereDay === undefined
+    && canBriefBoard(incident) && boardWorthy(incident, family)
+}
+
 /** Briefed within the window, and before the board heard elsewhere. */
 export function briefedInTime(incident: IncidentRuntime): boolean {
   if (incident.boardInformedDay === undefined || incident.boardHeardElsewhereDay !== undefined) return false

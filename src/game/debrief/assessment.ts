@@ -8,6 +8,8 @@ const ORDER: Assessment[] = ['Difficult', 'Mixed', 'Credible', 'Exceptional']
 export function overallAssessment(dimensions: AnnualReviewDimension[], capabilityTested: boolean, objectives?: { met: number; total: number }, floor?: Assessment, consequence?: string): {
   label: Assessment
   reason?: string
+  /** Set when no cap applied and the dimensions alone gave a verdict below the objectives. */
+  averaged?: true
 } {
   const average = dimensions.reduce((sum, dimension) => sum + VALUES[dimension.band], 0) / Math.max(1, dimensions.length)
   const base: Assessment = average > 0.78 ? 'Exceptional' : average > 0.6 ? 'Credible' : average > 0.42 ? 'Mixed' : 'Difficult'
@@ -47,7 +49,14 @@ export function overallAssessment(dimensions: AnnualReviewDimension[], capabilit
     ceiling = 'Credible'
     reason = 'recovery capability was not demonstrated by a completed exercise or a closed incident the organisation absorbed'
   }
-  const capped: { label: Assessment; reason?: string } = ORDER.indexOf(base) > ORDER.indexOf(ceiling) ? { label: ceiling, reason } : { label: base }
+  // A verdict below what the objectives suggest always says why: a 5 of 5
+  // year read Mixed with no reason given, because no cap had applied and the
+  // dimensions alone averaged out there (576dc10 playtest, MN-143).
+  const thin = dimensions.filter((dimension) => dimension.band === 'weak' || dimension.band === 'developing')
+  const averaged = base !== 'Credible' && base !== 'Exceptional' && objectives && objectives.total > 0 && objectives.met * 5 >= objectives.total * 3
+    ? `the eight dimensions together read ${base.toLowerCase()}: ${thin.map((dimension) => `${dimension.label.toLowerCase()} ${dimension.band}`).join(', ')}`
+    : undefined
+  const capped: { label: Assessment; reason?: string; averaged?: true } = ORDER.indexOf(base) > ORDER.indexOf(ceiling) ? { label: ceiling, reason } : averaged ? { label: base, reason: averaged, averaged: true } : { label: base }
   // A floor the mode sets for a quiet, delivered year (design issue J).
   if (floor && ORDER.indexOf(capped.label) < ORDER.indexOf(floor)) return { label: floor, reason: 'a quiet year that delivered for the business is not rated below this on this difficulty' }
   return capped

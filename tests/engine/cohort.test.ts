@@ -34,14 +34,15 @@ describe('the facilitator pack names seeds that still give the years it says', (
 
   // class-26 was ransomware three times until reflections came the day after
   // every incident (28 November) moved the draws; class-62 was twice until the
-  // refunds became decisions (29 November); class-43 is twice.
-  it('class-43 is ransomware twice', () => {
-    expect(idleYear('class-43').map((incident) => incident.family)).toEqual([
+  // refunds became decisions (29 November); class-43 until the migration slip
+  // became one (3 December); class-89 is twice.
+  it('class-89 is ransomware twice', () => {
+    expect(idleYear('class-89').map((incident) => incident.family)).toEqual([
       'Ransomware and service encryption', 'Ransomware and service encryption',
     ])
   })
 
-  it('class-75 follows a data exposure with a destructive attack', () => {
-    expect(idleYear('class-75')).toEqual([{ family: 'Customer data exposure', month: 5 }, { family: 'Destructive attack', month: 10 }])
+  it('class-386 follows a data exposure with a destructive attack', () => {
+    expect(idleYear('class-386')).toEqual([{ family: 'Customer data exposure', month: 5 }, { family: 'Destructive attack', month: 9 }])
   })
 })

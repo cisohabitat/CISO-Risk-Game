@@ -159,6 +159,13 @@ export type PauseReason =
    * passed inside 30- and 50-day jumps in silence (427b290 playtest, MJ-02). */
   | 'objective-outcome'
   | 'programme-complete'
+  /** An urgent letter, or one from the board, arrived today. Only urgent
+   * threat mail stopped the clock, so December Skips ran to 31 December past
+   * urgent engineering letters and board letters (576dc10 playtest, MN-127). */
+  | 'urgent-mail'
+  /** An incident's board briefing falls due tomorrow and nobody has given
+   * it: the deadline lapsed inside a 1x run (576dc10 playtest, MJ-45). */
+  | 'board-briefing'
   /** Skip ahead ran three weeks without anything stopping it. */
   | 'skip-limit'
   | 'quarter-end'

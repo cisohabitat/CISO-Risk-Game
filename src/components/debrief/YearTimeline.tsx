@@ -71,8 +71,11 @@ function Lane({ lane }: { lane: TimelineLane }) {
             }}
           >
             <span className="sr-only">
-              {span.label}: {dayLabel(span.fromDay)} to {dayLabel(span.toDay)}
-              , {span.ending}
+              {/* "23 Jan to 23 Jul, still running" read as an end date on
+                  23 July, which was today (576dc10 playtest, MN-115). */}
+              {span.complete || span.ending !== 'still running'
+                ? <>{span.label}: {dayLabel(span.fromDay)} to {dayLabel(span.toDay)}, {span.ending}</>
+                : <>{span.label}: running since {dayLabel(span.fromDay)}</>}
             </span>
           </span>
         ))}
@@ -152,7 +155,7 @@ export function YearTimeline({ lanes }: { lanes: TimelineLane[] }) {
             const rows = [
               ...lane.spans.map((s) => ({
                 day: s.fromDay,
-                text: `${s.label} — started ${dayLabel(s.fromDay)}, ${s.complete ? `completed ${dayLabel(s.toDay)}` : s.ending}`,
+                text: `${s.label} — ${s.complete ? `started ${dayLabel(s.fromDay)}, completed ${dayLabel(s.toDay)}` : s.ending === 'still running' ? `running since ${dayLabel(s.fromDay)}` : `started ${dayLabel(s.fromDay)}, ${s.ending}`}`,
               })),
               ...lane.marks.map((m) => ({
                 day: m.day,

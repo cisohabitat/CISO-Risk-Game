@@ -80,7 +80,7 @@ export function HomeScreen() {
         {/* The situation, named from the first morning: "Surprise me" told the
             player its pick only inside a decision paper (15-run playtest, November). */}
         <p className="mt-1 text-sm text-ink-muted">{view.dateLabel}{state.situationId && index.situation.get(state.situationId) ? ` · ${index.situation.get(state.situationId)!.name}` : ''}</p>
-        {wantsYou > 0 && <p className="mt-2 text-xs text-ink-muted" role="note" aria-label="Attention breakdown">{plural(view.openDecisions, 'open decision')} · {state.reviews.pendingQuarter !== undefined ? '1 board paper' : '0 board papers'} · {plural(blocked.length, 'blocked programme')} · {plural(pressing.length, 'trade-off')}{openSocWarnings(state, index).length > 0 ? ' · a SOC warning' : ''}.</p>}
+        {wantsYou > 0 && <p className="mt-2 text-xs text-ink-muted" role="note" aria-label="Attention breakdown">{plural(view.openDecisions, 'open decision')} · {state.reviews.pendingQuarter !== undefined ? '1 board paper' : '0 board papers'} · {plural(blocked.length, 'blocked programme')} · {pressing.length > 0 ? <a className="underline" href="#collisions">{plural(pressing.length, 'trade-off')}, listed under What is about to collide</a> : plural(0, 'trade-off')}{openSocWarnings(state, index).length > 0 ? ' · a SOC warning' : ''}.</p>}
         {patterns.length > 0 && <p className="mt-2 text-xs text-ink-muted">{plural(patterns.length, 'suggested hypothesis', 'suggested hypotheses')} to explore when you have time.</p>}
         {view.openDecisions > 0 && <p className="mt-2 text-sm text-ink-muted">Start with the next decision below.</p>}
       </header>
@@ -152,7 +152,10 @@ export function HomeScreen() {
           quiet={state.reviews.pendingQuarter !== undefined || blocked.length > 0}
           elsewhere={pressing.length + patterns.length > 0}
         />
-        {!state.finished && Object.values(state.incidents.incidents).some((incident) => incident.reconstruction) && (
+        {/* For four weeks after an incident closes, not for the rest of the
+            year: it sat on the Briefing from June to December (576dc10
+            playtest, MN-132). The debrief stays on the year screen. */}
+        {!state.finished && Object.values(state.incidents.incidents).some((incident) => incident.reconstruction && (incident.phase !== 'closed' || state.currentDay - incident.phaseEnteredDay <= 28)) && (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3 text-sm">
             <p>An incident debrief is available, including its recorded response choices.</p>
             <Button variant="secondary" size="sm" onClick={() => {

@@ -5075,6 +5075,27 @@ fix included. "Stop something" took the newest work. Both are changed, a
 free Kestrel option added, and the guide re-photographed. The facilitator
 seeds hold.
 
+## 3 December 2026 — 15-run matrix on 576dc10 (pass 17)
+
+Recorded in `docs/playtests/2026-12-03-owner-supplied-576dc10-matrix.md`.
+
+The briefing lapse had two causes:
+- the board briefing was not a stop;
+- its card named the day the board hears elsewhere rather than the last
+  day to brief, one day late.
+
+December Skips passed urgent letters because only urgent *threat* mail
+stopped the clock.
+
+Two items turned out not to be defects:
+- **"Recruit properly" never delivering.** The hire arrives on day 60;
+  identity had two empty posts.
+- **The 04 / 11 Communication difference.** The audit answer is scored only
+  when audit found it behind. Both are now said on screen.
+
+Making the cloud slip a decision moved the seeded draws, so two facilitator
+seeds were re-picked.
+
 ## 29 November 2026 — 15-run matrix on 46d1019 (pass 16)
 
 Recorded in `docs/playtests/2026-11-29-owner-supplied-46d1019-matrix.md`.

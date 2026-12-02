@@ -586,13 +586,19 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
   // minimum read strong, and headed cost-cutting years "You built the
   // capability" (46d1019 playtest, CS-39, MJ-10).
   const noneFinished = started.length > 0 && completed.length === 0
-  const execution = Math.min(noneFinished ? 0.51 : 1, relevanceLimited || starved ? Math.min(0.74, delivery) : delivery)
+  // Strong needs most of what was started finished in full: one of three
+  // done, and one programme finished by working round its last stage, read
+  // strong (576dc10 playtest, CS-39).
+  const finishedInFull = completed.filter((programme) => !programme.descoped).length
+  const mostlyUnfinished = !noneFinished && finishedInFull * 2 < started.length
+  const execution = Math.min(noneFinished ? 0.51 : 1, relevanceLimited || starved || mostlyUnfinished ? Math.min(0.74, delivery) : delivery)
   const executionEvidence = started.map((programme) => {
     const def = index.programme.get(programme.id)
     return `${def?.name ?? programme.id}: ${programmeDeliveryPercent(programme)}% delivered${programme.descoped ? ', last stage dropped' : ''}`
   })
   if (relevanceLimited) executionEvidence.unshift('Programme execution is capped at solid because delivery and relevance are assessed together.')
   if (starved && !relevanceLimited && delivery > 0.74) executionEvidence.unshift('Programme execution is capped at solid because a programme ended the year short of the people it needed.')
+  if (mostlyUnfinished && !relevanceLimited && !(starved && delivery > 0.74) && delivery > 0.74) executionEvidence.unshift(`Programme execution is capped at solid because ${finishedInFull} of ${started.length} programmes ${finishedInFull === 1 ? 'was' : 'were'} finished in full.`)
   if (started.length > 0 && !state.risks.initialMateriality) executionEvidence.unshift('The opening risk snapshot is unavailable; programme relevance uses the current risk picture.')
   dimensions.push({
     id: 'programme-execution',
@@ -706,10 +712,21 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
   // absorbed the misdirected payment rather than report it" sat beside a Q2
   // paper that reported it (57c9605 playtest, MJ-07).
   const reportedIncidents = new Set(quarters.flatMap((paper) => paper.topicsChosen.filter((topic) => topic.startsWith('incident:')).map((topic) => topic.slice('incident:'.length))))
-  const keptQuiet = Object.values(state.decisions.decisions)
+  const quietChoices = Object.values(state.decisions.decisions)
     .filter((decision) => decision.selectedOptionId !== undefined && QUIET[decision.defId]?.option === decision.selectedOptionId)
+  const keptQuiet = quietChoices
     .filter((decision) => !(decision.incidentId && reportedIncidents.has(decision.incidentId)))
     .map((decision) => QUIET[decision.defId]!.line)
+  // A quiet choice a later paper made good is still listed, with what made it
+  // good, so every such choice is visible where it is scored: one vanished
+  // from the list without a word (576dc10 playtest, MN-133).
+  const madeGood = quietChoices
+    .filter((decision) => decision.incidentId && reportedIncidents.has(decision.incidentId))
+    .map((decision) => `${QUIET[decision.defId]!.line.replace(/\.$/, '')}, and a later board paper reported the incident, so it is not counted against you.`)
+  // An "on track" account audit bore out is said too, so the same answer
+  // does not seem to score differently from year to year (576dc10, §8).
+  const auditBorneOut = state.events.firedEventIds.includes('evt-con-audit-borne-out') && !state.events.firedEventIds.includes('evt-con-audit-overstated')
+    ? ['You presented the programme to audit as on track, and audit found it was.'] : []
   // A programme presented as on track that audit then found behind is an
   // account that was not so: it left Communication strong (427b290
   // playtest, MJ-07).
@@ -775,6 +792,8 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
       ...(papers.awaiting > 0 ? [`${papers.awaiting} paper${papers.awaiting === 1 ? '' : 's'} still awaiting submission`] : []),
       ...incidentNews.map((news) => news.line),
       ...keptQuiet,
+      ...madeGood,
+      ...auditBorneOut,
     ],
   })
 
@@ -942,7 +961,9 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
         ? 'You worked what was in front of you, and much of how the organisation fits together was never verified.'
         : 'You let the year run without you, and much of how the organisation fits together was never verified.',
   )
-  if (assessment.reason) narrative.push(`The overall assessment is limited to ${assessment.label.toLowerCase()} because ${assessment.reason}.`)
+  if (assessment.reason) narrative.push(assessment.averaged
+    ? `The overall assessment is ${assessment.label.toLowerCase()} although the business met most of its objectives, because ${assessment.reason}.`
+    : `The overall assessment is limited to ${assessment.label.toLowerCase()} because ${assessment.reason}.`)
   if (started.length > 0) {
     const lead = started.slice().sort((a, b) => b.progress - a.progress)[0]
     const leadDef = lead ? index.programme.get(lead.id) : undefined

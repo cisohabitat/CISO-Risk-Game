@@ -339,9 +339,13 @@ export function buildReconstruction(
   // intrusion behind it was not acted on.
   const campaign = incident.campaignId ? state.threats.campaigns.find((c) => c.id === incident.campaignId) : undefined
   const ranFor = campaign ? incident.startedDay - campaign.startedDay : 0
-  const warnings = incident.campaignId
-    ? Object.keys(state.flags).filter((flag) => flag.startsWith(`signal.${incident.campaignId}.`)).length
-    : 0
+  // Counted from the warnings the reconstruction lists, so the two agree:
+  // the count came from flags and the list from the Inbox, and they
+  // disagreed in six runs (576dc10 playtest, MN-126).
+  const warningMessageIds = incident.campaignId
+    ? state.inbox.messages.filter((message) => message.signalCampaignId === incident.campaignId && message.day <= incident.startedDay).map((message) => message.id)
+    : []
+  const warnings = warningMessageIds.length
   const firstWarning = state.inbox.messages.filter((message) => message.signalCampaignId === incident.campaignId).reduce((day, message) => Math.min(day, message.day), Infinity)
   // Any hunt that ran while the intrusion was under way counts, whenever it
   // was commissioned: hunts on 5 February and 19 August were followed by "no
@@ -405,9 +409,7 @@ export function buildReconstruction(
 
   return {
     assessedDay: state.currentDay,
-    warningMessageIds: incident.campaignId
-      ? state.inbox.messages.filter((message) => message.signalCampaignId === incident.campaignId && message.day <= incident.startedDay).map((message) => message.id)
-      : [],
+    warningMessageIds,
     pathSummary,
     helped: helped.slice(0, 6),
     hurt: hurt.slice(0, 6),

@@ -1,6 +1,6 @@
 import { PAID_BLOCKER_HOLD } from '@/game/programmes/progression'
-import { BOARD_BRIEFING_DAYS, RESPONSE_DONE } from '@/game/incidents/thresholds'
-import { canBriefBoard } from '@/game/incidents/board'
+import { RESPONSE_DONE } from '@/game/incidents/thresholds'
+import { briefingOwed, canBriefBoard, lastBriefingDay } from '@/game/incidents/board'
 import { unreadUpdateCount } from '@/game/inbox/messages'
 import { programmeDeliveryPercent } from '@/game/programmes/reporting'
 import { discoveryCounts } from '@/game/knowledge/discovery'
@@ -671,11 +671,14 @@ export function teamHealthClause(state: GameState): string | undefined {
 /** Compact summaries name every struggling function, not just the worst one. */
 export function teamWellbeingNotes(state: GameState): string[] {
   const notes = CYBER_FUNCTIONS.filter((fn) => (state.team.functions[fn]?.morale ?? 1) < 0.45)
-    .map((fn) => { const runtime = state.team.functions[fn]!; const next = nextFunctionMorale(state, fn); return `${functionTitle(fn)} ${moraleLabel(runtime.morale).toLowerCase()} · ${next > runtime.morale ? 'recovering' : next < runtime.morale ? 'declining' : 'holding'} · ${runtime.committed}/${runtime.capacity} days committed · ${runtime.vacancies} ${runtime.vacancies === 1 ? 'vacancy' : 'vacancies'}` })
+    .map((fn) => { const runtime = state.team.functions[fn]!; const next = nextFunctionMorale(state, fn); return `${functionTitle(fn)} ${moraleLabel(runtime.morale).toLowerCase()} · ${next > runtime.morale ? 'recovering' : next < runtime.morale ? 'declining' : 'holding'} · ${runtime.committed}/${runtime.capacity} days committed · ${runtime.vacancies === 0 ? 'fully staffed' : `${runtime.vacancies} ${runtime.vacancies === 1 ? 'post' : 'posts'} empty here`}` })
   // The whole team's empty posts, as the review counts them: the sidebar said
   // "2 vacancies" beside a review's "5 posts empty" (46d1019 playtest, MN-89).
   const empty = CYBER_FUNCTIONS.reduce((sum, fn) => sum + (state.team.functions[fn]?.vacancies ?? 0), 0)
-  if (notes.length > 0 && empty > 0) notes.push(`${empty} ${empty === 1 ? 'post' : 'posts'} empty across the team`)
+  // Said as the function's own posts and the whole team's, so "0 vacancies"
+  // and "4 posts empty across the team" no longer read as a contradiction
+  // (576dc10 playtest, MN-123).
+  if (notes.length > 0 && empty > 0) notes.push(`${empty} ${empty === 1 ? 'post' : 'posts'} empty across the whole team`)
   return notes
 }
 
@@ -888,7 +891,7 @@ export interface IncidentCommandView {
   /** Choices already made in this incident, so the record is visible while it runs. */
   taken: { day: number; title: string; option: string }[]
   /** The board: briefed on a day, still to be told (and by when), or not yet a board matter. */
-  board: { briefedDay?: number; heardElsewhere: boolean; canBrief: boolean; expectedBy?: number; today: number; tone?: 'candid' | 'reassuring' }
+  board: { briefedDay?: number; heardElsewhere: boolean; canBrief: boolean; owed: boolean; expectedBy?: number; today: number; tone?: 'candid' | 'reassuring' }
 }
 
 /**
@@ -974,7 +977,8 @@ export function incidentCommand(state: GameState, index: ContentIndex, incidentI
       tone: incident.boardBriefingTone,
       heardElsewhere: incident.boardHeardElsewhereDay !== undefined,
       canBrief: canBriefBoard(incident),
-      expectedBy: incident.responseStartedDay !== undefined ? incident.responseStartedDay + BOARD_BRIEFING_DAYS : undefined,
+      owed: (() => { const family = index.incidentFamily.get(incident.familyId); return family ? briefingOwed(incident, family) : false })(),
+      expectedBy: lastBriefingDay(incident),
     },
   }
 }
@@ -1528,8 +1532,11 @@ export function livePauseReasons(state: GameState): PauseReason[] {
             (programme.status === 'active' || programme.status === 'at-risk') && programme.blockers.some((b) => !b.resolved),
         )
       case 'decision-deadline':
-      case 'board-decision':
         return state.decisions.openIds.length > 0
+      // The paper's last-week stop is about the paper, not a decision: it
+      // was filtered out when no decision was open, and the clock stopped at
+      // 4x with no reason shown (576dc10 playtest, MN-111).
+      case 'board-decision':
       case 'quarter-end':
         return state.reviews.pendingQuarter !== undefined
       default:
@@ -1551,4 +1558,29 @@ export function wantsYouCount(state: GameState, index: ContentIndex): number {
   // said "Nothing is waiting on you today" above one (427b290 playtest, CS-26).
   const warnings = openSocWarnings(state, index).length > 0 ? 1 : 0
   return openDecisions(state, index).length + (state.reviews.pendingQuarter !== undefined ? 1 : 0) + blocked + pressing + warnings
+}
+
+/**
+ * What clears an objective's security check, in the player's terms: the
+ * answers that satisfy it and the control that would. "Support the launch as
+ * planned" read as "on time" and ended in a 45-day hold the card never
+ * explained (576dc10 playtest, MN-118).
+ */
+export function gateClearsWith(state: GameState, index: ContentIndex, objectiveId: string): { options: string[]; holdsNow: boolean } | undefined {
+  const gate = index.content.objectives.find((def) => def.id === objectiveId)?.gate
+  if (!gate) return undefined
+  const parts = gate.condition.kind === 'any' ? gate.condition.conditions : [gate.condition]
+  const options: string[] = []
+  for (const part of parts) {
+    if (part.kind === 'decision.optionTaken') {
+      const def = index.decision.get(part.decisionId)
+      const label = def?.options.find((option) => option.id === part.optionId)?.label
+      if (def && label) options.push(`you answered "${def.title}" with "${label}"`)
+    } else if (part.kind === 'control.coverageAtLeast') {
+      const control = index.control.get(part.controlId)
+      if (control) options.push(`${control.name} is ${part.value >= 0.75 ? 'mostly' : 'at least half'} in place`)
+    }
+  }
+  if (options.length === 0) return undefined
+  return { options, holdsNow: evaluateCondition(state, index, gate.condition) }
 }

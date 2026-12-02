@@ -21,6 +21,15 @@ now 94 kB. The complete-visit budgets, which include its background prefetch
 (431.0 / 450 KiB desktop, 387.5 / 410 KiB phone when measured), are
 unchanged.
 
+On 3 December the 576dc10 playtest round took the critical path from
+219.5 to 221.0 kB. The additions are on the Briefing, which loads first:
+- the owed incident briefing and its stop;
+- the unread letters listed beside Close year;
+- what clears an objective's check.
+
+The critical-path allowance rises from 221 to 223 KiB. The title and
+complete-visit budgets are unchanged.
+
 The October security pass raises the code/CSS/font critical-path allowance from
 220 to 221 KiB for import validation and its deferred module boundary (about
 0.3 KiB measured increase). Title rendering and complete-visit limits remain

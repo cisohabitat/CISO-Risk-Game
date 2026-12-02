@@ -66,7 +66,7 @@ it('makes a delivery watch and a further-enquiry route visible before an objecti
   useGameStore.setState({ state })
   render(<HomeScreen />)
   expect(screen.getByLabelText('Business delivery watch')).toHaveTextContent('Launch the new customer platform')
-  expect(screen.getByLabelText('Next checks on Guided')).toHaveTextContent('independently examined')
+  expect(screen.getByLabelText('Next checks on Guided')).toHaveTextContent('have not been examined by your own work')
   fireEvent.click(screen.getByRole('button', { name: 'Choose the next enquiry' }))
   expect(useGameStore.getState().ui.screen).toBe('risk')
   expect(useGameStore.getState().ui.riskTab).toBe('investigate')

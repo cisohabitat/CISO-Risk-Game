@@ -99,6 +99,10 @@ export function StartScreen() {
   const openingBudget = baseBudget !== undefined && (chosenSituation || situations.length === 0)
     ? Math.round(baseBudget * DIFFICULTY_PROFILES[difficulty].budgetMultiplier) + (chosenSituation?.budgetDelta ?? 0)
     : undefined
+  // Surprise me gives the range it can open on (576dc10 playtest, MN-22).
+  const surpriseRange = baseBudget !== undefined && situationChoices.length > 0
+    ? situationChoices.map((choice) => Math.round(baseBudget * DIFFICULTY_PROFILES[difficulty].budgetMultiplier) + (choice.budgetDelta ?? 0))
+    : undefined
   const selectionLabel = `${DIFFICULTIES.find((option) => option.id === difficulty)?.label ?? difficulty} · ${situation === 'surprise' ? 'Surprise me' : situationName(situation) ?? 'The inherited mess'}`
 
   useEffect(() => {
@@ -374,7 +378,7 @@ export function StartScreen() {
             {/* The difficulty and the situation are separate choices; a player
                 who picked a situation began at the default difficulty without
                 noticing (fresh-build 15-run replay, run 3). Both, beside Begin. */}
-            <p className="text-sm text-ink-muted" data-testid="begin-selection">You will begin: <span className="font-medium text-ink">{selectionLabel}</span>{openingBudget !== undefined ? <> · a cyber budget of <span className="font-medium text-ink">{money(openingBudget)}</span></> : situation === 'surprise' ? ' · the budget depends on the situation' : ''}</p>
+            <p className="text-sm text-ink-muted" data-testid="begin-selection">You will begin: <span className="font-medium text-ink">{selectionLabel}</span>{openingBudget !== undefined ? <> · a cyber budget of <span className="font-medium text-ink">{money(openingBudget)}</span></> : situation === 'surprise' ? surpriseRange && surpriseRange.length > 0 ? <> · a cyber budget between <span className="font-medium text-ink">{money(Math.min(...surpriseRange))}</span> and <span className="font-medium text-ink">{money(Math.max(...surpriseRange))}</span>, depending on the situation</> : ' · the budget depends on the situation' : ''}</p>
             <Button
               variant="primary"
               size="lg"
