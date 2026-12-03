@@ -6,6 +6,8 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+## 0.1.0-rc.12 — 3 December 2026 — twelfth release candidate
+
 The seventeenth round (576dc10).
 
 - An incident's board briefing stops the clock on its last day, and the
