@@ -11,11 +11,12 @@ interface StartHeroProps {
   onContinue?: () => void
   resumeLabel?: string
   savingUnavailable: boolean
+  checkingSaves?: boolean
   selectionLabel: string
 }
 
 /** The title screen is the start screen itself; artwork never gates play. */
-export function StartHero({ disabled, beginning, continuing, onBegin, onContinue, resumeLabel, savingUnavailable, selectionLabel }: StartHeroProps) {
+export function StartHero({ disabled, beginning, continuing, onBegin, onContinue, resumeLabel, savingUnavailable, selectionLabel, checkingSaves = false }: StartHeroProps) {
   const [artFailed, setArtFailed] = useState(false)
   return (
     <header className="start-hero">
@@ -40,6 +41,10 @@ export function StartHero({ disabled, beginning, continuing, onBegin, onContinue
             <button type="button" className="start-play" disabled={disabled} aria-busy={beginning} aria-describedby="start-selection" onClick={onBegin}>
               <span>{beginning ? 'Opening your year…' : 'Begin your first year'}</span><span aria-hidden="true">→</span>
             </button>
+            {/* Saves load after the page: without this the Continue button
+                appeared a second or two after a reload, under a page that
+                looked finished (576dc10 playtest, MN-120). */}
+            {!onContinue && checkingSaves && <p className="start-resume" role="status" data-testid="checking-saves">Looking for saved campaigns…</p>}
             {onContinue && (
               <>
                 <button type="button" className="start-continue" disabled={disabled} aria-busy={continuing} aria-describedby="start-resume" onClick={onContinue}>

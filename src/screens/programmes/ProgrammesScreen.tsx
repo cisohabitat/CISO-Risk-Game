@@ -31,6 +31,16 @@ export function ProgrammesScreen() {
   const [blockerReceipt, setBlockerReceipt] = useState<{ gameId: string; text: string }>()
   const [confirmAccelerate, setConfirmAccelerate] = useState<string>()
   const [confirmBlocker, setConfirmBlocker] = useState<string>()
+  const resolveBlocker = (programme: { id: string; name: string }, blocker: { id: string; name: string }) => {
+    setConfirmBlocker(undefined)
+    const before = useGameStore.getState().state!
+    const result = dispatch({ type: 'resolveProgrammeBlocker', programmeId: programme.id, blockerId: blocker.id })
+    const after = useGameStore.getState().state!
+    if (!result.ok) return
+    const text = `${programme.name}: ${blocker.name} cleared. Used ${before.resources.focusRemaining - after.resources.focusRemaining} attention and ${money(before.resources.budgetRemaining - after.resources.budgetRemaining)} budget.`
+    setBlockerReceipt({ gameId: before.gameId, text: `${text} ${result.message}` })
+    useGameStore.getState().pushToast(text, 'success')
+  }
 
   const programmes = useMemo(() => (state ? programmeViews(state, index) : []), [state, index])
   // Which of the player's own risks each programme would move. A card listed
@@ -143,7 +153,7 @@ export function ProgrammesScreen() {
                                     variant="secondary"
                                     size="sm"
                                     className="compact min-h-9"
-                                    onClick={() => { setConfirmBlocker(undefined); const before = useGameStore.getState().state!; const result = dispatch({ type: 'resolveProgrammeBlocker', programmeId: programme.id, blockerId: blocker.id }); const after = useGameStore.getState().state!; if (result.ok) setBlockerReceipt({ gameId: state.gameId, text: `${programme.name}: ${blocker.name} cleared. Used ${before.resources.focusRemaining - after.resources.focusRemaining} attention and ${money(before.resources.budgetRemaining - after.resources.budgetRemaining)} budget. ${result.message}` }) }}
+                                    onClick={() => resolveBlocker(programme, blocker)}
                                   >
                                     {blockerSpendLabel(blocker, state.resources.budgetRemaining)}
                                   </Button>
@@ -158,10 +168,12 @@ export function ProgrammesScreen() {
                                     (blocker.budget ?? 0) > state.resources.budgetRemaining ||
                                     (blocker.focus ?? 0) > state.resources.focusRemaining
                                   }
-                                  onClick={() => setConfirmBlocker(`${programme.id}:${blocker.id}`)}
+                                  // Money keeps its confirm (MJ-27); a fix that
+                                  // costs only attention goes on one press, with
+                                  // the receipt as a toast (576dc10, MN-110).
+                                  onClick={() => blocker.budget ? setConfirmBlocker(`${programme.id}:${blocker.id}`) : resolveBlocker(programme, blocker)}
                                 >
-                                  {blocker.resolution}
-                                  {blocker.budget ? ` (${money(blocker.budget)})` : ''}
+                                  {blocker.budget ? `${blocker.resolution} (${money(blocker.budget)})` : blockerSpendLabel(blocker, state.resources.budgetRemaining)}
                                 </Button>
                               )}
                               {(blocker.budget ?? 0) > state.resources.budgetRemaining && (

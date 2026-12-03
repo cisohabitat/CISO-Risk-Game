@@ -30,6 +30,13 @@ On 3 December the 576dc10 playtest round took the critical path from
 The critical-path allowance rises from 221 to 223 KiB. The title and
 complete-visit budgets are unchanged.
 
+The same day, for the owner's "fix all", the Organisation, Programmes and
+Team screens left the first load: they are fetched on demand, and in the
+background once a campaign opens, as the Inbox and the Board already were.
+The critical path fell from 221.0 to 214.2 kB, so the 223 kB allowance has
+room again. The campaign chunk reached 93.7 kB with the June decision on
+Kestrel's early access, and its allowance rises from 94 to 96 kB.
+
 The October security pass raises the code/CSS/font critical-path allowance from
 220 to 221 KiB for import validation and its deferred module boundary (about
 0.3 KiB measured increase). Title rendering and complete-visit limits remain

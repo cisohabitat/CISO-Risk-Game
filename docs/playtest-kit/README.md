@@ -41,7 +41,10 @@ What it records: the campaign's seed, mode and situation; every screen opened;
 every action taken (decisions, enquiries, programmes, board papers, lessons
 dismissed, speed changes and skips ahead, but not the clock's own daily ticks);
 every time the clock stopped and why; every glossary entry opened; the end of
-the year. Each line carries the game day, the time since the log began and
+the year. Since 3 December 2026 it also records what the game did, so a replay
+can be checked as well as re-run: every budget movement (from and to), every
+incident's change of phase, every letter that arrives (its id, kind and
+priority) and every letter opened. Each line carries the game day, the time since the log began and
 its campaign, and an export holds only the open campaign's lines: a log kept
 in a shared browser does not hand over somebody else's year.
 What it never records: a decision's optional typed note, or anything else the
@@ -56,7 +59,9 @@ pnpm session path/to/ciso-session-2026-10-09.json
 prints the measures `docs/ROADMAP.md` asks Phase 0 for: minutes to the first
 decision, enquiry and programme; the day reached; the screens visited and how
 long was spent on each; glossary entries opened and lessons dismissed; where the
-clock stopped them; skips ahead, with the day of each; and whether the guide
+clock stopped them; skips ahead, with the day of each; money out and in; each incident and the days
+it ran; how many letters arrived and were opened, and how many urgent or board
+letters never were; and whether the guide
 was opened (only if the facilitator noted it — the log cannot see another tab).
 
 Copy those figures into the session's observation sheet; they are the timeline

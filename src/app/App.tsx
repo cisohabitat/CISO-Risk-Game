@@ -9,9 +9,6 @@ import { ScreenBoundary } from '@/components/layout/ScreenBoundary'
 import { StartScreen } from '@/screens/start/StartScreen'
 import { HomeScreen } from '@/screens/home/HomeScreen'
 import { RiskScreen } from '@/screens/risk/RiskScreen'
-import { OrganisationScreen } from '@/screens/organisation/OrganisationScreen'
-import { ProgrammesScreen } from '@/screens/programmes/ProgrammesScreen'
-import { TeamScreen } from '@/screens/team/TeamScreen'
 import { Glossary } from '@/components/game/Glossary'
 import { Toasts } from '@/components/game/Toasts'
 import { CampaignFeedback } from '@/components/game/CampaignFeedback'
@@ -34,6 +31,15 @@ const loadBoard = () => import('@/screens/board/BoardScreen')
 const BoardScreen = lazy(() => loadBoard().then((module) => ({ default: module.BoardScreen })))
 const loadDecision = () => import('@/components/decisions/DecisionDialog')
 const DecisionDialog = lazy(() => loadDecision().then((m) => ({ default: m.DecisionDialog })))
+// The workspaces a player opens after the Briefing, kept out of the first
+// screen's download like the Inbox, and fetched as soon as a campaign opens
+// (3 December: the first screen had 2 kB of a 223 kB budget left).
+const loadOrganisation = () => import('@/screens/organisation/OrganisationScreen')
+const OrganisationScreen = lazy(() => loadOrganisation().then((m) => ({ default: m.OrganisationScreen })))
+const loadProgrammes = () => import('@/screens/programmes/ProgrammesScreen')
+const ProgrammesScreen = lazy(() => loadProgrammes().then((m) => ({ default: m.ProgrammesScreen })))
+const loadTeam = () => import('@/screens/team/TeamScreen')
+const TeamScreen = lazy(() => loadTeam().then((m) => ({ default: m.TeamScreen })))
 const loadDebrief = () => import('@/screens/debrief/DebriefScreen')
 const DebriefScreen = lazy(() => loadDebrief().then((m) => ({ default: m.DebriefScreen })))
 
@@ -56,6 +62,9 @@ export function App() {
       void loadBoard().catch(() => undefined)
       void loadDebrief().catch(() => undefined)
       void loadDecision().catch(() => undefined)
+      void loadOrganisation().catch(() => undefined)
+      void loadProgrammes().catch(() => undefined)
+      void loadTeam().catch(() => undefined)
     }
   }, [inCampaign])
 
@@ -110,9 +119,9 @@ export function App() {
           {screen === 'home' && <HomeScreen />}
           {screen === 'inbox' && <Suspense fallback={<LoadingState label="Opening inbox…" />}><InboxScreen /></Suspense>}
           {screen === 'risk' && <RiskScreen />}
-          {screen === 'organisation' && <OrganisationScreen />}
-          {screen === 'programmes' && <ProgrammesScreen />}
-          {screen === 'team' && <TeamScreen />}
+          {screen === 'organisation' && <Suspense fallback={<LoadingState label="Opening the organisation…" />}><OrganisationScreen /></Suspense>}
+          {screen === 'programmes' && <Suspense fallback={<LoadingState label="Opening programmes…" />}><ProgrammesScreen /></Suspense>}
+          {screen === 'team' && <Suspense fallback={<LoadingState label="Opening the team…" />}><TeamScreen /></Suspense>}
           {screen === 'board' && <Suspense fallback={<LoadingState label="Opening board…" />}><BoardScreen /></Suspense>}
           {screen === 'debrief' && (
             <Suspense fallback={<LoadingState label="Opening your year…" />}>

@@ -56,6 +56,18 @@ describe('the playtest session log', () => {
     expect(events().at(-1)).toMatchObject({ kind: 'screen', screen: 'risk' })
   })
 
+  // 576dc10 playtest: a replay could be re-run but not audited.
+  it('records what the game did: letters, opened letters and money', () => {
+    const before = useGameStore.getState().state!
+    const message = before.inbox.messages.find((candidate) => !candidate.read)!
+    useGameStore.getState().dispatch({ type: 'markRead', messageId: message.id })
+    useGameStore.getState().advanceDays(40)
+    const kinds = new Set(events().map((event) => event.kind))
+    expect(events()).toContainEqual(expect.objectContaining({ kind: 'read', messageId: message.id }))
+    expect(kinds.has('message')).toBe(true)
+    expect(events().filter((event) => event.kind === 'message').every((event) => typeof event.messageId === 'string' && !('body' in event) && !('subject' in event))).toBe(true)
+  })
+
   it('leaves out the clock ticking, but keeps a skip ahead', () => {
     useGameStore.getState().advanceDays(1)
     expect(events().filter((event) => event.kind === 'action')).toEqual([])

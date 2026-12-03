@@ -41,8 +41,10 @@ const BUDGETS: Budget[] = [
   // gzip); the limit stayed at 92 so that space was room for new content.
   // The playtest rounds of November filled it (92.2 kB on 29 November, with
   // the refund decisions); raised to 94. The complete-visit budgets, which
-  // include this chunk's prefetch, are unchanged and still pass.
-  { name: 'campaign-', limit: 94, why: 'the authored campaign, loaded when a campaign opens' },
+  // include this chunk's prefetch, are unchanged and still pass. The June
+  // decision on Kestrel's early access (3 December) took it to 93.7 kB;
+  // raised to 96.
+  { name: 'campaign-', limit: 96, why: 'the authored campaign, loaded when a campaign opens' },
   { name: 'year-two-', limit: 14, why: "what only a second year says, loaded when one begins" },
   { name: 'react-', limit: 75, why: 'the framework' },
   { name: 'OrgGraph-', limit: 70, why: 'the graph library, which must stay out of the first load' },
@@ -56,7 +58,7 @@ const BUDGETS: Budget[] = [
  * The campaign and its loader (with the schema library) are split because the
  * start screen needs neither, and they were most of what it waited for.
  */
-const MUST_STAY_LAZY = ['migrations-', 'save-safety-', 'InboxScreen-', 'OrgGraph-', 'CampaignFeedbackView-', 'DebriefScreen-', 'campaign-', 'loader-', 'next-year-', 'CharacterVoicePlayer-', 'year-two-']
+const MUST_STAY_LAZY = ['migrations-', 'save-safety-', 'InboxScreen-', 'OrganisationScreen-', 'ProgrammesScreen-', 'TeamScreen-', 'OrgGraph-', 'CampaignFeedbackView-', 'DebriefScreen-', 'campaign-', 'loader-', 'next-year-', 'CharacterVoicePlayer-', 'year-two-']
 
 /**
  * Everything the entry HTML fetches before the first screen can be

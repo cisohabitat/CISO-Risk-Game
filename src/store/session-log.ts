@@ -23,7 +23,7 @@ export interface SessionEvent {
   at: number
   /** The game day when it happened, when a campaign was open. */
   day?: number
-  kind: 'campaign' | 'screen' | 'action' | 'paused' | 'glossary' | 'year-end' | 'error'
+  kind: 'campaign' | 'screen' | 'action' | 'paused' | 'glossary' | 'year-end' | 'error' | 'budget' | 'incident' | 'message' | 'read'
   [field: string]: unknown
 }
 
@@ -116,6 +116,27 @@ export function installSessionLog(): void {
     const reasons = next.state?.pauseReasons ?? []
     if (reasons.length > 0 && (before.state?.pauseReasons.length ?? 0) === 0) record('paused', { reasons: [...reasons] })
     if (next.state?.finished && !before.state?.finished) record('year-end')
+    // What the game did, not only what the player did, so a replay can be
+    // audited rather than just re-run (576dc10 playtest, session-log item):
+    // money moving, incidents changing phase, letters arriving and opened.
+    // Ids and amounts only; nothing the player typed.
+    const now = next.state, then = before.state
+    if (!now || !then || now.gameId !== then.gameId) return
+    if (now.resources.budgetRemaining !== then.resources.budgetRemaining) record('budget', { from: then.resources.budgetRemaining, to: now.resources.budgetRemaining })
+    if (now.incidents !== then.incidents) {
+      for (const incident of Object.values(now.incidents.incidents)) {
+        const was = then.incidents.incidents[incident.id]
+        if (!was || was.phase !== incident.phase) record('incident', { incidentId: incident.id, familyId: incident.familyId, phase: incident.phase })
+      }
+    }
+    if (now.inbox !== then.inbox) {
+      const earlier = new Map(then.inbox.messages.map((message) => [message.id, message]))
+      for (const message of now.inbox.messages) {
+        const was = earlier.get(message.id)
+        if (!was) record('message', { messageId: message.id, type: message.type, priority: message.priority, ...(message.eventId ? { eventId: message.eventId } : {}) })
+        else if (message.read && !was.read) record('read', { messageId: message.id })
+      }
+    }
   })
 }
 

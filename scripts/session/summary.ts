@@ -16,6 +16,10 @@ export interface SessionSummary {
   pauses: { reason: string; count: number }[]
   skips: { day: number; days: number }[]
   actions: { type: string; count: number }[]
+  /** Logs recorded since 3 December 2026 also carry what the game did. */
+  budget: { movements: number; spent: number; received: number }
+  incidents: { incidentId: string; familyId: string; startedDay: number; closedDay: number | null }[]
+  letters: { arrived: number; opened: number; urgentUnopened: number }
 }
 
 const minutes = (ms: number) => Math.round((ms / 60_000) * 10) / 10
@@ -80,6 +84,39 @@ export function summariseSession(log: SessionLog): SessionSummary {
       .filter((event) => event.type === 'advance')
       .map((event) => ({ day: event.day ?? 0, days: Number(event.days) })),
     actions: count(actions.filter(succeeded).map((event) => String(event.type))).map(([type, n]) => ({ type, count: n })),
+    budget: budgetOf(events),
+    incidents: incidentsOf(events),
+    letters: lettersOf(events),
+  }
+}
+
+function budgetOf(events: SessionEvent[]): SessionSummary['budget'] {
+  const moves = events.filter((event) => event.kind === 'budget').map((event) => Number(event.to) - Number(event.from))
+  return {
+    movements: moves.length,
+    spent: moves.filter((delta) => delta < 0).reduce((sum, delta) => sum - delta, 0),
+    received: moves.filter((delta) => delta > 0).reduce((sum, delta) => sum + delta, 0),
+  }
+}
+
+function incidentsOf(events: SessionEvent[]): SessionSummary['incidents'] {
+  const seen = new Map<string, SessionSummary['incidents'][number]>()
+  for (const event of events.filter((e) => e.kind === 'incident')) {
+    const id = String(event.incidentId)
+    const entry = seen.get(id) ?? { incidentId: id, familyId: String(event.familyId), startedDay: event.day ?? 0, closedDay: null }
+    if (event.phase === 'closed') entry.closedDay = event.day ?? 0
+    seen.set(id, entry)
+  }
+  return [...seen.values()]
+}
+
+function lettersOf(events: SessionEvent[]): SessionSummary['letters'] {
+  const arrived = events.filter((event) => event.kind === 'message')
+  const opened = new Set(events.filter((event) => event.kind === 'read').map((event) => String(event.messageId)))
+  return {
+    arrived: arrived.length,
+    opened: arrived.filter((event) => opened.has(String(event.messageId))).length,
+    urgentUnopened: arrived.filter((event) => (event.priority === 'urgent' || event.priority === 'critical' || event.type === 'board') && !opened.has(String(event.messageId))).length,
   }
 }
 
@@ -109,6 +146,15 @@ export function formatSummary(summary: SessionSummary): string {
     '',
     'Actions taken:',
     ...summary.actions.map((a) => `  ${a.type.padEnd(24)} ${a.count}`),
+    '',
+    // Older logs carry none of these; say so rather than print zeros.
+    ...(summary.budget.movements + summary.incidents.length + summary.letters.arrived === 0
+      ? ['What the game did: not in this log (recorded before 3 December 2026, or nothing happened)']
+      : [
+          `Budget: ${summary.budget.movements} movements, £${summary.budget.spent}k out, £${summary.budget.received}k in`,
+          `Incidents: ${summary.incidents.length === 0 ? 'none' : summary.incidents.map((i) => `${i.familyId} day ${i.startedDay}${i.closedDay === null ? ', still open' : `–${i.closedDay}`}`).join('; ')}`,
+          `Letters: ${summary.letters.arrived} arrived, ${summary.letters.opened} opened, ${summary.letters.urgentUnopened} urgent or board letters never opened`,
+        ]),
   ]
   return lines.join('\n')
 }

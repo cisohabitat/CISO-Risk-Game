@@ -130,6 +130,7 @@ export function StartScreen() {
     <div className="min-h-[100dvh] bg-paper" data-saves-ready={savesReady} data-campaign-ready={campaignReady}>
       <StartHero
         disabled={opening !== undefined}
+        checkingSaves={!savesReady && !savingUnavailable}
         beginning={opening === 'new'}
         continuing={Boolean(latestSave && opening === latestSave.key)}
         onBegin={begin}

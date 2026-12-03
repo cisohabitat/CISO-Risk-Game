@@ -45,6 +45,16 @@
           "type": "flag.set",
           "flag": "situation.incident-floor-day",
           "value": 240
+        },
+        {
+          "type": "flag.set",
+          "flag": "situation.board-warming",
+          "value": 0.4
+        },
+        {
+          "type": "flag.set",
+          "flag": "situation.board-cooling",
+          "value": 1.3
         }
       ]
     },
@@ -73,6 +83,11 @@
           "type": "stakeholder.concern",
           "stakeholderId": "stk-board",
           "concern": "Visible progress for the new money"
+        },
+        {
+          "type": "flag.set",
+          "flag": "situation.board-cooling",
+          "value": 1.6
         }
       ]
     },
@@ -116,6 +131,16 @@
           "stakeholderId": "stk-board",
           "delta": 0.05,
           "reason": "Your predecessor's reports were trusted, and some of that passed to you."
+        },
+        {
+          "type": "flag.set",
+          "flag": "situation.board-warming",
+          "value": 1.3
+        },
+        {
+          "type": "flag.set",
+          "flag": "situation.board-cooling",
+          "value": 0.6
         }
       ]
     }

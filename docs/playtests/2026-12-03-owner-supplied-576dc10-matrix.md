@@ -174,3 +174,140 @@ owner's computer. The report itself is the source for everything below.
   years once the slip became a decision. They are replaced by `class-89`
   (ransomware twice when idle) and `class-386` (a data exposure, then a
   destructive attack).
+
+## Fix all (owner, 3 December, after 0.1.0-rc.12)
+
+The owner asked for everything left over to be fixed: the items above under
+"Not changed", and the measured weaknesses in `CLAUDE.md`.
+
+### Fixed
+
+- **MJ-21, difficulty and the business.** On the ladder, High pressure
+  missed fewer objectives than CISO, because it builds fewer programmes.
+  Each profile now sets how much of an objective's schedule delivery fills
+  (`deliverySchedule`): 0.97 on High pressure, 0.9 on the others.
+  `pnpm ladder sweep 30`, before → after:
+
+  | Mode | Incidents | Objectives missed | Missed per programme |
+  |---|---|---|---|
+  | Guided | 1.03 → 1.03 | 0.57 → 0.57 | 0.22 → 0.22 |
+  | CISO | 1.53 → 1.53 | 1.60 → 1.60 | 0.86 → 0.86 |
+  | High pressure | 1.83 → 2.17 | 1.03 → 1.73 | 1.00 → 1.68 |
+
+  High pressure is now hardest on both. On objectives the lead over CISO is
+  small: about the size of the seed noise at 30 seeds.
+- **MN-110 / MN-146, two presses to spend attention on a blocker.** A fix
+  that costs only attention now names its cost on its one button and clears
+  on one press. The receipt also shows as a toast. A fix that costs money
+  keeps its confirm (MJ-27).
+- **CS-28, a duplicated review sentence.** This was the "Let routine work
+  wait" follow-up, printed once for each date it came back. Identical
+  follow-ups now read once, with all their dates. Reproduced on four seeds
+  before the fix.
+- **MN-120, no Continue for a second after a reload.** The start screen now
+  says "Looking for saved campaigns…" until the saves are read.
+- **MN-03 / MN-113, a suggested-hypothesis count that moves on its own.** A
+  suggestion lasts while its evidence is fresh, which is 12 days. The
+  Briefing now says so, and that the number moves without the player.
+- **MN-09, a raised risk appearing under another name.** The raise dialog
+  and its receipt now name the register entry it goes into.
+- **Session log.** It also records:
+  - budget movements, from and to;
+  - each incident's change of phase;
+  - each letter that arrives (id, kind and priority);
+  - each letter opened.
+
+  `pnpm session` reports money in and out, each incident's days, and urgent
+  or board letters never opened. Logs recorded before this say they have
+  none of it.
+- **June.** `dec-kestrel-prejoin` opens on day 172: Kestrel wants directory
+  accounts before the July join. The options are:
+  - give them, which helps delivery and widens identity exposure;
+  - look at Kestrel first, which costs 1 attention and three weeks of
+    architecture, and shows the estate before July;
+  - wait.
+
+  For a CISO player who answers everything, June decisions go from 1.9 to
+  2.9, and the longest gap with nothing to decide falls from 50 to 42 days
+  (30 seeds).
+- **Situations ending alike.** Each situation now sets how fast its board
+  warms and cools for the whole year:
+
+  | Situation | Warming | Cooling |
+  |---|---|---|
+  | After the breach | 0.4 | 1.3 |
+  | New money | 1 | 1.6 |
+  | Tidy inheritance | 1.3 | 0.6 |
+
+  The measure is a player who answers everything, builds what the budget
+  allows and writes every paper, over 40 CISO seeds. Board confidence at
+  year end, before → after:
+
+  | Situation | Before | After |
+  |---|---|---|
+  | Inherited mess | 0.532 | 0.532 |
+  | After the breach | 0.481 | 0.464 |
+  | New money | 0.527 | 0.489 |
+  | Tidy inheritance | 0.537 | 0.592 |
+
+  The spread between situations goes from 0.056 to 0.128.
+- **The first screen's download.** The Organisation, Programmes and Team
+  screens now load on demand, and in the background once a campaign is open.
+  The critical path falls from 221.0 to 214.2 kB (limit 223). The campaign
+  chunk is 93.7 kB with the June decision, and its limit rises from 94 to
+  96 kB.
+
+### Measured, not changed
+
+- **The second year is not busier than the first any more.** On the same
+  15 seeds, first-year incidents are 1.07 / 1.47 / 1.80 and second-year
+  1.07 / 1.40 / 1.80 (Guided, CISO, High pressure). The note in
+  `CLAUDE.md` predates the incident floors.
+- **Attackers turned away try elsewhere.** A campaign held by a control was
+  made to cost the actor 45, then 90 days and some interest. Over 150 seeds
+  (`scripts/efficacy.ts`), neither moved second-half incidents beyond one
+  standard error (±0.06), so the change was reverted. Second-half incidents
+  read:
+
+  | Programme | Second-half incidents |
+  |---|---|
+  | Idle | 0.73 |
+  | Detection | 0.47 |
+  | Identity | 0.57 |
+  | Cloud | 0.59 |
+  | Third-party | 0.67 |
+  | Segmentation | 0.71 |
+  | Recovery | 0.76 |
+
+  Recovery still acts on consequence rather than count: worst 0.41 against
+  0.47.
+- **MN-121, Skip silent with a decision open.** Run 05 got a silent Skip,
+  but the report does not record which screen it was on. The "held for a
+  waiting decision" banner is in the shell above every screen, and the hold
+  is also a toast. Not reproduced.
+- **September is now the thinnest month** for a player who answers
+  everything: 0.3 decisions. That is left for a playtest to ask for.
+- **Human playtests** remain Phase 0's gate.
+
+### Measured after
+
+- `pnpm soak 300` and `pnpm soak 60 --years 2`: 0 crashes, 0 invariant
+  failures.
+- `pnpm coverage 60 --years 2`: events 219/231 (95%), decisions 56/56.
+- `scripts/tune.ts 25` (CISO), objectives met:
+
+  | Style | Objectives met |
+  |---|---|
+  | passive | 2.6 |
+  | defensive | 3.4 |
+  | business | 2.5 |
+  | balanced | 2.6 |
+  | relevant | 2.1 |
+  | minor | 2.5 |
+
+  These are the same as before this pass; the June decision did not move
+  them.
+- Facilitator seeds: `class-89` and `class-386` moved with the June
+  decision. They are replaced by `class-40` (ransomware twice when idle) and
+  `class-238` (a data exposure, then a destructive attack). `class-5` and
+  `class-8`'s idle years were corrected in the table.

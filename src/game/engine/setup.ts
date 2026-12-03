@@ -102,6 +102,15 @@ export interface DifficultyProfile {
    * (owner, 25 November: design issue J). Absent on CISO and High pressure.
    */
   quietYearFloor?: 'Mixed'
+  /**
+   * How much of an objective's schedule its delivery is planned to fill: 0.9
+   * leaves a tenth spare. High pressure had the same 0.9 as CISO and, building
+   * fewer programmes, missed fewer objectives than CISO (1.03 against 1.60 a
+   * year on the ladder), so the hardest mode was the easiest on the business
+   * (576dc10 playtest, MJ-21). High pressure has 0.97 (1.73 missed on 30
+   * ladder seeds, 3 December); Guided and CISO keep 0.9.
+   */
+  deliverySchedule: number
 }
 
 /** The two identity engineering roles every briefing names; the other three vacancies fall elsewhere. */
@@ -124,6 +133,7 @@ export const DIFFICULTY_PROFILES: Record<Difficulty, DifficultyProfile> = {
     showsDecisionCoaching: true,
     gatePreview: 'full',
     quietYearFloor: 'Mixed',
+    deliverySchedule: 0.9,
     // Late, so a Guided year can still be quiet for most of it: one with no
     // incident at all tested nothing (owner, 29 November). Spread over the
     // two months before by the seed, so between late September and late
@@ -143,6 +153,7 @@ export const DIFFICULTY_PROFILES: Record<Difficulty, DifficultyProfile> = {
     showsDecisionCoaching: false,
     gatePreview: 'full',
     incidentFloorDay: 182,
+    deliverySchedule: 0.9,
   },
   // High pressure makes the world harsher and leaves the player's levers close
   // to intact. Squeezing both — as this used to — cuts the very channels
@@ -161,6 +172,7 @@ export const DIFFICULTY_PROFILES: Record<Difficulty, DifficultyProfile> = {
     showsDecisionCoaching: false,
     gatePreview: 'who',
     incidentFloorDay: 150,
+    deliverySchedule: 0.97,
   },
 }
 

@@ -567,6 +567,21 @@ changes.
     solid at most with no risk raised.
   - `completeQuarterIfDue` (scripts/play-helpers.ts) files up to two failed
     assumptions.
+- 3 December (owner's "fix all" after the 576dc10 round):
+  - `deliverySchedule` in `DIFFICULTY_PROFILES` (0.9 / 0.9 / 0.97) replaces
+    the 0.9 in `src/game/business/objectives.ts`.
+  - `dec-kestrel-prejoin` opens on day 172 (`evt-kestrel-prejoin`, spine).
+  - The `situation.board-warming` and `situation.board-cooling` setup flags
+    scale board confidence movement in `tickRelationships`.
+  - Blockers with no budget resolve on one press, with a toast.
+  - Identical review follow-ups are grouped with all their dates.
+  - The Organisation, Programmes and Team screens are lazy, prefetched once
+    a campaign opens, and listed in `MUST_STAY_LAZY`. The campaign budget
+    is 96 kB.
+  - The session log adds the `budget`, `incident`, `message` and `read`
+    kinds. `pnpm session` summarises them.
+  - The facilitator seeds are `class-40` and `class-238` (were `class-89`
+    and `class-386`).
 - 3 December (576dc10 playtest):
   - `board-briefing` and `urgent-mail` pause reasons (tick step 16).
     - `lastBriefingDay` / `briefingOwed` are in

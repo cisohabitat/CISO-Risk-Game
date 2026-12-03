@@ -5075,6 +5075,23 @@ fix included. "Stop something" took the newest work. Both are changed, a
 free Kestrel option added, and the guide re-photographed. The facilitator
 seeds hold.
 
+## 3 December 2026 — "fix all" after the 576dc10 round
+
+Recorded in the "Fix all" section of
+`docs/playtests/2026-12-03-owner-supplied-576dc10-matrix.md`.
+
+Two of the listed weaknesses were stale when measured:
+- **The second year is no longer busier than the first.** On the same 15
+  ladder seeds, incidents read 1.07 / 1.47 / 1.80 in the first year and
+  1.07 / 1.40 / 1.80 in the second. The incident floors closed the gap.
+- **June was no longer the thinnest month.** For a CISO player who answers
+  every decision, it had 1.9 decisions; September had 0.3.
+
+Displacement was tried and left alone. A control holding a campaign was
+made to set the actor back 45 days, then 90. Neither moved second-half
+incidents outside one standard error over 150 seeds, so the change was
+reverted.
+
 ## 3 December 2026 — 15-run matrix on 576dc10 (pass 17)
 
 Recorded in `docs/playtests/2026-12-03-owner-supplied-576dc10-matrix.md`.

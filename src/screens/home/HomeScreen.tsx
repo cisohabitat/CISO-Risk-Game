@@ -81,7 +81,10 @@ export function HomeScreen() {
             player its pick only inside a decision paper (15-run playtest, November). */}
         <p className="mt-1 text-sm text-ink-muted">{view.dateLabel}{state.situationId && index.situation.get(state.situationId) ? ` · ${index.situation.get(state.situationId)!.name}` : ''}</p>
         {wantsYou > 0 && <p className="mt-2 text-xs text-ink-muted" role="note" aria-label="Attention breakdown">{plural(view.openDecisions, 'open decision')} · {state.reviews.pendingQuarter !== undefined ? '1 board paper' : '0 board papers'} · {plural(blocked.length, 'blocked programme')} · {pressing.length > 0 ? <a className="underline" href="#collisions">{plural(pressing.length, 'trade-off')}, listed under What is about to collide</a> : plural(0, 'trade-off')}{openSocWarnings(state, index).length > 0 ? ' · a SOC warning' : ''}.</p>}
-        {patterns.length > 0 && <p className="mt-2 text-xs text-ink-muted">{plural(patterns.length, 'suggested hypothesis', 'suggested hypotheses')} to explore when you have time.</p>}
+        {/* The count moved 1, 4, 1, 8, none, 11 with no action and no reason
+            given (576dc10 playtest, MN-03 / MN-113): a suggestion is offered
+            while its evidence is fresh, and the line now says so. */}
+        {patterns.length > 0 && <p className="mt-2 text-xs text-ink-muted">{plural(patterns.length, 'suggested hypothesis', 'suggested hypotheses')} from evidence found in the last 12 days, to explore when you have time. Each leaves this list as its evidence ages, so the number moves without you doing anything.</p>}
         {view.openDecisions > 0 && <p className="mt-2 text-sm text-ink-muted">Start with the next decision below.</p>}
       </header>
 

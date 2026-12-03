@@ -160,6 +160,13 @@ On 3 December, after the 576dc10 playtest, three things became stops: an
 incident's board briefing on its last day, and any urgent or board letter.
 The cloud migration's slip became a decision. A Skip-only player stops
 68.5 times a year (was 52.1), and the ladder is unchanged.
+The same day the owner asked for everything left to be fixed ("fix all",
+`docs/playtests/2026-12-03-owner-supplied-576dc10-matrix.md`). High pressure
+plans delivery tighter (`deliverySchedule` 0.97), so it misses 1.73
+objectives on the ladder against CISO's 1.60 (was 1.03). A June decision
+on Kestrel's early access opens on day 172. Each situation's board warms
+and cools at its own pace. Three workspaces load on demand. The session
+log records budget, incidents and letters.
 On 22 November 2026 the owner chose that a blocker with a price holds its
 programme at 90%, short of its last milestone, until it is paid for
 (`PAID_BLOCKER_HOLD` in `src/game/programmes/progression.ts`). Blockers
@@ -207,45 +214,37 @@ its round.
   Whether somebody who does not know the subject finishes feeling they learned
   something is still open; `docs/PLAYTEST.md` is how to ask a person.
 
-- **The third quarter is now the lightest, and June the thinnest month.**
-  Four late-year decisions now follow up choices made earlier in the year —
-  the Corvus renewal, the Kestrel quarantine, the audit follow-up and next
-  year's priorities — each with its own replies. On one fixed policy over 30 CISO
-  years, decisions read 12.6 / 4.8 / 3.2 / 4.8 a quarter (Q4 was 2.7), the
-  inbox 48 / 42 / 28 / 32, and the longest stretch with nothing to decide 63
-  days, max 75 (was 73, max 89). By month, a player answering everything
-  sees 4.0 / 4.3 / 3.2 / 3.1 / 1.6 / **0.3** / 1.4 / 1.1 / 0.9 / 3.3 / 0.9 /
-  0.2 decisions: the year's longest quiet stretch starts on day 150, between
-  the budget request and the Kestrel join on day 200, in 9 of 30 years, and
-  otherwise after the October cluster. The spine choices already have their
-  follow-ups, so a June decision would be filler; left for a playtest to ask
-  for. Whether the back half *feels* like the year building is the playtest
-  question in `docs/PLAYTEST.md`.
+- **September is now the thinnest month.** Four late-year decisions follow
+  up choices made earlier in the year (the Corvus renewal, the Kestrel
+  quarantine, the audit follow-up and next year's priorities), and since
+  3 December a June decision on Kestrel's early access comes before the
+  join. For a CISO player who answers everything, over 30 seeds, decisions
+  read 4.0 / 4.2 / 2.4 / 4.0 / 4.2 / 2.9 / 2.0 / 1.8 / **0.4** / 1.5 /
+  2.5 / 1.2 a month. The longest stretch with nothing to decide is at most
+  42 days (50 before the June decision). A September decision would be
+  filler; left for a playtest to ask for. Whether the back half *feels*
+  like the year building is the playtest question in `docs/PLAYTEST.md`.
 
 - **Attackers turned away try elsewhere, and now there is more elsewhere.**
   This was third-party's weakness, kept as the lesson by the owner's choice.
-  Since the threat variety it is every programme's, measured over 150 CISO
-  seeds as second-half incidents against 0.77 idle:
+  Since the threat variety it is every programme's. Over 150 CISO seeds
+  (3 December), second-half incidents read 0.73 idle against:
 
   | Programme | Second-half incidents |
   |---|---|
-  | Identity | 0.60 |
-  | Detection | 0.68 |
-  | Third-party | 0.71 |
-  | Cloud | 0.74 |
-  | Recovery | 0.85 |
-  | Segmentation | 0.86 |
+  | Detection | 0.47 |
+  | Identity | 0.57 |
+  | Cloud | 0.59 |
+  | Third-party | 0.67 |
+  | Segmentation | 0.71 |
+  | Recovery | 0.76 |
 
-  On their own routes, each still cuts what it targets:
-  - segmentation halves destructive attacks (0.11 to 0.05) and legacy
-    outages;
-  - detection cuts the backup route from 0.08 to 0.02;
-  - cloud cuts platform tampering;
-  - recovery acts on consequence (worst 0.35 to 0.28), not on count.
-
-  Detection did most to lower the count before the variety (−30% of all
-  incidents). Now it does −10%: disrupting a campaign sends the actor to one
-  of fourteen routes rather than eight.
+  The ± on each is about 0.06. On their own routes, each still cuts what it
+  targets: segmentation halves destructive attacks, and recovery acts on
+  consequence (worst 0.41 against 0.47), not on count. On 3 December a
+  control holding a campaign was made to set the actor back 45, then 90
+  days. Neither moved these figures beyond noise, so it was reverted: the
+  count is set by fourteen routes, not by how quickly an actor regroups.
 
 - **The threat variety made the intended mode busier.** Over 30 seeds the
   ladder's incidents went from 0.50 / 0.60 / 1.23 to 0.47 / 0.93 / 1.43
@@ -260,23 +259,26 @@ its round.
   a player building what the budget allows sees 0.83 / 0.90 / 0.69 / 0.68
   incidents and starts 2.0 / 2.3 / 2.6 / 1.7 programmes; ransomware is
   commonest after the breach (0.22 against 0.15–0.18). For a player who
-  writes every board paper, board confidence ends 0.62–0.66 in all four,
-  because the papers outweigh the start, so the difference lives in the
-  budget, the threat, two messages and a decision of its own each (an
+  writes every board paper, board confidence ended within 0.06 in all four,
+  because the papers outweighed the start. Since 3 December each situation
+  sets how fast its board warms and cools for the whole year. Measured on a
+  builder who writes every paper over 40 CISO seeds, it ends 0.53 / 0.46 /
+  0.49 / 0.59 (inherited mess, after the breach, new money, tidy). The
+  difference also lives in the budget, the threat, two messages and a decision of its own each (an
   extortion demand, a flagship purchase, a predecessor's figure that counted
   less than it seemed), the review's answer to the situation's question and a
   closing line on how its decision was answered. Whether that is enough to
   make a second year feel different is a playtest question.
 
-- **A second year runs busier than a first.** A first year opens on a quiet
-  spell: attacker interest starts at 0.20 and settles over the year towards
-  how exposed Nexora looks, about 0.4–0.6 by December. A second year starts
-  where the first left it. On the ladder's builder over 15 seeds, CISO
-  incidents read 0.73 in the first year and 1.07 in the second, high pressure
-  1.20 and 1.47; guided falls, 0.40 to 0.27. What the first year built still
-  shows: over 30 CISO seeds, a second year after a strong first has 1.10
-  incidents against 1.83 after an idle one. Whether the quiet opening of a
-  first year should repeat is left for a playtest to ask.
+- **A second year opens on its first year's threat.** A first year opens on
+  a quiet spell: attacker interest starts at 0.20 and settles over the year
+  towards how exposed Nexora looks. A second year starts where the first
+  left it. Since the incident floors it is no longer busier: on the
+  ladder's builder over the same 15 seeds, incidents read 1.07 / 1.47 /
+  1.80 in the first year and 1.07 / 1.40 / 1.80 in the second (guided,
+  CISO, high pressure; 3 December). What the first year built still shows:
+  over 30 CISO seeds, a second year after a strong first had 1.10 incidents
+  against 1.83 after an idle one (measured before the floors).
 
 - **Objectives missed does not read as difficulty, and should not be read
   that way.** The ladder's business row is confounded by how much the player
@@ -341,14 +343,14 @@ its round.
   year now feels heard is a playtest question.
 
 - **The campaign content now loads on demand, not with the first screen.**
-  The code/CSS/font critical path is 221.0 kB against a 223 kB limit (`pnpm size`, 3 December; 219.5 kB against 221 on 29 November; 209.7 kB on 14 November and 192.7 kB on 25 October, and the Briefing panels added since are most of the rise) including
+  The code/CSS/font critical path is 214.2 kB against a 223 kB limit (`pnpm size`, 3 December, after the Organisation, Programmes and Team screens left it; 221.0 kB earlier that day; 219.5 kB against 221 on 29 November; 209.7 kB on 14 November and 192.7 kB on 25 October, and the Briefing panels added since are most of the rise) including
   the self-hosted display font (the first portrait pass was 184.1 kB against
   185 for JS/CSS; the annual review loads with the review screen), and
   content no longer adds to it. The approved title screen additionally fetches
   one decorative scene: 119.2 KiB desktop or 75.7 KiB phone, with complete
   rendering budgets of 350/320 KiB enforced by `pnpm size`. Including the
   background campaign prefetch, visit budgets are 450/410 KiB.
-  The campaign chunk has its own budget, 94 kB (92 until 29 November, when it reached 92.2 kB; 92.4 kB with the Kestrel option the same day; 93.1 kB with the migration slip decision on 3 December). It reached 91.2 kB; on
+  The campaign chunk has its own budget, 96 kB (93.7 kB with the June decision on 3 December; 94 before; 92 until 29 November, when it reached 92.2 kB; 92.4 kB with the Kestrel option the same day; 93.1 kB with the migration slip decision on 3 December). It reached 91.2 kB; on
   28 October Year Two's events and decisions became a download of their own
   (8.3 kB, fetched when a second year begins), and the campaign was 84.6 kB; on
   14 November it is 86.9 kB.

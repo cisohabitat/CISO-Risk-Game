@@ -6,6 +6,28 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+- High pressure plans business delivery tighter, so it is harder on the
+  business as well as on security; before, it missed fewer objectives than
+  CISO.
+- A June decision: Kestrel asks for accounts on Nexora's directory before the
+  network join. You can give them, look at Kestrel's estate first, or wait for
+  July.
+- Each starting situation's board warms and cools at its own pace all year.
+  After the breach it is slow to trust. With new money it is quick to sour.
+  The tidy inheritance's board is quick to warm and slow to cool.
+- A programme blocker that costs only attention clears on one press, and says
+  what it used. One that costs money still asks first.
+- The annual review says a follow-up that came back twice once, with both
+  dates.
+- The start screen says it is looking for saved campaigns while it does,
+  rather than showing Continue a second later.
+- Raising a hypothesis as a risk says the name the register files it under.
+- The suggested-hypothesis count on the Briefing says why it moves on its own.
+- The Organisation, Programmes and Team screens load when first opened, so
+  the first screen downloads less.
+- A recorded playtest session also logs budget movements, incidents and
+  letters, and `pnpm session` reports them.
+
 ## 0.1.0-rc.12 — 3 December 2026 — twelfth release candidate
 
 The seventeenth round (576dc10).

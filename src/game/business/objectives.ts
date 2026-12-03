@@ -3,6 +3,7 @@
  * can protect, enable, delay or condition them — and the annual review reports
  * business outcomes alongside risk outcomes, so "block everything" loses.
  */
+import { DIFFICULTY_PROFILES } from '../engine/setup'
 import type { ContentIndex, GameEffect, GameState } from '../types'
 import { clamp01 } from '../types'
 import { evaluateCondition } from '../events/conditions'
@@ -79,7 +80,7 @@ export function tickObjectives(state: GameState, index: ContentIndex): Objective
     // The nominal rate is set against the ORIGINAL target, so a delay pushes the
     // delivery date out rather than quietly making the objective easier.
     const span = Math.max(30, def.targetDay - startDay)
-    const rate = (1 / (span * 0.9)) * support * clamp01(1 - friction)
+    const rate = (1 / (span * DIFFICULTY_PROFILES[state.difficulty].deliverySchedule)) * support * clamp01(1 - friction)
     // A delay owed from before there was progress to take it from.
     const owed = runtime.delayOwedDays ?? 0
     if (owed > 0) runtime.delayOwedDays = owed - 1

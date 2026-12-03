@@ -1140,7 +1140,18 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
     // A letter left unopened is said to be one: "on 17 February, the CEO has
     // noticed…" read as an event the player was never shown (427b290
     // playtest, MJ-15).
-    if (returns.length > 0) narrative.push(`"${option.label}"${runtime.resolvedByDefault ? ', taken by default,' : ''} on "${def.title}" came back later: ${returns.map((message) => `on ${dateOf(message.day)}${message.read ? '' : ', in a letter left unopened'}, ${what(message).charAt(0).toLowerCase()}${what(message).slice(1)}`).join('; ')}.`)
+    // The same follow-up twice is said once with both dates: "routine work is
+    // back on the team's plate" printed for August and again for November
+    // (576dc10 playtest, CS-28).
+    const grouped = new Map<string, { days: number[]; unread: boolean }>()
+    for (const message of returns) {
+      const entry = grouped.get(what(message)) ?? { days: [], unread: false }
+      entry.days.push(message.day)
+      entry.unread ||= !message.read
+      grouped.set(what(message), entry)
+    }
+    const dates = (days: number[]) => days.length === 1 ? dateOf(days[0]!) : `${days.slice(0, -1).map(dateOf).join(', ')} and ${dateOf(days[days.length - 1]!)}`
+    if (grouped.size > 0) narrative.push(`"${option.label}"${runtime.resolvedByDefault ? ', taken by default,' : ''} on "${def.title}" came back later: ${[...grouped].map(([text, entry]) => `on ${dates(entry.days)}${entry.unread ? `, in ${entry.days.length === 1 ? 'a letter' : 'letters'} left unopened` : ''}, ${text.charAt(0).toLowerCase()}${text.slice(1)}`).join('; ')}.`)
   }
 
   const businessOutcome =

@@ -71,3 +71,31 @@ describe('reading a session log', () => {
     expect(text).toContain('First skip ahead:      median day 1')
   })
 })
+
+describe('what the game did, from logs recorded since 3 December 2026', () => {
+  const withGame: SessionLog = {
+    ...log,
+    events: [
+      ...log.events,
+      { at: 13 * minute, day: 40, kind: 'budget', from: 1700, to: 1550 },
+      { at: 13 * minute, day: 41, kind: 'budget', from: 1550, to: 1610 },
+      { at: 14 * minute, day: 50, kind: 'incident', incidentId: 'inc-1', familyId: 'fam-ransomware', phase: 'detected' },
+      { at: 15 * minute, day: 58, kind: 'incident', incidentId: 'inc-1', familyId: 'fam-ransomware', phase: 'closed' },
+      { at: 15 * minute, day: 52, kind: 'message', messageId: 'm1', type: 'board', priority: 'normal' },
+      { at: 15 * minute, day: 53, kind: 'message', messageId: 'm2', type: 'email', priority: 'low' },
+      { at: 16 * minute, day: 53, kind: 'read', messageId: 'm2' },
+    ],
+  }
+  const summary = summariseSession(withGame)
+
+  it('totals money, follows incidents and counts letters left unopened', () => {
+    expect(summary.budget).toEqual({ movements: 2, spent: 150, received: 60 })
+    expect(summary.incidents).toEqual([{ incidentId: 'inc-1', familyId: 'fam-ransomware', startedDay: 50, closedDay: 58 }])
+    expect(summary.letters).toEqual({ arrived: 2, opened: 1, urgentUnopened: 1 })
+    expect(formatSummary(summary)).toContain('1 urgent or board letters never opened')
+  })
+
+  it('says an older log has none of it rather than printing zeros', () => {
+    expect(formatSummary(summariseSession(log))).toContain('What the game did: not in this log')
+  })
+})

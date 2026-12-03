@@ -42,7 +42,12 @@ export function tickRelationships(state: GameState): void {
     // the usual pace, and cools as fast as ever.
     const gap = avg - state.stakeholders.boardConfidence
     const wary = gap > 0 && state.currentDay < (state.stakeholders.boardWaryUntilDay ?? -1)
-    state.stakeholders.boardConfidence = clamp01(state.stakeholders.boardConfidence + gap * (wary ? 0.001 : 0.004))
+    // A situation can set how quickly its board warms and cools for the whole
+    // year. Its opening nudge alone was forgotten: a player who wrote every
+    // paper ended on 0.62-0.66 in all four situations (owner, 3 December).
+    const pace = (key: string) => (typeof state.flags[key] === 'number' ? (state.flags[key] as number) : 1)
+    const rate = gap > 0 ? (wary ? 0.001 : 0.004) * pace('situation.board-warming') : 0.004 * pace('situation.board-cooling')
+    state.stakeholders.boardConfidence = clamp01(state.stakeholders.boardConfidence + gap * rate)
   }
   // Patience recovers towards the level this organisation actually has, and
   // no further. It used to climb 0.0015 a day with no ceiling, which is +0.55

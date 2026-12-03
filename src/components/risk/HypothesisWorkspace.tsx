@@ -29,6 +29,12 @@ export function HypothesisWorkspace() {
 
   const hypotheses = Object.values(state.risks.hypotheses).sort((a, b) => b.createdDay - a.createdDay)
   const raising = hypotheses.find((hypothesis) => hypothesis.id === raisingId)
+  // The register files it under the scenario's own name. Said here, before
+  // and after, so the second name is not a silent rename (576dc10 playtest,
+  // MN-09).
+  const raisingTemplate = raising ? index.content.hypothesisTemplates.find((template) => template.id === state?.risks.hypotheses[raising.id]?.templateId) : undefined
+  const registerTitle = raisingTemplate ? index.riskScenario.get(raisingTemplate.linkedScenarioId)?.title : undefined
+  const filedAs = registerTitle && registerTitle !== raising?.title ? ` The register files it as "${registerTitle}".` : ''
   const knownTags = new Set(evidence.flatMap((item) => item.tags))
   const templates = index.content.hypothesisTemplates.filter((template) =>
     template.requiresTags.every((tag) => knownTags.has(tag)) && !hypotheses.some((hypothesis) => hypothesis.templateId === template.id && hypothesis.status !== 'rejected'),
@@ -47,7 +53,7 @@ export function HypothesisWorkspace() {
   return (
     <div className="space-y-6">
       {raisedReceipt && <p role="status" aria-label="Risk raised" className="rounded border border-line p-3 text-sm">{raisedReceipt}</p>}
-      {raising && <Dialog open title="Raise this risk scenario?" onClose={() => setRaisingId(undefined)} description={`This uses ${FOCUS_COSTS.deepRiskReview} attention, with no budget cost. It puts the scenario in your raised register, eligible for a board agenda; it does not submit a paper.`} footer={<><Button onClick={() => setRaisingId(undefined)}>Cancel</Button><Button variant="primary" disabled={state.resources.focusRemaining < FOCUS_COSTS.deepRiskReview} onClick={() => { const result = dispatch({ type: 'convertHypothesis', hypothesisId: raising.id }); if (result.ok) { setRaisedReceipt(`${raising.title} is now linked to a raised risk scenario. Used ${FOCUS_COSTS.deepRiskReview} attention. Review its assessment and choose it explicitly for a board paper.`); setRaisingId(undefined) } }}>Raise this risk · {FOCUS_COSTS.deepRiskReview} attention</Button></>}><p className="text-sm">{raising.title}</p><p className="mt-2 text-sm text-ink-muted">{state.resources.focusRemaining} attention remains this week. Cancelling spends nothing.</p></Dialog>}
+      {raising && <Dialog open title="Raise this risk scenario?" onClose={() => setRaisingId(undefined)} description={`This uses ${FOCUS_COSTS.deepRiskReview} attention, with no budget cost. It puts the scenario in your raised register, eligible for a board agenda; it does not submit a paper.`} footer={<><Button onClick={() => setRaisingId(undefined)}>Cancel</Button><Button variant="primary" disabled={state.resources.focusRemaining < FOCUS_COSTS.deepRiskReview} onClick={() => { const result = dispatch({ type: 'convertHypothesis', hypothesisId: raising.id }); if (result.ok) { setRaisedReceipt(`${raising.title} is now linked to a raised risk scenario.${filedAs} Used ${FOCUS_COSTS.deepRiskReview} attention. Review its assessment and choose it explicitly for a board paper.`); setRaisingId(undefined) } }}>Raise this risk · {FOCUS_COSTS.deepRiskReview} attention</Button></>}><p className="text-sm">{raising.title}</p>{filedAs && <p className="mt-2 text-sm">{filedAs.trim()}</p>}<p className="mt-2 text-sm text-ink-muted">{state.resources.focusRemaining} attention remains this week. Cancelling spends nothing.</p></Dialog>}
       <section aria-labelledby="hypotheses">
         <SectionHeading
           action={
