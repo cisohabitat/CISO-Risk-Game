@@ -166,7 +166,7 @@ export function InboxScreen() {
       {filter === 'unread' && messages.length > 0 && <p className="text-sm text-ink-muted">Messages stay in this view as you read them. Select Unread again to refresh.</p>}
       {filter === 'follow-ups' && <p className="text-sm text-ink-muted">Enquiry results, recorded follow-ups, acceptance updates, stopped work and incident reports, including messages you have read.</p>}
       {messages.length > 0 && <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-ink-faint" role="status">Showing {Math.min(shownCount, messages.length)} of {messages.length} messages · {state.inbox.messages.filter((message) => !message.read).length} unread across all mail, {unreadUpdateCount(state, index)} of them updates (the number on the Inbox badge)</p>
+        <p className="text-xs text-ink-faint" role="status">Showing {Math.min(shownCount, messages.length)} of {messages.length} messages · {state.inbox.messages.filter((message) => !message.read).length} unread, {unreadUpdateCount(state, index)} of them updates (the badge)</p>
         {shownCount < messages.length && <Button variant="quiet" size="sm" onClick={() => {
           const next = messages[shownCount]
           setMessageLimit(shownCount + 60)

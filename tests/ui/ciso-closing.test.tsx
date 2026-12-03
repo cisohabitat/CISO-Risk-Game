@@ -34,7 +34,7 @@ it('explains a thirteen-message list with twelve unread after its first message 
   state.inbox.counter = 113
   useGameStore.setState({ state })
   render(<InboxScreen />)
-  expect(screen.getByText(/Showing 13 of 13 messages/)).toHaveTextContent('12 unread across all mail')
+  expect(screen.getByText(/Showing 13 of 13 messages/)).toHaveTextContent('12 unread, ')
   expect(useGameStore.getState().state!.inbox.messages.filter((message) => !message.read)).toHaveLength(12)
 })
 it('retains both open and closed raised risks in a paper register without making closed ones material', () => {

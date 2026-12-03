@@ -11,8 +11,8 @@ The seventeenth round (576dc10).
 - An incident's board briefing stops the clock on its last day, and the
   incident card says it is waiting rather than "Nothing waits on you yet".
 - Skip ahead stops for any urgent letter and any letter from the board, in
-  December as in the rest of the year. Close year lists unread urgent and
-  board letters.
+  December as in the rest of the year. Beside Close year, a count of
+  unread urgent and board letters opens the Inbox.
 - "Support the launch as planned" and "Connect on schedule" say which check
   can hold them for 45 days, and every objective with a check says what
   clears it and whether it would clear today.

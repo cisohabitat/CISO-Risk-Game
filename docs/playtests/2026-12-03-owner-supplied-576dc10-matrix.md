@@ -56,8 +56,9 @@ owner's computer. The report itself is the source for everything below.
   letters.** Only urgent *threat* mail stopped the clock. Now any urgent
   letter, and any letter from the board, stops it (`urgent-mail`).
   Incident-phase letters do not, because the incident card covers them.
-  When the final day is held, unread urgent and board letters are listed
-  beside Close year, and in its confirmation.
+  When the final day is held, a count of unread urgent and board letters
+  sits beside Close year and opens the Inbox, and the confirmation for
+  unanswered decisions names them.
 
 ### Review honesty
 

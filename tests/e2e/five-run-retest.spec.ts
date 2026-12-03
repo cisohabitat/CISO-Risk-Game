@@ -52,6 +52,6 @@ test('objectives are visible during play and reference letters do not inflate th
   await expect(page.getByRole('list', { name: 'Messages', exact: true })).toContainText('Reference letter')
   await page.getByRole('button', { name: 'Mark reference mail read', exact: true }).click()
   await page.getByRole('button', { name: 'All', exact: true }).click()
-  await expect(page.getByText(/Showing 60 of 61 messages/)).toContainText('0 unread across all mail')
+  await expect(page.getByText(/Showing 60 of 61 messages/)).toContainText('0 unread, 0 of them updates')
   await expectNoHorizontalScroll(page)
 })

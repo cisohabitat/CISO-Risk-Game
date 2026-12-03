@@ -91,14 +91,16 @@ export function TimeControls({ compact = false }: { compact?: boolean }) {
     const unread = state.inbox.messages.filter((message) => !message.read && (message.type === 'board' || message.priority === 'urgent' || message.priority === 'critical'))
     return <><Button size="sm" variant="primary" onClick={() => waiting.length ? setClosing(true) : dispatch({ type: 'closeYear' })}>Close year</Button>
       <span className="text-xs text-ink-muted">Final day held for reading and decisions.</span>
-      {unread.length > 0 && <span className="w-full text-xs text-band-elevated" data-testid="unread-before-close">
-        Still unread: {unread.slice(0, 3).map((message) => message.subject).join('; ')}{unread.length > 3 ? ` and ${unread.length - 3} more urgent or board letters` : ''}.{' '}
-        <button type="button" className="underline" onClick={() => useGameStore.getState().setScreen('inbox')}>Read them in the Inbox</button>
-      </span>}
+      {/* A count with a way in, not the subjects: three subjects widened the
+          tablet header past the viewport. The confirmation names them. */}
+      {unread.length > 0 && <button type="button" className="compact text-xs text-band-elevated underline" data-testid="unread-before-close" onClick={() => useGameStore.getState().setScreen('inbox')}>
+        {unread.length === 1 ? '1 urgent or board letter' : `${unread.length} urgent or board letters`} unread
+      </button>}
       <Dialog open={closing} onClose={() => setClosing(false)} title="Close with unanswered decisions?" footer={<><Button variant="secondary" onClick={() => setClosing(false)}>Keep playing the final day</Button><Button variant="primary" onClick={() => { dispatch({ type: 'closeYear', allowUnanswered: true }); setClosing(false) }}>Close with these unanswered</Button></>}>
         <p>These choices will take their authored defaults. No extra day will pass.</p>
         <ul className="list-disc pl-5">{waiting.map((decision) => <li key={decision.id}>{index.decision.get(decision.defId)?.title}</li>)}</ul>
-        {unread.length > 0 && <p>Urgent or board letters still unread: {unread.length}.</p>}
+        {unread.length > 0 && <><p>Urgent or board letters still unread:</p>
+          <ul className="list-disc pl-5">{unread.map((message) => <li key={message.id}>{message.subject}</li>)}</ul></>}
       </Dialog></>
   }
 
