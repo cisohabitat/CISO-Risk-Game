@@ -6,6 +6,8 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+## 0.1.0-rc.13 — 5 December 2026 — thirteenth release candidate
+
 - High pressure plans business delivery tighter, so it is harder on the
   business as well as on security; before, it missed fewer objectives than
   CISO.
