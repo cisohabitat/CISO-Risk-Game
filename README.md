@@ -362,6 +362,8 @@ editing and pinch gestures remain available; the guard is removed on campaign
 exit. Physical iPhone Chrome validation is still needed for browser-specific
 refresh gestures.
 
+The audited development toolchain uses Vite 8.3.7 or newer, parse5 8.1.1 and patched semver 6 and 7 releases.
+
 A quiet campaign can finish without an incident. The board may ask how you
 would respond to a payments outage. This prompt gives no exercise credit.
 The Briefing suggests an enquiry using the same costs and staffing checks as

@@ -6,6 +6,8 @@ changes.
 
 ## Documentation
 
+The audited development toolchain uses Vite 8.3.7 or newer, parse5 8.1.1 and patched semver 6 and 7 releases.
+
 Keep readiness requests separate from real incidents and completed recovery exercises. Respect gate preview policies in selectors. Briefing recommendations and Risk share enquiry choices.
 
 - Campaign switches share `resetCampaignUi` in the store. Keep its existing
