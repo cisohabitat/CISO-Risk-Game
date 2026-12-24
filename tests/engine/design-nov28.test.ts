@@ -125,10 +125,12 @@ describe('design list of 28 November', () => {
     expect(review.boardReaction).toContain('recommends nothing')
   })
 
-  it('MJ-21: a year after the breach has an incident whatever the mode', () => {
+  it('MJ-21: after the breach brings the readiness request forward on Guided', () => {
     const state = newGame(index, { seed: 'breach-floor', difficulty: 'guided', situation: 'sit-after-breach' })
     expect(state.flags['situation.incident-floor-day']).toBe(240)
+    state.threats.actors = {}
     runDays(state, index, 241)
-    expect(Object.keys(state.incidents.incidents).length).toBeGreaterThan(0)
+    expect(state.flags['incident.floor']).toBe(true)
+    expect(state.incidents.order).toHaveLength(0)
   })
 })

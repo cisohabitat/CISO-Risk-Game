@@ -1568,7 +1568,7 @@ export function wantsYouCount(state: GameState, index: ContentIndex): number {
  */
 export function gateClearsWith(state: GameState, index: ContentIndex, objectiveId: string): { options: string[]; holdsNow: boolean } | undefined {
   const gate = index.content.objectives.find((def) => def.id === objectiveId)?.gate
-  if (!gate) return undefined
+  if (!gate || DIFFICULTY_PROFILES[state.difficulty].gatePreview === 'who') return undefined
   const parts = gate.condition.kind === 'any' ? gate.condition.conditions : [gate.condition]
   const options: string[] = []
   for (const part of parts) {
@@ -1578,7 +1578,7 @@ export function gateClearsWith(state: GameState, index: ContentIndex, objectiveI
       if (def && label) options.push(`you answered "${def.title}" with "${label}"`)
     } else if (part.kind === 'control.coverageAtLeast') {
       const control = index.control.get(part.controlId)
-      if (control) options.push(`${control.name} is ${part.value >= 0.75 ? 'mostly' : 'at least half'} in place`)
+      if (control) options.push(`${control.name} covers at least ${Math.round(part.value * 100)}% of its scope`)
     }
   }
   if (options.length === 0) return undefined

@@ -57,9 +57,12 @@ export function pathAttractiveness(
   path: AttackPathDef,
   actorId: string,
 ): number {
+  return weightForActor(path, actorId, calculatePathViability(state, index, path))
+}
+
+function weightForActor(path: AttackPathDef, actorId: string, viability: number): number {
   const affinity = path.actorAffinity[actorId] ?? 0
   if (affinity <= 0) return 0
-  const viability = calculatePathViability(state, index, path)
   return clamp01(affinity * path.attractiveness * (0.2 + 0.8 * viability))
 }
 
@@ -74,13 +77,19 @@ export function tickThreats(state: GameState, index: ContentIndex, rng: Rng): Th
 
   const difficultyFactor = DIFFICULTY_PROFILES[state.difficulty].threatTempo
 
+  // Actors share the same controls and nodes until campaigns start moving.
+  // Keep this snapshot local so tomorrow's changes are always reflected.
+  const routes = index.content.attackPaths.map((path) => ({
+    path, viability: calculatePathViability(state, index, path),
+  }))
+
   // 1. Actor mood. Interest tracks how exposed the organisation currently looks.
   for (const def of index.content.actors) {
     const actor = state.threats.actors[def.id]
     if (!actor) continue
     let bestAttractiveness = 0
-    for (const path of index.content.attackPaths) {
-      bestAttractiveness = Math.max(bestAttractiveness, pathAttractiveness(state, index, path, def.id))
+    for (const { path, viability } of routes) {
+      bestAttractiveness = Math.max(bestAttractiveness, weightForActor(path, def.id, viability))
     }
     const target = clamp01(0.35 * state.threats.sectorPressure + 0.65 * bestAttractiveness)
     actor.interest = clamp01(actor.interest + (target - actor.interest) * 0.02 + rng.jitter(0.004))
@@ -103,8 +112,8 @@ export function tickThreats(state: GameState, index: ContentIndex, rng: Rng): Th
     const incidentRunning = Object.values(state.incidents.incidents).some((i) => i.phase !== 'closed')
     if (incidentRunning) continue
 
-    const candidates = index.content.attackPaths
-      .map((path) => ({ path, weight: pathAttractiveness(state, index, path, def.id) }))
+    const candidates = routes
+      .map(({ path, viability }) => ({ path, weight: weightForActor(path, def.id, viability) }))
       .filter((entry) => entry.weight > 0.02)
     if (candidates.length === 0) continue
 

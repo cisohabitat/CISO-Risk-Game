@@ -397,36 +397,27 @@ export function tickDay(state: GameState, index: ContentIndex, holdYearEnd = fal
       highlights.push('An incident has begun.')
     }
   }
-  // An incident floor, part of the threat step (owner, 25 November: design
-  // issue F). The live campaign furthest along breaks through; with none
-  // live, a route is drawn from the seeded stream.
-  // The day is spread over the two months before the floor, read from the
-  // seed rather than drawn, so the seeded stream every other draw uses is
-  // untouched: a fixed day put the first incident on 1 July in most years.
-  // A situation can set one too: a Guided year after the breach had no
-  // incident at all (427b290 playtest, MJ-21; owner, 28 November).
+  // Retain the existing save keys and seeded schedule. Only a breach opens an incident.
   const situationFloor = typeof state.flags['situation.incident-floor-day'] === 'number' ? state.flags['situation.incident-floor-day'] as number : undefined
-  const profileFloor = DIFFICULTY_PROFILES[state.difficulty].incidentFloorDay
+  const profileFloor = DIFFICULTY_PROFILES[state.difficulty].readinessDay
   const floor = profileFloor === undefined ? situationFloor : situationFloor === undefined ? profileFloor : Math.min(profileFloor, situationFloor)
   const floorDay = floor === undefined ? undefined : floor - (seedHash(`${state.seed}:${state.year ?? 1}`) % 61)
   if (floorDay !== undefined && day >= floorDay && state.flags['incident.floor'] !== true
     && !Object.values(state.incidents.incidents).some((incident) => incident.startedDay >= 0)) {
     state.flags['incident.floor'] = true
-    const live = state.threats.campaigns
-      .filter((campaign) => !campaign.disrupted && !campaign.incidentId && index.attackPath.has(campaign.pathId))
-      .sort((a, b) => b.stepIndex - a.stepIndex || a.startedDay - b.startedDay)[0]
-    const path = live ? index.attackPath.get(live.pathId)! : rng.pick(index.content.attackPaths)
-    const incident = createIncident(state, index, {
-      familyId: path.incidentFamilyId,
-      campaign: live,
-      actorId: live?.actorId,
-      pathId: path.id,
-      detected: live?.detected ?? false,
+    const tested = state.team.assignments.some((work) =>
+      work.kind === 'investigation' && work.status === 'complete' && work.refId === 'inv-recovery-test')
+    pushMessage(state, {
+      from: 'Board chair',
+      subject: 'Tabletop request: payments go offline',
+      body: 'Imagine payments stop tomorrow morning. Who would take command, and what could you promise customers about recovery? '
+        + (tested
+          ? 'Use the recovery test report in your Inbox. Check which service was tested before promising the same recovery time for payments.'
+          : 'In Risk, review the recovery test for a critical service. Until you have evidence, tell the board which estimates are still assumptions.'),
+      type: 'board',
+      priority: 'notable',
     })
-    if (incident) {
-      pauseReasons.add('incident')
-      highlights.push('An incident has begun.')
-    }
+    highlights.push('The board has requested a payments tabletop discussion.')
   }
   queued.push(...threatResult.effects)
 

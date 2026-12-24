@@ -6,6 +6,8 @@ changes.
 
 ## Documentation
 
+Keep readiness requests separate from real incidents and completed recovery exercises. Respect gate preview policies in selectors. Briefing recommendations and Risk share enquiry choices.
+
 - Campaign switches share `resetCampaignUi` in the store. Keep its existing
   selection policy: new campaigns, new years and leaving clear the selected
   message; loading/importing/recovering saves retain it. Preserve view

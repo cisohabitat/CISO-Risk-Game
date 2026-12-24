@@ -71,15 +71,17 @@ describe('design issues, 25 November', () => {
     expect(option.immediateEffects.find((e) => e.type === 'board.confidence')).toMatchObject({ delta: -0.03 })
   })
 
-  // Guided has a late floor since 29 November (owner): by late November.
-  it('F: CISO and High pressure years have an incident by mid-year; Guided by late November', () => {
-    expect(DIFFICULTY_PROFILES.guided.incidentFloorDay).toBe(330)
+  it('asks for a tabletop once in a quiet year without inventing a breach', () => {
+    expect(DIFFICULTY_PROFILES.guided.readinessDay).toBe(330)
     for (const difficulty of ['guided', 'ciso', 'high-pressure'] as const) {
-      const floor = DIFFICULTY_PROFILES[difficulty].incidentFloorDay!
+      const floor = DIFFICULTY_PROFILES[difficulty].readinessDay!
       for (let i = 0; i < 8; i += 1) {
         const state = newGame(index, { seed: `floor-${difficulty}-${i}`, difficulty })
+        state.threats.actors = {}
+        state.threats.campaigns = []
         runDays(state, index, floor + 1)
-        expect(Object.keys(state.incidents.incidents).length, `${difficulty} floor-${i}`).toBeGreaterThan(0)
+        expect(Object.keys(state.incidents.incidents).length, `${difficulty} floor-${i}`).toBe(0)
+        expect(Object.values(state.inbox.messages).filter((m) => m.subject.startsWith('Tabletop request'))).toHaveLength(1)
       }
     }
   })

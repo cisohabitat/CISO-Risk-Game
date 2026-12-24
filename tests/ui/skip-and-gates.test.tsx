@@ -19,6 +19,7 @@ it('shows each security check before it happens, and how it went after', () => {
   render(<ObjectiveTracker />)
   const region = screen.getByRole('region', { name: 'Business objectives' })
   expect(region).toHaveTextContent('Security check on')
+  expect(region).toHaveTextContent('Multi-factor authentication covers at least 80%')
   expect(region).toHaveTextContent('Go-live review. It will ask who can administer checkout and how they sign in.')
   expect(region).toHaveTextContent('not cleared, because the work it asked about had not been done; delivery paused 45 days.')
 })
@@ -54,5 +55,12 @@ it('shows only who checks and when on High pressure', async () => {
   render(<ObjectiveTracker />)
   const region = screen.getByRole('region', { name: 'Business objectives' })
   expect(region).toHaveTextContent('by the go-live review.')
+  expect(region).not.toHaveTextContent('Clears if')
+  expect(region).not.toHaveTextContent('Support, with conditions')
   expect(region).not.toHaveTextContent('It will ask who can administer checkout')
+})
+
+it('states the integration threshold accurately before the check', () => {
+  render(<ObjectiveTracker />)
+  expect(screen.getByRole('region', { name: 'Business objectives' })).toHaveTextContent('Network segmentation covers at least 70%')
 })

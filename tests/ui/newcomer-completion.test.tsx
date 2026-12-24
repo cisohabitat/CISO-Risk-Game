@@ -17,6 +17,17 @@ it('opens the judgement guide on day one without computing a live grade', () => 
   expect(screen.getByRole('button', { name: 'How to judge your year', exact: true })).toHaveAttribute('aria-expanded', 'true')
   expect(screen.getByText(/Strong individual dimensions do not cancel/)).toBeVisible()
 })
+it('takes a new player from the first-week suggestion to the same enquiry in the short list', () => {
+  const home = render(<HomeScreen />)
+  const guide = screen.getByLabelText('Next checks on Guided')
+  expect(guide).toHaveTextContent('Your first week')
+  const suggested = guide.querySelector('strong')!.textContent!
+  fireEvent.click(within(guide).getByRole('button', { name: 'Choose the next enquiry' }))
+  expect(useGameStore.getState().ui.riskTab).toBe('investigate')
+  home.unmount()
+  render(<InvestigationPanel />)
+  expect(screen.getByText(suggested)).toBeVisible()
+})
 it('makes a Skip-held decision reachable from Risk even when its deadline is distant', () => {
   useGameStore.getState().setScreen('risk')
   const day = useGameStore.getState().state!.currentDay

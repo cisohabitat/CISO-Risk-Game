@@ -1,3 +1,5 @@
+import { enquiryChoices } from '@/store/enquiry-choices'
+import { money } from '@/lib/formatting/labels'
 import { Button } from '@/components/ui/primitives'
 import { useCampaignIndex, useGameStore } from '@/store/game-store'
 import { DIFFICULTY_PROFILES } from '@/game/engine/setup'
@@ -19,6 +21,7 @@ export function DeliveryWatch() {
 }
 
 export function GuidedExploration() {
+  const index = useCampaignIndex()
   const state = useGameStore((store) => store.state)
   if (!state || state.finished) return null
   const guided = DIFFICULTY_PROFILES[state.difficulty].showsDecisionCoaching
@@ -31,12 +34,20 @@ export function GuidedExploration() {
   const uncheckedEdges = knownEdges.filter((item) => !item.verified).length
   const unchecked = uncheckedNodes + uncheckedEdges
   const returned = state.team.assignments.filter((assignment) => assignment.kind === 'investigation' && assignment.status === 'complete').length
-  const explore = state.currentDay >= 21 && unchecked > 0 && (guided || state.resources.focusRemaining > 0)
+  const firstWeek = guided && state.currentDay < 7 && (state.year ?? 1) === 1
+  const explore = (firstWeek || state.currentDay >= 21) && unchecked > 0 && (guided || state.resources.focusRemaining > 0)
   const boardSoon = guided && state.currentDay >= 70 && state.currentDay < DAYS_PER_QUARTER
   if (!explore && !boardSoon) return null
+  const { next, concern } = enquiryChoices(state, index)
+  const running = state.team.assignments.find((work) => work.kind === 'investigation' && work.status === 'running')
   return <aside aria-label={guided ? 'Next checks on Guided' : 'Next checks'} className="rounded-lg border border-line p-3 text-sm">
     {explore && <p className="mb-2 text-sm text-ink-muted">{state.resources.focusRemaining} attention remains this week. Unused attention does not carry forward. An enquiry can check a concern; its quote shows the attention, budget and team capacity it needs.</p>}
-    {explore && <><p className="font-medium">One report does not cover the whole organisation</p><p className="mt-1">{returned} {returned === 1 ? 'enquiry has' : 'enquiries have'} returned. Of what you know about, {uncheckedNodes} of {knownNodes.length} systems and {uncheckedEdges} of {knownEdges.length} dependencies have not been examined by your own work. Choose another area you are relying on. You do not need to commission every enquiry.</p><Button variant="secondary" size="sm" className="mt-2" onClick={() => { useGameStore.getState().setScreen('risk'); useGameStore.getState().setUi({ riskTab: 'investigate' }) }}>Choose the next enquiry</Button></>}
+    {firstWeek && <p className="mb-2 font-medium">Your first week · Answer the CEO, check one concern, then use the report to decide what to raise with the board.</p>}
+    {explore && !firstWeek && <><p className="font-medium">One report does not cover the whole organisation</p><p className="mt-1">{returned} {returned === 1 ? 'enquiry has' : 'enquiries have'} returned. Of what you know about, {uncheckedNodes} of {knownNodes.length} systems and {uncheckedEdges} of {knownEdges.length} dependencies have not been examined by your own work. Choose another area you are relying on. You do not need to commission every enquiry.</p></>}
+    {explore && <>{running ? <p>Wait for {running.title} to return around {formatGameDate(running.dueDay).label}. Read the report in your Inbox before adding more work.</p>
+      : next ? <p><strong>{next.name}</strong> · {next.focusCost} attention · {next.budgetCost ? money(next.budgetCost) : 'No budget needed'}. {concern ? `This checks your leading concern, ${concern.title}.` : next.description}</p>
+        : <p>Review the evidence already gathered before repeating work or waiting for capacity.</p>}
+      <Button variant="secondary" size="sm" className="mt-2" onClick={() => { useGameStore.getState().setScreen('risk'); useGameStore.getState().setUi({ riskTab: 'investigate' }) }}>Choose the next enquiry</Button></>}
     {boardSoon && <p className="mt-2">The first board paper opens after the 13-week reporting period, in Week 14 on {formatGameDate(DAYS_PER_QUARTER).label}. Use the time to assess and raise the risks you want to report.</p>}
   </aside>
 }

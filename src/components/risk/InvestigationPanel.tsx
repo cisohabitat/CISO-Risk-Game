@@ -8,11 +8,11 @@ import { CapacityNotice } from '@/components/game/CapacityNotice'
 import { Terms } from '@/components/game/Terms'
 import { Badge, Button, Card, CardBody, Dialog, Disclosure, EmptyState, SectionHeading } from '@/components/ui/primitives'
 import { useCampaignIndex, useGameStore } from '@/store/game-store'
-import { enquirySpeaksTo, topConcerns } from '@/store/selectors'
+import { enquirySpeaksTo } from '@/store/selectors'
 import { DIFFICULTY_PROFILES } from '@/game/engine/setup'
 import { ENQUIRY_THEMES } from '@/game/types'
-import { evaluateCondition } from '@/game/events/conditions'
-import { availableCapacity, functionName, roomForOneEnquiry, delegationOutlook, delegationQuality, leaderAsAssigned, teamStrain, type DelegationOutlook, outlookBecause } from '@/game/team/capacity'
+import { enquiryChoices } from '@/store/enquiry-choices'
+import { availableCapacity, functionName, delegationOutlook, delegationQuality, leaderAsAssigned, teamStrain, type DelegationOutlook, outlookBecause } from '@/game/team/capacity'
 import { money, shortDate } from '@/lib/formatting/labels'
 import { cn } from '@/lib/utils/cn'
 import type { InvestigationDef } from '@/game/types'
@@ -50,18 +50,7 @@ export function InvestigationPanel() {
   // Coached modes point at the enquiries that speak to the biggest thing on
   // the player's list; the others get the same connection without the badge.
   const coached = DIFFICULTY_PROFILES[state.difficulty].showsDecisionCoaching
-  const topConcern = topConcerns(state, index, 1)[0]?.id
-  const available = index.content.investigations.filter((investigation) => {
-    if (investigation.requiresCondition && !evaluateCondition(state, index, investigation.requiresCondition)) return false
-    if (!investigation.repeatable && state.team.assignments.some((a) => a.refId === investigation.id && a.status !== 'abandoned')) return false
-    return true
-  })
-
-  // One enquiry always fits: the team makes room for it (46d1019 playtest, MN-88).
-  const capacityShort = (investigation: InvestigationDef) => !roomForOneEnquiry(state, investigation.capacityPerDay, investigation.id) &&
-    Object.entries(investigation.capacityPerDay).some(
-      ([fn, demand]) => (demand ?? 0) > availableCapacity(state, fn as never),
-    )
+  const { topConcern, available, capacityShort, starter } = enquiryChoices(state, index)
 
   // Which function is short, and what of yours is holding it. "The team it
   // needs has no spare capacity" left a player all year with no route out,
@@ -78,9 +67,6 @@ export function InvestigationPanel() {
       : `The ${functionName(fn)} team has no spare capacity this week.`
   }
 
-  const affordable = available.filter((investigation) => !capacityShort(investigation) && state.resources.focusRemaining >= investigation.focusCost && state.resources.budgetRemaining >= investigation.budgetCost)
-  const linked = affordable.filter((investigation) => topConcern && enquirySpeaksTo(state, index, investigation.id).some((risk) => risk.id === topConcern))
-  const starter = [...new Map([...linked, ...affordable, ...available].map((investigation) => [investigation.id, investigation])).values()].slice(0, 3)
   const shown = coached && !showAll ? starter : available
 
   const start = () => {

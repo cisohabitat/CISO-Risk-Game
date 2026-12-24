@@ -6,6 +6,10 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+- Quiet years can end without an incident. The board can ask how you would handle a payments outage.
+- High pressure keeps check answers private. Other modes show accurate coverage requirements.
+- The Briefing suggests an affordable check and explains how untested assumptions can limit the verdict.
+
 ## 0.1.0-rc.13 — 5 December 2026 — thirteenth release candidate
 
 - High pressure plans business delivery tighter, so it is harder on the

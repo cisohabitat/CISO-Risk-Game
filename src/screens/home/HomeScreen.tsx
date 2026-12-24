@@ -182,6 +182,23 @@ export function HomeScreen() {
 
       <DeliveryWatch />
       <GuidedExploration />
+      <ProgrammeCommitments />
+      <CapacityNotice />
+      <Disclosure summary="How to judge your year" defaultOpen={state.currentDay <= 7}>
+        <p className="mb-2">“Mixed first year” means that useful capability and defensible choices can coexist with serious gaps. Strong individual dimensions do not cancel weak business delivery or an unsustainable team. Programme completion is one part of the year, not its win condition.</p>
+        <p>The annual review weighs eight dimensions equally. Protect delivery, keep the team sustainable and test the assumptions behind your biggest risks.</p>
+        <details className="mt-2">
+          <summary className="cursor-pointer font-medium">What can limit my verdict?</summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>Meeting zero or one of five business objectives limits the verdict to Difficult. Two limits it to Mixed.</li>
+            <li>Weak business enablement, prioritisation or team sustainability limits the verdict to Mixed. Three weak dimensions can mean Difficult.</li>
+            <li>Weak material coverage and an unchecked assumption that proved false can limit the verdict to Mixed. The evidence matters regardless of how many enquiries you ordered.</li>
+            <li>Paying a ransom, leaving substantial debt or suffering another incident through the same route can also limit the verdict to Mixed.</li>
+            <li>Exceptional requires demonstrated recovery through an exercise or a closed incident the business absorbed.</li>
+          </ul>
+        </details>
+      </Disclosure>
+
       <ObjectiveTracker />
 
       <Disclosure summary="How a week works">
@@ -195,22 +212,11 @@ export function HomeScreen() {
         <p className="mt-2">A game week is seven days. Your weekly attention refreshes at the boundary, and unused points do not carry over. Budget is an annual allocation. Keep a reserve for later choices, incidents and programme constraints; spending the full allocation in January leaves those options out of reach. Spare attention has no direct penalty, but it is a chance to investigate, follow through or relieve work. Read at your pace: dialogs and hidden tabs pause the clock; Resume starts it again.</p>
         <Button variant="secondary" size="sm" className="mt-3" onClick={() => setScreen('risk')}>Open Risk</Button>
       </Disclosure>
-      <ProgrammeCommitments />
-      <CapacityNotice />
       <BudgetActivity />
       <QuietWeekNote />
       <Onboarding className="mb-0" />
 
       <CampaignFeedback kind="quarter" />
-
-      <Disclosure summary="How to judge your year" defaultOpen={state.currentDay <= 7}>
-        <p className="mb-2">“Mixed first year” means that useful capability and defensible choices can coexist with serious gaps. Strong individual dimensions do not cancel weak business delivery or an unsustainable team. Programme completion is one part of the year, not its win condition.</p>
-        <p>Due decisions and the board paper have deadlines. Concerns and patterns are leads to examine, rather than extra decisions to answer today. The Inbox badge counts unread updates; reference correspondence stays in All, Unread and Reference. Check priorities and Follow-ups when choosing what to read next.</p>
-        <p>Your task is to understand Nexora’s risks, make defensible trade-offs and leave the organisation able to respond. A quiet year is not proof of a safe one.</p>
-        <p className="mt-2">The annual review weighs eight dimensions equally. Weak business enablement, prioritisation or team sustainability caps the overall verdict at Mixed. The dimensions are: risk understanding, prioritisation, resilience, cyber programme execution, business enablement, communication and escalation, team sustainability, and material blind spots.</p>
-        <p className="mt-2">During the year, look for evidence behind your risk claims, progress on relevant programmes, tested recovery, honest board papers and a team that can sustain the work. Your quarter recap records strengths, concerns and a next step. The year-end review judges the whole year.</p>
-        <p className="mt-2">For a first step, open Risk and read the evidence behind one concern. Decide what you still need to investigate before committing your attention or budget.</p>
-      </Disclosure>
 
       <Collisions />
 

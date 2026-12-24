@@ -871,7 +871,8 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
   spots.splice(12)
   // Relying on something untrue for a year without ever checking is the purest
   // blind spot the simulation can identify, so it is named explicitly.
-  for (const assumption of unexaminedAssumptions(state, index)) {
+  const uncheckedAssumptions = unexaminedAssumptions(state, index)
+  for (const assumption of uncheckedAssumptions) {
     // Dated, because a test before the reliance does not count and the player
     // may well remember one: a year that ran a recovery test on day 139 and
     // began relying on backups on day 275 read "without ever testing it"
@@ -883,7 +884,7 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
     label: 'Material blind spots',
     // Scored against how much there was to find, so a big estate is not
     // penalised for being big, and the dimension actually discriminates.
-    band: band(clamp01(examinedShare - unexaminedAssumptions(state, index).length * 0.08)),
+    band: band(clamp01(examinedShare - uncheckedAssumptions.length * 0.08)),
     // Counted here and named once, under "What you never looked at". The
     // screen used to show the same list four times: in the opening summary, in
     // this sentence, in this evidence and in its own section. And "never
@@ -914,15 +915,13 @@ export function buildAnnualReview(state: GameState, index: ContentIndex): Annual
   const capabilityTested = exercises.length > 0 || restoreTaken || sandboxRestore ||
     (tested && !stillRunning && resilience >= 0.52)
   const quietFloor = DIFFICULTY_PROFILES[state.difficulty].quietYearFloor
-  // Credible needs something checked: two Guided years with 0 and 1 enquiry
-  // read Credible 5 of 5 (ff524f9 playtest, MJ-34).
-  const completedEnquiries = state.team.assignments.filter((assignment) => assignment.kind === 'investigation' && assignment.status === 'complete').length
-  const unverified = completedEnquiries < 2 && dimensions.find((d) => d.id === 'blind-spots')?.band === 'weak'
+  // The material evidence and the assumptions relied upon matter, regardless of enquiry count.
+  const unverified = uncheckedAssumptions.length > 0 && dimensions.find((d) => d.id === 'blind-spots')?.band === 'weak'
   const ransomPaid = Object.values(state.decisions.decisions).some((decision) => decision.selectedOptionId === 'opt-ransom-pay' || decision.selectedOptionId === 'opt-extortion-pay')
   const consequence = ransomPaid ? 'a ransom was paid'
     : repeatRoute ? 'a second incident came through a route that was still open'
     : state.resources.unfundedCommitment > state.resources.budgetTotal * 0.1 ? `the year ends owing finance ${money(state.resources.unfundedCommitment)}`
-    : unverified ? 'little of what the year relied on was checked'
+    : unverified ? 'material blind spots were weak and an unchecked assumption proved false'
     : undefined
   const assessment = overallAssessment(dimensions, capabilityTested, { met: achieved, total: objectives.length },
     quietFloor && incidents.length === 0 && achieved * 5 >= objectives.length * 4 ? quietFloor : undefined, consequence)

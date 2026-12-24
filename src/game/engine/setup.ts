@@ -86,15 +86,8 @@ export interface DifficultyProfile {
    * `who` gives only who checks and when.
    */
   gatePreview: 'full' | 'who'
-  /**
-   * The day by which a year has had an incident. If none has started, the
-   * live campaign furthest along breaks through; with none live, one is
-   * drawn. Its consequence still reads the controls and recovery in place.
-   * CISO years with no incident at all and High years whose first came in
-   * November did not test the player (owner, 25 November: design issue F).
-   * Guided has a late one (330) since 29 November.
-   */
-  incidentFloorDay?: number
+  /** Latest day for a board readiness prompt if no incident has occurred. */
+  readinessDay?: number
   /**
    * The lowest verdict a quiet, delivered year can get: no incident and four
    * of five objectives or more. Engaged Guided players who filed every paper
@@ -134,11 +127,7 @@ export const DIFFICULTY_PROFILES: Record<Difficulty, DifficultyProfile> = {
     gatePreview: 'full',
     quietYearFloor: 'Mixed',
     deliverySchedule: 0.9,
-    // Late, so a Guided year can still be quiet for most of it: one with no
-    // incident at all tested nothing (owner, 29 November). Spread over the
-    // two months before by the seed, so between late September and late
-    // November.
-    incidentFloorDay: 330,
+    readinessDay: 330,
   },
   ciso: {
     budgetMultiplier: 1,
@@ -152,7 +141,7 @@ export const DIFFICULTY_PROFILES: Record<Difficulty, DifficultyProfile> = {
     investigationSpeed: 1,
     showsDecisionCoaching: false,
     gatePreview: 'full',
-    incidentFloorDay: 182,
+    readinessDay: 182,
     deliverySchedule: 0.9,
   },
   // High pressure makes the world harsher and leaves the player's levers close
@@ -171,7 +160,7 @@ export const DIFFICULTY_PROFILES: Record<Difficulty, DifficultyProfile> = {
     investigationSpeed: 1.1,
     showsDecisionCoaching: false,
     gatePreview: 'who',
-    incidentFloorDay: 150,
+    readinessDay: 150,
     deliverySchedule: 0.97,
   },
 }
