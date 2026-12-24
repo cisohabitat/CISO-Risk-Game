@@ -6,6 +6,10 @@ in `docs/release/RELEASING.md`; the measured detail behind every fix is in
 
 ## Unreleased
 
+- Navigate the Briefing by task, browse monthly records and review current team and delivery concerns from mid-year.
+- Guided follows early decisions, evidence, hypotheses and raised risks through to the first paper.
+- Check the likely cost to business delivery before starting a programme.
+
 - Quiet years can end without an incident. The board can ask how you would handle a payments outage.
 - High pressure keeps check answers private. Other modes show accurate coverage requirements.
 - The Briefing suggests an affordable check and explains how untested assumptions can limit the verdict.

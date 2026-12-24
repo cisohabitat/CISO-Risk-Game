@@ -15,10 +15,12 @@ const TOLERANCE_DRAG = 0.02
  * own `businessFriction`. At 0.25, identity and ransomware together used up an
  * objective's whole schedule margin, so a player who built the usual two
  * programmes met 0–3 of 5 objectives at 87–97% delivered while a cost-cutter
- * met all five (15-run playtest, November). At 0.15 two programmes fit the
- * margin and building more still shows in delivery.
+ * met all five (15-run playtest, November). The funding preview uses the same daily cost
+ * so it stays accurate when the balance changes.
  */
-const PROGRAMME_DRAG = 0.08
+export function programmeDrag(businessFriction: number): number {
+  return businessFriction * 0.08
+}
 
 export interface ObjectiveTickResult {
   achieved: string[]
@@ -66,7 +68,7 @@ export function tickObjectives(state: GameState, index: ContentIndex): Objective
       if (programme.status !== 'active' && programme.status !== 'at-risk') continue
       const programmeDef = index.programme.get(programme.id)
       if (!programmeDef) continue
-      friction += programmeDef.businessFriction * PROGRAMME_DRAG
+      friction += programmeDrag(programmeDef.businessFriction)
     }
     // How much patience the organisation has left for security work, as a
     // standing drag rather than a cliff. The old term bit only below 0.45,

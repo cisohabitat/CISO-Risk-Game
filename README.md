@@ -8,6 +8,8 @@ and a CEO who wants three answers in twenty-three minutes.
 
 **▶ Play it: [ciso-risk-game.vercel.app](https://ciso-risk-game.vercel.app)**
 
+The Briefing links to current work, monthly activity, business dates and resources. From the middle of the year it points to a corrective action based on current workloads and delivery. Guided follows your first enquiry through to the board. Programme quotes show the effect on overlapping business work. See the [balance and browser review](docs/playtests/rc15-review.md).
+
 The [four-scenario CISO follow-through](docs/playtests/2026-10-31-owner-supplied-ciso-four-scenarios.md)
 adds year-end loading and failure recovery, explicit empty-paper acknowledgement,
 spare-attention enquiry guidance and timed budget receipts. Review evidence

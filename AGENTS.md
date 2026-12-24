@@ -6,6 +6,8 @@ changes.
 
 ## Documentation
 
+Keep calendar reports scoped to the selected month and separate from current deadlines. The mid-year review uses visible information. Keep the programme impact estimate aligned with programmeDrag and preserve decision placement on small screens.
+
 The audited development toolchain uses Vite 8.3.7 or newer, parse5 8.1.1 and patched semver 6 and 7 releases.
 
 Keep readiness requests separate from real incidents and completed recovery exercises. Respect gate preview policies in selectors. Briefing recommendations and Risk share enquiry choices.

@@ -13,6 +13,10 @@ const MONTHS = [
 
 /** A real year, because the header shows the date to the player. */
 const MONTH_LENGTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+export function monthsThrough(day: number): string[] {
+  return MONTHS.slice(0, MONTHS.indexOf(formatGameDate(day).month) + 1)
+}
+
 export const DECEMBER_START_DAY = 334
 /** 31 December. */
 export const YEAR_LAST_DAY = 364

@@ -1,3 +1,5 @@
+import { programmeDrag } from '@/game/business/objectives'
+import { objectivePace } from '@/game/business/pace'
 import { ProgrammeCommitments } from '@/components/game/ProgrammeCommitments'
 /**
  * Programme portfolio (plan §28.5). Programmes take months, need people as well
@@ -10,7 +12,7 @@ import { Badge, Button, Dialog, Disclosure, Fact, Meter, SectionHeading } from '
 import { useCampaignIndex, useGameStore } from '@/store/game-store'
 import { programmeViews, visibleRisks, type ProgrammeView } from '@/store/selectors'
 import { FOCUS_COSTS } from '@/game/engine/orchestrator'
-import { daysAWeek, functionLabel, money, plural, statusLabel } from '@/lib/formatting/labels'
+import { daysAWeek, functionLabel, money, plural, shortDate, statusLabel } from '@/lib/formatting/labels'
 
 export function ProgrammesScreen() {
   const state = useGameStore((store) => store.state)
@@ -366,6 +368,12 @@ export function ProgrammesScreen() {
       )}
 
       {starting && (() => {
+        const unfinished = Object.values(state.business.objectives)
+          .filter((o) => o.status !== 'achieved' && o.status !== 'failed')
+          .sort((a, b) => a.targetDay - b.targetDay)
+        const exposed = unfinished.find((o) => o.status === 'at-risk' || objectivePace(state, index, o.id)?.atRisk)
+        const watch = exposed ?? unfinished[0]
+        const drag = programmeDrag(index.programme.get(starting.id)!.businessFriction)
         const fundingMax = Math.min(starting.budgetCost, Math.floor(state.resources.budgetRemaining))
         return (
         <Dialog
@@ -406,6 +414,14 @@ export function ProgrammesScreen() {
                 {` · leaves ${money(Math.max(0, state.resources.budgetRemaining - budget))} for the rest of the year`}
               </span>
             </label>
+
+            {watch && drag > 0 && (
+              <aside aria-label="Business delivery impact" className="rounded-lg border border-line p-3 text-sm">
+                <p className="font-medium">{exposed ? 'Already at risk' : 'Next business deadline'} · {index.objective.get(watch.id)?.name}, {shortDate(watch.targetDay)}</p>
+                <p className="mt-1">While this work runs, each objective in delivery loses about {(30 * drag).toFixed(1)} days of normal progress per 30 days of overlap. Other programmes add to that cost.</p>
+                <p className="mt-1 text-ink-muted">{budget < starting.budgetCost ? 'Partial funding can extend the overlap.' : 'Full funding avoids the slowdown from underfunding.'} Pausing frees delivery capacity. This estimate excludes outages and security checks.</p>
+              </aside>
+            )}
 
             {/* Said before the money is committed: the overload decision
                 followed a start the next day in seven runs (46d1019

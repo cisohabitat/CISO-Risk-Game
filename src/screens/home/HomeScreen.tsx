@@ -1,3 +1,4 @@
+import { ExecutiveBrief } from '@/components/game/ExecutiveBrief'
 import { DeliveryWatch, GuidedExploration } from '@/components/game/GuidedProgress'
 import { ObjectiveTracker } from '@/components/game/ObjectiveTracker'
 import { BudgetActivity, QuietWeekNote, SkippedMail } from '@/components/game/BriefingNotes'
@@ -180,54 +181,30 @@ export function HomeScreen() {
         )}
       </section>
 
-      <DeliveryWatch />
-      <GuidedExploration />
-      <ProgrammeCommitments />
-      <CapacityNotice />
-      <Disclosure summary="How to judge your year" defaultOpen={state.currentDay <= 7}>
-        <p className="mb-2">“Mixed first year” means that useful capability and defensible choices can coexist with serious gaps. Strong individual dimensions do not cancel weak business delivery or an unsustainable team. Programme completion is one part of the year, not its win condition.</p>
-        <p>The annual review weighs eight dimensions equally. Protect delivery, keep the team sustainable and test the assumptions behind your biggest risks.</p>
-        <details className="mt-2">
-          <summary className="cursor-pointer font-medium">What can limit my verdict?</summary>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            <li>Meeting zero or one of five business objectives limits the verdict to Difficult. Two limits it to Mixed.</li>
-            <li>Weak business enablement, prioritisation or team sustainability limits the verdict to Mixed. Three weak dimensions can mean Difficult.</li>
-            <li>Weak material coverage and an unchecked assumption that proved false can limit the verdict to Mixed. The evidence matters regardless of how many enquiries you ordered.</li>
-            <li>Paying a ransom, leaving substantial debt or suffering another incident through the same route can also limit the verdict to Mixed.</li>
-            <li>Exceptional requires demonstrated recovery through an exercise or a closed incident the business absorbed.</li>
-          </ul>
-        </details>
-      </Disclosure>
-
-      <ObjectiveTracker />
-
-      <Disclosure summary="How a week works">
-        <ol className="list-decimal space-y-2 pl-5">
-          <li>Skip ahead runs to the next thing that needs you (a decision, a board paper, an incident starting or closing, a SOC warning, a blocked programme or a business security check) and says which. Choose a speed to run between those instead.</li>
-          <li>At 2× and 4×, an action holds time, including a refused action so you can read why. Choose a speed again when you are ready.</li>
-          <li>Read what is waiting, then choose one concern to understand. Enquiries cost attention and sometimes budget; their results arrive later in Inbox and Evidence.</li>
-          <li>Use evidence to test a hypothesis, raise a risk and choose what to fund or accept. Programmes also need staffing; pausing competing work can relieve workload.</li>
-          <li>Follow the results and prepare the quarterly board paper. Raising a risk makes it eligible; select its agenda item when writing the paper.</li>
-        </ol>
-        <p className="mt-2">A game week is seven days. Your weekly attention refreshes at the boundary, and unused points do not carry over. Budget is an annual allocation. Keep a reserve for later choices, incidents and programme constraints; spending the full allocation in January leaves those options out of reach. Spare attention has no direct penalty, but it is a chance to investigate, follow through or relieve work. Read at your pace: dialogs and hidden tabs pause the clock; Resume starts it again.</p>
-        <Button variant="secondary" size="sm" className="mt-3" onClick={() => setScreen('risk')}>Open Risk</Button>
-      </Disclosure>
-      <BudgetActivity />
-      <QuietWeekNote />
-      <Onboarding className="mb-0" />
-
-      <CampaignFeedback kind="quarter" />
-
       <Collisions />
-
-      {/* The moment something clicks should find the player, not wait on a tab. */}
-      <PatternNotice />
-
+      <nav aria-label="Briefing sections" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+        <a className="underline" href="#next-action">Next action</a>
+        <a className="underline" href="#executive">Coming up</a>
+        <a className="underline" href="#organisation-today">Your organisation</a>
+        <a className="underline" href="#objective-tracker">Business dates</a>
+        <a className="underline" href="#resources">Resources</a>
+      </nav>
+      <div id="next-action" className="scroll-mt-36 space-y-3">
+        <GuidedExploration />
+        <Onboarding className="mb-0" />
+        <QuietWeekNote />
+      </div>
+      <div id="executive" className="scroll-mt-36 space-y-3">
+        <DeliveryWatch />
+        <ProgrammeCommitments />
+        <ExecutiveBrief key={`${state.gameId}-${state.year}`} />
+        <CampaignFeedback kind="quarter" />
+      </div>
       <QuarterOffice quarter={view.quarter} year={state.year ?? 1} />
 
       {/* The standing picture. One strip, four readings, no borders: these are
           the state of the organisation, not four things to do. */}
-      <section aria-label="Where the organisation stands" className="border-y border-line py-3">
+      <section id="organisation-today" aria-label="Where the organisation stands" className="scroll-mt-36 border-y border-line py-3">
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
           <Standing
             label="Residual exposure"
@@ -258,6 +235,37 @@ export function HomeScreen() {
           {progress.length > 0 ? progress.join(' · ') : 'Nothing has come back yet.'}
         </p>
       </section>
+
+      <CapacityNotice />
+      <PatternNotice />
+      <BudgetActivity />
+      <Disclosure summary="How to judge your year" defaultOpen={state.currentDay <= 7}>
+        <p className="mb-2">“Mixed first year” means that useful capability and defensible choices can coexist with serious gaps. Strong individual dimensions do not cancel weak business delivery or an unsustainable team. Programme completion is one part of the year, not its win condition.</p>
+        <p>The annual review weighs eight dimensions equally. Protect delivery, keep the team sustainable and test the assumptions behind your biggest risks.</p>
+        <details className="mt-2">
+          <summary className="cursor-pointer font-medium">What can limit my verdict?</summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            <li>Meeting zero or one of five business objectives limits the verdict to Difficult. Two limits it to Mixed.</li>
+            <li>Weak business enablement, prioritisation or team sustainability limits the verdict to Mixed. Three weak dimensions can mean Difficult.</li>
+            <li>Weak material coverage and an unchecked assumption that proved false can limit the verdict to Mixed. The evidence matters regardless of how many enquiries you ordered.</li>
+            <li>Paying a ransom, leaving substantial debt or suffering another incident through the same route can also limit the verdict to Mixed.</li>
+            <li>Exceptional requires demonstrated recovery through an exercise or a closed incident the business absorbed.</li>
+          </ul>
+        </details>
+      </Disclosure>
+
+      <Disclosure summary="How a week works">
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>Skip ahead runs to the next thing that needs you (a decision, a board paper, an incident starting or closing, a SOC warning, a blocked programme or a business security check) and says which. Choose a speed to run between those instead.</li>
+          <li>At 2× and 4×, an action holds time, including a refused action so you can read why. Choose a speed again when you are ready.</li>
+          <li>Read what is waiting, then choose one concern to understand. Enquiries cost attention and sometimes budget; their results arrive later in Inbox and Evidence.</li>
+          <li>Use evidence to test a hypothesis, raise a risk and choose what to fund or accept. Programmes also need staffing; pausing competing work can relieve workload.</li>
+          <li>Follow the results and prepare the quarterly board paper. Raising a risk makes it eligible; select its agenda item when writing the paper.</li>
+        </ol>
+        <p className="mt-2">A game week is seven days. Your weekly attention refreshes at the boundary, and unused points do not carry over. Budget is an annual allocation. Keep a reserve for later choices, incidents and programme constraints; spending the full allocation in January leaves those options out of reach. Spare attention has no direct penalty, but it is a chance to investigate, follow through or relieve work. Read at your pace: dialogs and hidden tabs pause the clock; Resume starts it again.</p>
+        <Button variant="secondary" size="sm" className="mt-3" onClick={() => setScreen('risk')}>Open Risk</Button>
+      </Disclosure>
+      <ObjectiveTracker />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
         <div className="space-y-6">
@@ -344,7 +352,7 @@ export function HomeScreen() {
 
         <div className="space-y-6">
           <section aria-labelledby="resources">
-            <SectionHeading><span id="resources">Your resources</span></SectionHeading>
+            <SectionHeading><span id="resources" className="scroll-mt-36">Your resources</span></SectionHeading>
             <Card>
               <CardBody className="space-y-4">
                 <Meter
